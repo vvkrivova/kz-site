@@ -1151,7 +1151,7 @@ content:
       - name: privacy_url
         label: Ссылка на «Политику конфиденциальности»
         type: string
-        description: "Пока документа нет — оставьте #"
+        description: "Страница политики на сайте — privacy (не менять). Текст политики — в разделе «Политика конфиденциальности»."
       - name: offer_url
         label: Ссылка на «Публичную оферту»
         type: string

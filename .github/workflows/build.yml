@@ -36,9 +36,9 @@ jobs:
       # сам ключ Битрикса виден только шагу, который пишет lead-config.php; здесь — лишь «есть / нет»
       HAS_BITRIX: ${{ secrets.BITRIX_WEBHOOK != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -98,7 +98,7 @@ jobs:
 
       - name: Загрузить сайт на хостинг
         if: env.FTP_SERVER != '' && env.HOLD != 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}

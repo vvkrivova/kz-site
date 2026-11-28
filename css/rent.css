@@ -325,7 +325,7 @@
 .gear__title { left: 23px; top: 326px; width: 331px; margin: 0; font: 600 34px/.99 var(--font-display); text-transform: uppercase; color: var(--rent-ink); }
 .gear__text { left: 26px; font: 400 16px/1.375 var(--font-body); color: #000; }
 .gear__price { left: 26px; top: 535px; font: 600 34px/.99 var(--font-display); color: var(--rent-ink); white-space: nowrap; }
-/* цены пока нет в таблице заказчика — «Цена уточняется» мельче, чтобы влезло до кнопки */
+/* цена 0 в data/rent.json — «Цена уточняется» мельче, чтобы влезло до кнопки */
 .gear__price--ask { font-size: 24px; line-height: 1.4; }
 /* «/ сутки» у цен снаряжения и услуг (rent-extras.html) — все берется посуточно */
 .price-per { margin-left: 6px; font: 400 16px/1 var(--font-body); opacity: .6; }

@@ -32,7 +32,7 @@
     const r = panelBox();
     const gap = Math.max((window.innerHeight - r.height) / 2, 16);
     const target = Math.max(0, r.top - gap);
-    // плашка стоит у самого низа страницы (подвала пока нет) — без запаса снизу
+    // плашка стоит почти у низа страницы (ниже — только подвал) — без запаса снизу
     // браузер упрется в конец страницы и не сможет поставить ее по центру
     const need = Math.ceil(target + window.innerHeight);
     if (document.body.offsetHeight < need) document.body.style.height = `${need}px`;
