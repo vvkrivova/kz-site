@@ -150,6 +150,19 @@
 /* у крайнего левого значка подсказка не по центру, а от его левого края — иначе ее обрезает край карточки */
 .car__feat:first-child::after { left: -6px; translate: 0 4px; }
 .car__feat:first-child:hover::after { translate: 0 0; }
+/* число спальных мест у значка кровати — «×6» мелко, цветом «Подробнее» (вариант C, выбор пользователя 03.12.2026).
+   Значки после кровати и «Подробнее» сдвигаются вправо на ширину подписи: --n-shift у каждого автодома свой. */
+.car { --n-shift: 19px; }
+.car[data-car="prado-camper"] { --n-shift: 31px; }   /* «×3–4» шире */
+.car__feat-n {
+  position: absolute; left: 100%; top: 50%; margin-left: 3px; translate: 0 -30%;
+  font: 500 14px/1 var(--font-body); color: var(--rent-moss); white-space: nowrap; pointer-events: none;
+}
+.car__feat--n ~ .car__feat { translate: var(--n-shift) 0; }
+/* «Подробнее» — ближе к значкам, чем было: иначе после поиска (сумма за срок «102 500 сом») и по-английски
+   («FROM 18,800 KGS») она задевает цену */
+.car__more { margin-left: calc(var(--n-shift) - 6px); }
+.car[data-car="prado-camper"] .car__more { margin-left: calc(var(--n-shift) - 10px); }
 
 /* «Подробнее» / «Скрыть описание»: при раскрытии остается на месте, значки и подзаголовок тоже видны */
 .car__more {
@@ -204,7 +217,8 @@
 /* после поиска у свободного автодома вместо «от 250 $ / сутки» — сумма за срок, кнопка «Забронировать»
    (шире на 33px, правый край на месте; цена сдвигается влево на столько же) */
 .cars.is-searched .car:not(.is-off) .car__choose { left: 458px; width: 130px; background: var(--orange-map); }
-.cars.is-searched .car:not(.is-off) .car__price { right: 160px; }
+.cars.is-searched .car:not(.is-off) .car__price { right: 152px; }
+.cars.is-searched .car:not(.is-off) .car__price-sum { font-size: 22px; }   /* сумма за срок — до 6 цифр, место с «×6» у кровати тесное */
 
 /* не подошел под запрос (js/rent.js, runSearch): серый, с пометкой; цены и кнопки нет —
    внизу карточки панель с причиной и ближайшими свободными датами (высота панели — --alt-h) */

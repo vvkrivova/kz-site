@@ -8,6 +8,13 @@ RewriteEngine On
 # .well-known оставляем: через нее хостинг продлевает сертификат HTTPS
 RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
 
+# один адрес сайта: www.tianway.kg → tianway.kg. Браузер хранит выбор языка и валюты отдельно для каждого адреса —
+# без этого выбор, сделанный на www, на tianway.kg не виден (и наоборот). Заявки (lead.php, api/) и продление
+# сертификата (.well-known) не перекидываем: POST после 301 превратился бы в GET и заявка бы потерялась.
+RewriteCond %{HTTP_HOST} ^www\.tianway\.kg$ [NC]
+RewriteCond %{REQUEST_URI} !^/(lead\.php|api/|\.well-known/) [NC]
+RewriteRule ^ https://tianway.kg%{REQUEST_URI} [R=301,L]
+
 # старые адреса с .html перекидываем на короткие (301 — «страница переехала навсегда», так поймут и поисковики)
 RewriteCond %{THE_REQUEST} \s/+((?:en/)?)index\.html[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]

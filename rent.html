@@ -25,16 +25,16 @@
     }
   </script>
   <link rel="stylesheet" href="css/style.css?v=9e586a1d">
-  <link rel="stylesheet" href="css/rent.css?v=7585da89">
+  <link rel="stylesheet" href="css/rent.css?v=3f95cf78">
   <!-- мобильная версия (телефоны): координаты из мобильного макета Figma (Frame 152, ширина 402px) -->
   <link rel="stylesheet" href="css/m-common.css?v=6491ed54" media="(max-width: 767px)">
-  <link rel="stylesheet" href="css/m-rent.css?v=1dc1b265" media="(max-width: 767px)">
+  <link rel="stylesheet" href="css/m-rent.css?v=4e01ef53" media="(max-width: 767px)">
   <!-- языки: альтернативные версии и автовыбор (собирает tools/build.py) -->
   <link rel="canonical" href="https://tianway.kg/rent">
   <link rel="alternate" hreflang="ru" href="https://tianway.kg/rent">
   <link rel="alternate" hreflang="en" href="https://tianway.kg/en/rent">
   <link rel="alternate" hreflang="x-default" href="https://tianway.kg/rent">
-  <script src="js/lang-detect.js?v=8a691a98"></script>
+  <script src="js/lang-detect.js?v=f4dfc6f8"></script>
   <!-- /языки -->
 </head>
 <body>
@@ -140,7 +140,7 @@
           </div>
           <ul class="car__feats">
             <li class="car__feat" data-tip="Коробка-автомат" style="left:19px; top:393px; width:38px;"><img src="img/rent/ic-auto.webp" alt="Коробка-автомат"></li>
-            <li class="car__feat" data-tip="6 спальных мест" style="left:59px; top:392px; width:45px;"><img src="img/rent/ic-bed.webp" alt="6 спальных мест"></li>
+            <li class="car__feat car__feat--n" data-tip="6 спальных мест" style="left:59px; top:392px; width:45px;"><img src="img/rent/ic-bed.webp" alt="6 спальных мест"><span class="car__feat-n" aria-hidden="true">×6</span></li>
             <li class="car__feat" data-tip="Душевая зона" style="left:109px; top:393px; width:40px;"><img src="img/rent/ic-shower.webp" alt="Душевая зона"></li>
             <li class="car__feat" data-tip="Кухня" style="left:154px; top:393px; width:40px;"><img src="img/rent/ic-kitchen.webp" alt="Кухня"></li>
           </ul>
@@ -164,7 +164,7 @@
               <li>Рабочая поверхность с&nbsp;мойкой</li><li>Индукционная плита (2&nbsp;конфорки)</li><li>Микроволновая печь</li><li>Холодильник до&nbsp;100&nbsp;л</li><li>Вентиляция/вытяжка над плитой</li>
             </ul>
           </div>
-          <p class="car__price"><span class="car__price-sum"><span class="money" data-kgs="19200" data-from>от 19&nbsp;200 сом</span></span><span class="car__price-per">/ сутки</span></p>
+          <p class="car__price"><span class="car__price-sum"><span class="money" data-kgs="18800" data-from>от 18&nbsp;800 сом</span></span><span class="car__price-per">/ сутки</span></p>
           <button class="car__choose" type="button" data-choose aria-pressed="false">Выбрать</button>
         </article>
 
@@ -189,7 +189,7 @@
           </div>
           <ul class="car__feats">
             <li class="car__feat" data-tip="Коробка-автомат" style="left:15px; top:394px; width:38px;"><img src="img/rent/ic-auto.webp" alt="Коробка-автомат"></li>
-            <li class="car__feat" data-tip="4 спальных места" style="left:55px; top:393px; width:45px;"><img src="img/rent/ic-bed.webp" alt="4 спальных места"></li>
+            <li class="car__feat car__feat--n" data-tip="4 спальных места" style="left:55px; top:393px; width:45px;"><img src="img/rent/ic-bed.webp" alt="4 спальных места"><span class="car__feat-n" aria-hidden="true">×4</span></li>
             <li class="car__feat" data-tip="Биотуалет" style="left:107px; top:398px; width:36px;"><img src="img/rent/ic-toilet.webp" alt="Биотуалет"></li>
             <li class="car__feat" data-tip="Кухня" style="left:150px; top:394px; width:40px;"><img src="img/rent/ic-kitchen.webp" alt="Кухня"></li>
           </ul>
@@ -240,7 +240,7 @@
           </div>
           <ul class="car__feats">
             <li class="car__feat" data-tip="Коробка-автомат" style="left:15px; top:394px; width:38px;"><img src="img/rent/ic-auto.webp" alt="Коробка-автомат"></li>
-            <li class="car__feat" data-tip="3–4 спальных места" style="left:55px; top:393px; width:45px;"><img src="img/rent/ic-bed.webp" alt="3–4 спальных места"></li>
+            <li class="car__feat car__feat--n" data-tip="3–4 спальных места" style="left:55px; top:393px; width:45px;"><img src="img/rent/ic-bed.webp" alt="3–4 спальных места"><span class="car__feat-n" aria-hidden="true">×3–4</span></li>
             <li class="car__feat" data-tip="Санузел" style="left:107px; top:398px; width:36px;"><img src="img/rent/ic-toilet.webp" alt="Санузел"></li>
             <li class="car__feat" data-tip="Кухня" style="left:150px; top:394px; width:40px;"><img src="img/rent/ic-kitchen.webp" alt="Кухня"></li>
           </ul>
@@ -425,7 +425,7 @@
 </main>
 
 <script src="js/main.js?v=4efed692"></script>
-<script src="data/rent-prices.js?v=7f6be1fa"></script>
+<script src="data/rent-prices.js?v=9e9afd7c"></script>
 <script src="js/rent-store.js?v=c59e1d18"></script>
 <script src="data/rent-availability.js?v=5a60e404"></script>
 <script src="js/rent.js?v=844f2ba6"></script>

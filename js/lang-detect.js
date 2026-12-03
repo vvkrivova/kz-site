@@ -8,6 +8,24 @@
 (function () {
   var d = document.documentElement;
   var page = d.lang === 'en' ? 'en' : 'ru';
+  // другая версия этой же страницы: /trips ↔ /en/trips (с тем же ?… и #…)
+  var other = function () {
+    var path = location.pathname;
+    var to = page === 'ru' ? path.replace(/\/([^/]*)$/, '/en/$1') : path.replace(/\/en\/([^/]*)$/, '/$1');
+    return to !== path ? to + location.search + location.hash : null;
+  };
+  // «Назад» / «Вперед»: браузер (особенно Safari на iPhone) может показать страницу из памяти, не запуская скрипты
+  // заново, — со старым языком и валютой. Сверяем с выбором посетителя: язык — открываем нужную версию,
+  // валюта — пересчитываем цены (setCurrency в js/main.js).
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    var lang = null, money = null;
+    try { lang = localStorage.getItem('tianway_language'); money = localStorage.getItem('tianway_currency'); } catch (err) { return; }
+    if ((lang === 'ru' || lang === 'en') && lang !== page && other()) { location.replace(other()); return; }
+    if (/^(RUB|USD|KGS)$/.test(money || '') && money !== d.getAttribute('data-cur') && typeof window.setCurrency === 'function') {
+      window.setCurrency(money, false);
+    }
+  });
   // валюта цен (ТЗ № 1): выбранная — из браузера (tianway_currency), иначе по языку страницы. Ставим сразу,
   // до показа страницы: подпись переключателя берется из html[data-cur] (css/style.css) — без скачков.
   // Валюта по умолчанию для языка — здесь. Решение заказчицы 27.11.2026: сразу показываем сомы на обоих языках
@@ -33,7 +51,5 @@
     want = /^(ru|ky|kk|uz|tg|uk|be)\b/i.test(first) ? 'ru' : 'en';
   }
   if (want === page) return;
-  var path = location.pathname;
-  var to = page === 'ru' ? path.replace(/\/([^/]*)$/, '/en/$1') : path.replace(/\/en\/([^/]*)$/, '/$1');
-  if (to !== path) location.replace(to + location.search + location.hash);
+  if (other()) location.replace(other());
 }());
