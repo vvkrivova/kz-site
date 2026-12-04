@@ -133,6 +133,13 @@ body:has(.faqp) { background: var(--beige); }
    ========================================================= */
 .faqp__title { scale: .72; transform-origin: 50% 0; margin-left: -3.2px; }
 .faqp__note { scale: .72; margin-left: 114.9px; margin-top: -.6px; }   /* «Мы рядом» остается у края заголовка */
+/* заголовок сменился на «Вопросы об аренде» / «Rental FAQ» (SEO, 04.12.2026): «Мы рядом» сдвинута на разницу
+   ширины с прежним «Остались вопросы?» / «Any questions?» — так же заходит на начало заголовка, как в макете.
+   На телефоне разница < 5px — там как было. */
+@media (min-width: 768px) {
+  .faqp__note { margin-left: 123.4px; }
+  html[lang="en"] .faqp__note { margin-left: 185.4px; }
+}
 .faqp__sub { scale: .9; transform-origin: 50% 0; margin-left: -1.2px; margin-top: -20px; } /* ближе к заголовку */
 .qa { scale: .9; transform-origin: 50% 0; }
 .faqp__divider { scale: .9; margin-left: 61.3px; }

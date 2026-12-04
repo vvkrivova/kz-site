@@ -107,4 +107,7 @@ if __name__ == '__main__':
     subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_en.py')], check=True)
     subprocess.run([sys.executable, str(ROOT / 'tools' / 'clean_urls.py')], check=True)
     stamp_versions()
+    # SEO (04.12.2026, патч SEO-специалиста): title/description из data/seo.json, короткие H1, JSON-LD,
+    # sitemap.xml без страниц с noindex — последним шагом, поверх готовых RU/EN страниц
+    subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_seo.py')], check=True)
     print('готово')

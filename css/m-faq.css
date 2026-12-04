@@ -36,6 +36,9 @@
 .faqp__title { left: 90px; top: 84px; width: 229px; margin: 0; font-size: 48px; letter-spacing: -.48px; }
 .faqp__note { left: 74.14px; top: 70.86px; width: 83px; height: 30px; font-size: 24px; }
 .faqp__sub { left: 109px; top: 193px; width: 191px; margin: 0; font-size: 11px; }
+/* «Rental FAQ» (SEO-заголовок, 04.12.2026) в одну строку оставлял пустую полосу над подзаголовком —
+   две строки, как «Вопросы / об аренде»; центр заголовка тот же */
+html[lang="en"] .faqp__title { left: 129.5px; width: 150px; }
 
 /* ---------- вопросы: номер, вопрос, черта, ответ (и кнопка под ответом) ---------- */
 .qa {

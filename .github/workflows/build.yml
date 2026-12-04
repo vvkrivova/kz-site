@@ -117,6 +117,7 @@ jobs:
             CLAUDE.md
             data/i18n/*.json
             data/i18n/missing.txt
+            data/seo.json
 
       # коммит от этой сборки сам GitHub Pages не перезапускает — просим опубликовать явно
       - name: Обновить копию на GitHub Pages

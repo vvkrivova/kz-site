@@ -1,0 +1,38 @@
+{
+  "index": {
+    "ru": {"title":"Автодома и туры по Кыргызстану — Tian Way","description":"Путешествуйте по Кыргызстану на автодоме: аренда кемперов, готовые маршруты по Иссык-Кулю и индивидуальные поездки. Выберите свой формат с Tian Way."},
+    "en": {"title":"Campervan Travel & Tours in Kyrgyzstan | Tian Way","description":"Explore Kyrgyzstan by motorhome with Tian Way. Rent a camper, choose a planned Issyk-Kul trip or request a tailor-made journey."}
+  },
+  "rent": {
+    "ru": {"title":"Аренда автодомов и кемперов в Кыргызстане — Tian Way","description":"Прокат автодомов в Кыргызстане: Forland S1, Freedom Cannon и Toyota Prado с кемпером. Цены в сомах, выбор дат, снаряжение и заявка на бронирование.","h1":"Аренда автодомов","old_h1":"Выберите свой автодом","service":"Аренда автодомов и кемперов"},
+    "en": {"title":"Campervan & Motorhome Rental in Kyrgyzstan | Tian Way","description":"Rent a campervan or motorhome in Kyrgyzstan. Explore Forland S1, Freedom Cannon and Toyota Prado with a camper trailer, check dates and request a booking.","h1":"Motorhome rental","old_h1":"Choose your motorhome","service":"Campervan and motorhome rental"}
+  },
+  "trips": {
+    "ru": {"title":"Туры по Кыргызстану на автодомах — Tian Way","description":"Готовые туры на автодомах по Кыргызстану: Иссык-Куль, Каракол и зимние маршруты. Выберите программу или запросите индивидуальное путешествие.","h1":"Туры по Кыргызстану","old_h1":"Готовые путешествия","service":"Туры по Кыргызстану на автодомах"},
+    "en": {"title":"Motorhome Tours in Kyrgyzstan | Tian Way","description":"Discover motorhome tours in Kyrgyzstan, from Issyk-Kul and Karakol to winter itineraries. Browse planned trips or request a tailor-made journey.","h1":"Kyrgyzstan tours","old_h1":"Ready-made trips","service":"Motorhome tours in Kyrgyzstan"}
+  },
+  "tour-issyk-ring": {
+    "ru": {"title":"Тур вокруг Иссык-Куля на автодоме — Tian Way","description":"Большое кольцо Иссык-Куля: северный и южный берега, Каракол, горные ущелья и местные традиции. Программа по дням, стоимость и подбор дат."},
+    "en": {"title":"Issyk-Kul Lake Circuit Tour by Motorhome | Tian Way","description":"Travel around Issyk-Kul Lake, explore both shores, Karakol and mountain gorges. See the day-by-day itinerary, inclusions and request travel dates."}
+  },
+  "tour-issyk-north": {
+    "ru": {"title":"Тур по северному берегу Иссык-Куля — Tian Way","description":"Путешествие на автодоме по северному берегу Иссык-Куля: отдых у озера, конные прогулки и горные ущелья. Программа тура и заявка на поездку."},
+    "en": {"title":"Issyk-Kul North Shore Motorhome Tour | Tian Way","description":"Explore the northern shore of Issyk-Kul by motorhome, with lakeside stops, horse riding and mountain gorges. View the itinerary and request dates."}
+  },
+  "tour-issyk-winter": {
+    "ru": {"title":"Зимний тур по Кыргызстану и Иссык-Кулю — Tian Way","description":"Зимний маршрут по Иссык-Кулю: Каракол, горячие источники Ак-Суу и скалы Джети-Огуза. Изучите программу путешествия и запросите даты."},
+    "en": {"title":"Kyrgyzstan Winter Motorhome Tour | Tian Way","description":"Discover winter around Issyk-Kul: Karakol, Ak-Suu hot springs and the red rocks of Jeti-Oguz. Explore the itinerary and request travel dates."}
+  },
+  "fishing": {
+    "ru": {"title":"Рыболовные туры и охота в Кыргызстане — Tian Way","description":"Программы рыбалки и охоты в Кыргызстане: озера, реки, горные регионы, сопровождение и снаряжение. Уточните варианты маршрутов и условия поездки."},
+    "en": {"title":"Fishing & Hunting Trips in Kyrgyzstan | Tian Way","description":"Explore fishing and hunting programmes in Kyrgyzstan, from lakes and rivers to mountain regions. Ask about routes, equipment and support."}
+  },
+  "rent-extras": {
+    "ru": {"title":"Снаряжение и услуги для аренды автодома — Tian Way","description":"Дополните аренду автодома в Кыргызстане: кемпинговое снаряжение, велосипеды, SUP, детское кресло, спутниковая связь и индивидуальные маршруты."},
+    "en": {"title":"Camper Rental Extras & Camping Gear | Tian Way","description":"Customise your motorhome trip in Kyrgyzstan with camping gear, bikes, SUP boards, child seats, satellite connectivity and route planning."}
+  },
+  "faq": {
+    "ru": {"title":"Условия аренды автодома в Кыргызстане: FAQ — Tian Way","description":"Ответы на вопросы об аренде автодома: требования к водителю, маршруты, комплектация, стоимость, бронирование, предоплата и залог.","h1":"Вопросы об аренде","old_h1":"Остались вопросы?"},
+    "en": {"title":"Kyrgyzstan Motorhome Rental FAQ | Tian Way","description":"Learn about motorhome rental in Kyrgyzstan: driving requirements, routes, equipment, rental cost, booking, advance payment and deposit.","h1":"Rental FAQ","old_h1":"Any questions?"}
+  }
+}
