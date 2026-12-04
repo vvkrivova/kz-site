@@ -68,11 +68,13 @@
    Размеры — в единицах компьютерной карточки (1px макета = 1,673, т. к. карточка уменьшена zoom 361/604).
    Высота раскрытой карточки (--open-h) у каждого автодома своя — под длину его списков. */
 .car__details { width: 555px; height: auto; }
-/* раскрытие на телефоне — «шторкой»: текст стоит на месте, его открывает растущая карточка (overflow: hidden).
-   Без сдвига и проявления: страница здесь уменьшена (zoom и масштаб экрана), сдвиг на 8px получался дробным —
-   буквы плыли и в конце «вставали на место» (рывок на iPhone). При закрытии текст прячется, когда карточка уже свернулась. */
-.car__details { opacity: 1; translate: none; transition: visibility 0s .55s; }
-.car.is-open .car__details { translate: none; transition: visibility 0s; }
+/* раскрытие на телефоне — сразу, без анимации (04.12.2026). Страница здесь уменьшена (zoom и масштаб экрана):
+   любое движение внутри карточки Safari на iPhone рисует отдельным слоем, надписи на это время сдвигаются на долю
+   пикселя и в конце «встают на место». Так сначала дергался текст описания (сдвиг 8px, 03.12), потом — «Подробнее»
+   (рост карточки и поворот стрелки). Без переходов дергаться нечему. */
+.car__details { opacity: 1; translate: none; transition: none; }
+.car.is-open .car__details { translate: none; transition: none; }
+.car, .car__price, .car__choose, .car__alt, .car__more, .car__more svg { transition: none; }
 .car__details > * { position: static; left: auto !important; top: auto !important; width: auto !important; }
 .car__about { font: 300 16.73px/normal var(--font-body); }
 .car__h { margin-top: 20px; font: 600 18.4px/normal var(--font-body); white-space: normal; }
