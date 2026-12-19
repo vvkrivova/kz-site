@@ -23,9 +23,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Manrope:wght@300;400;500;600;700;800&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/fonts.css?v=77e4ec4c">
   <!-- масштаб считаем ДО отрисовки страницы, чтобы при обновлении она не «прыгала» -->
   <script>
     // телефоны (уже 768px) — мобильный макет шириной 402px (css/m-common.css), остальные — 1440px
@@ -45,6 +43,9 @@
       }, 4000);
     }
   </script>
+  <!-- телефон: фото блока «Первый раз за рулем» видно уже на первом экране — самое крупное на нем (LCP в PageSpeed);
+       браузер начинает качать его сразу, не дожидаясь стилей -->
+  <link rel="preload" as="image" href="../img/m/first-bg.webp" media="(max-width: 767px)" fetchpriority="high">
   <link rel="stylesheet" href="../css/style.css?v=9e586a1d">
   <link rel="stylesheet" href="../css/home.css?v=7bdf011e">
   <!-- мобильная версия (телефоны): те же элементы, координаты из мобильного макета Figma (Frame 151, ширина 402px) -->
@@ -168,10 +169,10 @@
       </div>
 
       <!-- коллаж -->
-      <img class="deco hero__photo-rv" src="../img/hero-photo-rv.webp" alt="Motorhome in the mountains of Kyrgyzstan at sunset">
-      <img class="deco hero__stamp-red" src="../img/stamp-red.webp" alt="">
-      <img class="deco hero__stamp-horses" src="../img/stamp-horses.webp" alt="">
-      <div class="deco hero__photo-bw"><img src="../img/photo-bw-horses.webp" alt="Horses and yurts in the mountain steppe"></div>
+      <img class="deco hero__photo-rv" src="../img/hero-photo-rv.webp" srcset="../img/m/hero-photo-rv.webp 650w, ../img/hero-photo-rv.webp 1024w" sizes="(max-width: 767px) 216px, 1024px" alt="Motorhome in the mountains of Kyrgyzstan at sunset">
+      <img class="deco hero__stamp-red" src="../img/stamp-red.webp" srcset="../img/m/stamp-red.webp 300w, ../img/stamp-red.webp 585w" sizes="(max-width: 767px) 100px, 585px" alt="">
+      <img class="deco hero__stamp-horses" src="../img/stamp-horses.webp" srcset="../img/m/stamp-horses.webp 300w, ../img/stamp-horses.webp 786w" sizes="(max-width: 767px) 100px, 786px" alt="">
+      <div class="deco hero__photo-bw"><img src="../img/photo-bw-horses.webp" srcset="../img/m/photo-bw-horses.webp 500w, ../img/photo-bw-horses.webp 1048w" sizes="(max-width: 767px) 166px, 1048px" alt="Horses and yurts in the mountain steppe"></div>
       <img class="deco hero__stamp-round" src="../img/stamp-round-logo.webp" alt="">
     </div>
   </section>
@@ -179,9 +180,9 @@
   <!-- ============ 2. ВЫБЕРИ ФОРМАТ ============ -->
   <section class="section formats" id="formats" data-center=".formats__panel">
     <div class="stage">
-      <img class="formats__cloud-1" src="../img/cloud-1.webp" alt="">
-      <div class="formats__valley"><img src="../img/mountain-valley.webp" alt=""></div>
-      <img class="formats__cloud-2" src="../img/cloud-2.webp" alt="">
+      <img class="formats__cloud-1" src="../img/cloud-1.webp" srcset="../img/m/cloud-1.webp 400w, ../img/cloud-1.webp 1318w" sizes="(max-width: 767px) 133px, 1318px" alt="">
+      <div class="formats__valley"><img loading="lazy" src="../img/mountain-valley.webp" alt=""></div>
+      <img class="formats__cloud-2" src="../img/cloud-2.webp" srcset="../img/m/cloud-2.webp 800w, ../img/cloud-2.webp 1703w" sizes="(max-width: 767px) 266px, 1703px" alt="">
       <div class="formats__panel"></div>
       <img class="formats__lines" src="../img/lines-format.webp" alt="">
 
@@ -190,33 +191,33 @@
       <article class="format-card format-card--rv">
         <h3 class="format-card__title" data-cms="home:formats.rent_title">Motorhome <br>rental</h3>
         <p class="format-card__text" data-cms="home:formats.rent_text">Pick a motorhome <br>and dates, plan your trip.</p>
-        <div class="format-card__img"><img src="../img/card-rv.webp" alt="Motorhomes by the lake"></div>
+        <div class="format-card__img"><img src="../img/card-rv.webp" srcset="../img/m/card-rv.webp 400w, ../img/card-rv.webp 953w" sizes="(max-width: 767px) 133px, 953px" alt="Motorhomes by the lake"></div>
       </article>
       <a class="format-btn format-btn--rv" href="rent">Motorhome rental</a>
 
       <article class="format-card format-card--tours">
         <h3 class="format-card__title" data-cms="home:formats.tours_title">Ready-made <br>trips</h3>
         <p class="format-card__text" data-cms="home:formats.tours_text">We’ll plan a trip <br>for you, your family <br>or your group.</p>
-        <div class="format-card__img"><img src="../img/card-tours.webp" alt="Eagle hunters on horseback in the steppe"></div>
+        <div class="format-card__img"><img src="../img/card-tours.webp" srcset="../img/m/card-tours.webp 400w, ../img/card-tours.webp 953w" sizes="(max-width: 767px) 133px, 953px" alt="Eagle hunters on horseback in the steppe"></div>
       </article>
       <a class="format-btn format-btn--tours" href="trips">Find a trip</a>
 
       <article class="format-card format-card--fishing">
         <h3 class="format-card__title" data-cms="home:formats.fishing_title">Fishing <br>and hunting</h3>
         <p class="format-card__text" data-cms="home:formats.fishing_text">Dedicated programmes for those <br>who come to Kyrgyzstan first <br>of all for fishing or hunting.</p>
-        <div class="format-card__img"><img src="../img/card-fishing.webp" alt="Angler on a mountain lake"></div>
+        <div class="format-card__img"><img src="../img/card-fishing.webp" srcset="../img/m/card-fishing.webp 550w, ../img/card-fishing.webp 1380w" sizes="(max-width: 767px) 183px, 1380px" alt="Angler on a mountain lake"></div>
       </article>
       <a class="format-btn format-btn--fishing" href="fishing">See programmes</a>
 
-      <div class="formats__clouds-a"><img src="../img/clouds-set.webp" alt=""></div>
-      <div class="formats__clouds-b"><img src="../img/clouds-set.webp" alt=""></div>
+      <div class="formats__clouds-a"><img src="../img/clouds-set.webp" srcset="../img/m/clouds-set.webp 1400w, ../img/clouds-set.webp 2172w" sizes="(max-width: 767px) 466px, 2172px" alt=""></div>
+      <div class="formats__clouds-b"><img src="../img/clouds-set.webp" srcset="../img/m/clouds-set.webp 1400w, ../img/clouds-set.webp 2172w" sizes="(max-width: 767px) 466px, 2172px" alt=""></div>
     </div>
   </section>
 
   <!-- ============ 3. ПЕРВЫЙ РАЗ ЗА РУЛЕМ АВТОДОМА? ============ -->
   <section class="section first">
     <div class="stage">
-      <img class="m-only first__cloud" src="../img/cloud-2.webp" alt=""><!-- только на телефоне: облако за горой, как в макете -->
+      <img class="m-only first__cloud" src="../img/cloud-2.webp" srcset="../img/m/cloud-2.webp 800w, ../img/cloud-2.webp 1703w" sizes="(max-width: 767px) 266px, 1703px" alt=""><!-- только на телефоне: облако за горой, как в макете -->
       <div class="first__bg"><picture><source media="(max-width: 767px)" srcset="../img/m/first-bg.webp"><img src="../img/first-bg.webp" alt="Mountain serpentine road in a gorge"></picture></div>
       <img class="first__edge" src="../img/svg/torn-edge.svg" alt="">
       <div class="first__shade"></div>
@@ -258,8 +259,8 @@
 
       <!-- элементы, заходящие на следующий блок -->
       <div class="deco first__topo"><img src="../img/topo-lines.webp" alt=""></div>
-      <img class="deco first__stamp-red" src="../img/stamp-red.webp" alt="">
-      <div class="deco first__photo-bw"><img src="../img/photo-bw-horses.webp" alt=""></div>
+      <img class="deco first__stamp-red" src="../img/stamp-red.webp" srcset="../img/m/stamp-red.webp 300w, ../img/stamp-red.webp 585w" sizes="(max-width: 767px) 100px, 585px" alt="">
+      <div class="deco first__photo-bw"><img src="../img/photo-bw-horses.webp" srcset="../img/m/photo-bw-horses.webp 500w, ../img/photo-bw-horses.webp 1048w" sizes="(max-width: 767px) 166px, 1048px" alt=""></div>
       <div class="deco first__route"><img src="../img/map/route-first.svg?v=3" alt=""></div>
     </div>
   </section>
@@ -271,13 +272,13 @@
       <h2 class="routes__title" data-cms="home:routes.title">Where a motorhome can really go</h2>
       <p class="routes__text" data-cms="home:routes.text">We don’t just mark pretty places on a map. We drive the routes ourselves and record what matters for a motorhome: the road, real travel time, campsites, water, fuel, mobile coverage and seasonal restrictions</p>
 
-      <img class="routes__mountains" src="../img/map-mountains-bottom.webp" alt="">
+      <img class="routes__mountains" src="../img/map-mountains-bottom.webp" srcset="../img/m/map-mountains-bottom.webp 1250w, ../img/map-mountains-bottom.webp 2167w" sizes="(max-width: 767px) 416px, 2167px" alt="">
       <img class="m-only routes__edge" src="../img/svg/torn-edge.svg" alt=""><!-- только на телефоне: рваный край внизу блока -->
 
       <!-- коллаж справа сверху -->
-            <div class="deco routes__photo-bw"><img src="../img/map/photo-bw-eagle.webp" alt="Golden eagle over the Tien Shan mountains"></div>
-      <img class="deco routes__photo-sunset" src="../img/map/photo-sunset-rv.webp" alt="Motorhome in a mountain valley at sunset">
-      <img class="deco routes__stamp-round" src="../img/map/stamp-round-logo.webp" alt="">
+            <div class="deco routes__photo-bw"><img loading="lazy" src="../img/map/photo-bw-eagle.webp" alt="Golden eagle over the Tien Shan mountains"></div>
+      <img loading="lazy" class="deco routes__photo-sunset" src="../img/map/photo-sunset-rv.webp" alt="Motorhome in a mountain valley at sunset">
+      <img loading="lazy" class="deco routes__stamp-round" src="../img/map/stamp-round-logo.webp" alt="">
       <img class="deco routes__stamp-horses" src="../img/map/stamp-horses.webp" alt="">
       <img class="deco routes__stamp-red" src="../img/map/stamp-red.webp" alt="">
       <img class="deco routes__route-top" src="../img/map/route-top.svg" alt="">
@@ -325,7 +326,7 @@
 
       <div class="review review--a" data-review-slot="0">
         <!-- фото и марки: у каждого отзыва свой набор (data-pics), он переезжает вместе с отзывом — js/home.js -->
-        <img class="review__pic review__pic--lake" data-pics="fishers" src="../img/review-lake.webp" alt="Mountain lake shore with trees">
+        <img class="review__pic review__pic--lake" data-pics="fishers" src="../img/review-lake.webp" srcset="../img/m/review-lake.webp 550w, ../img/review-lake.webp 872w" sizes="(max-width: 767px) 183px, 872px" alt="Mountain lake shore with trees">
         <article class="review__card">
           <img class="review__quote" src="../img/icon-quote.webp" alt="">
           <h3 class="review__name" data-review-name></h3>
@@ -336,10 +337,10 @@
           <p class="review__text" data-review-text></p>
           <button class="review__more" type="button" data-review-open>Read the full review</button>
         </article>
-        <img class="review__pic review__pic--friends" data-pics="fishers" src="../img/review-friends.webp" alt="Four friends in the mountains">
+        <img class="review__pic review__pic--friends" data-pics="fishers" src="../img/review-friends.webp" srcset="../img/m/review-friends.webp 500w, ../img/review-friends.webp 863w" sizes="(max-width: 767px) 166px, 863px" alt="Four friends in the mountains">
         <img class="review__pic review__pic--round-f" data-pics="fishers" src="../img/stamp-round-logo.webp" alt="">
-        <img class="review__pic review__pic--horses" data-pics="fishers" src="../img/stamp-horses.webp" alt="">
-        <img class="review__pic review__pic--red" data-pics="kirill" src="../img/stamp-red.webp" alt="" hidden>
+        <img class="review__pic review__pic--horses" data-pics="fishers" src="../img/stamp-horses.webp" srcset="../img/m/stamp-horses.webp 300w, ../img/stamp-horses.webp 786w" sizes="(max-width: 767px) 100px, 786px" alt="">
+        <img class="review__pic review__pic--red" data-pics="kirill" src="../img/stamp-red.webp" srcset="../img/m/stamp-red.webp 300w, ../img/stamp-red.webp 585w" sizes="(max-width: 767px) 100px, 585px" alt="" hidden>
         <img class="review__pic review__pic--fisher" data-pics="kirill" src="../img/review-fisher.webp" alt="Angler with a big fish on the lake shore" hidden>
         <img class="review__pic review__pic--round-k" data-pics="kirill" src="../img/stamp-round-logo.webp" alt="" hidden>
         <img class="review__pic review__pic--camels" data-pics="kirill" src="../img/review-camels.webp" alt="Camels in the steppe by the mountains" hidden>
@@ -347,7 +348,7 @@
 
       <div class="review review--b" data-review-slot="1">
         <!-- фото и марки: у каждого отзыва свой набор (data-pics), он переезжает вместе с отзывом — js/home.js -->
-        <img class="review__pic review__pic--lake" data-pics="fishers" src="../img/review-lake.webp" alt="Mountain lake shore with trees" hidden>
+        <img class="review__pic review__pic--lake" data-pics="fishers" src="../img/review-lake.webp" srcset="../img/m/review-lake.webp 550w, ../img/review-lake.webp 872w" sizes="(max-width: 767px) 183px, 872px" alt="Mountain lake shore with trees" hidden>
         <article class="review__card">
           <img class="review__quote" src="../img/icon-quote.webp" alt="">
           <h3 class="review__name" data-review-name></h3>
@@ -358,10 +359,10 @@
           <p class="review__text" data-review-text></p>
           <button class="review__more" type="button" data-review-open>Read the full review</button>
         </article>
-        <img class="review__pic review__pic--friends" data-pics="fishers" src="../img/review-friends.webp" alt="Four friends in the mountains" hidden>
+        <img class="review__pic review__pic--friends" data-pics="fishers" src="../img/review-friends.webp" srcset="../img/m/review-friends.webp 500w, ../img/review-friends.webp 863w" sizes="(max-width: 767px) 166px, 863px" alt="Four friends in the mountains" hidden>
         <img class="review__pic review__pic--round-f" data-pics="fishers" src="../img/stamp-round-logo.webp" alt="" hidden>
-        <img class="review__pic review__pic--horses" data-pics="fishers" src="../img/stamp-horses.webp" alt="" hidden>
-        <img class="review__pic review__pic--red" data-pics="kirill" src="../img/stamp-red.webp" alt="">
+        <img class="review__pic review__pic--horses" data-pics="fishers" src="../img/stamp-horses.webp" srcset="../img/m/stamp-horses.webp 300w, ../img/stamp-horses.webp 786w" sizes="(max-width: 767px) 100px, 786px" alt="" hidden>
+        <img class="review__pic review__pic--red" data-pics="kirill" src="../img/stamp-red.webp" srcset="../img/m/stamp-red.webp 300w, ../img/stamp-red.webp 585w" sizes="(max-width: 767px) 100px, 585px" alt="">
         <img class="review__pic review__pic--fisher" data-pics="kirill" src="../img/review-fisher.webp" alt="Angler with a big fish on the lake shore">
         <img class="review__pic review__pic--round-k" data-pics="kirill" src="../img/stamp-round-logo.webp" alt="">
         <img class="review__pic review__pic--camels" data-pics="kirill" src="../img/review-camels.webp" alt="Camels in the steppe by the mountains">
@@ -377,8 +378,8 @@
     <div class="stage">
       <img class="faq__topo" src="../img/topo-lines.webp" alt="">
       <div class="faq__mountains"><img src="../img/topo-mountains.svg" alt=""></div>
-      <img class="faq__compass" src="../img/compass.webp" alt="">
-      <img class="faq__coords" src="../img/compass-coords.webp" alt="">
+      <img loading="lazy" class="faq__compass" src="../img/compass.webp" alt="">
+      <img loading="lazy" class="faq__coords" src="../img/compass-coords.webp" alt="">
 
       <h2 class="faq__title" data-cms="home:faq.title">Any questions?</h2>
       <p class="faq__sub">Short answers to what people usually want to know before booking</p>
@@ -412,8 +413,8 @@
       <a class="faq__ask-btn" href="faq#ask" aria-label="Ask your question"><img src="../img/svg/faq-circle-arrow.svg" alt=""></a>
 
       <img class="faq__route" src="../img/map/dashed-route.webp" alt="">
-      <img class="faq__photo" src="../img/hero-photo-rv.webp" alt="">
-      <img class="faq__stamp-horses" src="../img/stamp-horses.webp" alt="">
+      <img class="faq__photo" src="../img/hero-photo-rv.webp" srcset="../img/m/hero-photo-rv.webp 650w, ../img/hero-photo-rv.webp 1024w" sizes="(max-width: 767px) 216px, 1024px" alt="">
+      <img class="faq__stamp-horses" src="../img/stamp-horses.webp" srcset="../img/m/stamp-horses.webp 300w, ../img/stamp-horses.webp 786w" sizes="(max-width: 767px) 100px, 786px" alt="">
       <img class="faq__stamp-round" src="../img/stamp-round-logo.webp" alt="">
     </div>
   </section>
@@ -425,8 +426,8 @@
       <div class="m-only trip__fade"></div><!-- только на телефоне: затемнение под подвалом -->
       <img class="m-only trip__route" src="../img/map/dashed-route.webp" alt=""><!-- только на телефоне: пунктир под заголовком -->
       <div class="trip__topo"><img src="../img/topo-lines.webp" alt=""></div>
-      <img class="trip__photo" src="../img/hero-photo-rv.webp" alt="">
-      <img class="trip__stamp-red" src="../img/stamp-red.webp" alt="">
+      <img class="trip__photo" src="../img/hero-photo-rv.webp" srcset="../img/m/hero-photo-rv.webp 650w, ../img/hero-photo-rv.webp 1024w" sizes="(max-width: 767px) 216px, 1024px" alt="">
+      <img class="trip__stamp-red" src="../img/stamp-red.webp" srcset="../img/m/stamp-red.webp 300w, ../img/stamp-red.webp 585w" sizes="(max-width: 767px) 100px, 585px" alt="">
       <div class="trip__panel"></div>
 
       <h2 class="trip__title" data-cms="home:trip.title">We’ll plan a trip for you</h2>
@@ -527,8 +528,8 @@
         </div>
       </form>
 
-      <img class="trip__stamp-horses" src="../img/stamp-horses.webp" alt="">
-      <div class="trip__photo-bw"><img src="../img/photo-bw-horses.webp" alt=""></div>
+      <img class="trip__stamp-horses" src="../img/stamp-horses.webp" srcset="../img/m/stamp-horses.webp 300w, ../img/stamp-horses.webp 786w" sizes="(max-width: 767px) 100px, 786px" alt="">
+      <div class="trip__photo-bw"><img src="../img/photo-bw-horses.webp" srcset="../img/m/photo-bw-horses.webp 500w, ../img/photo-bw-horses.webp 1048w" sizes="(max-width: 767px) 166px, 1048px" alt=""></div>
       <!-- подвал: одинаковый на всех страницах (стили — css/style.css, «Подвал»); footer--dark — на темном фоне -->
       <footer class="footer footer--dark">
         <a class="footer__logo" href="./" aria-label="Tian Way — home"><img src="../img/logo-footer-dark.webp" alt="Tian Way"></a>
@@ -551,10 +552,10 @@
   <!-- элементы коллажа, лежащие поверх стыков блоков (координаты страницы) -->
   <div class="page-overlay" aria-hidden="true">
     <div class="ov-lines-a"><img src="../img/lines-hero.webp" alt=""></div>
-    <div class="ov-tape"><img src="../img/torn-tape-rendered.webp" alt=""></div>
-    <div class="ov-photo-bw"><img src="../img/photo-bw-horses.webp" alt=""></div>
+    <div class="ov-tape"><img loading="lazy" src="../img/torn-tape-rendered.webp" alt=""></div>
+    <div class="ov-photo-bw"><img src="../img/photo-bw-horses.webp" srcset="../img/m/photo-bw-horses.webp 500w, ../img/photo-bw-horses.webp 1048w" sizes="(max-width: 767px) 166px, 1048px" alt=""></div>
     <div class="ov-lines-b"><img src="../img/lines-hero.webp" alt=""></div>
-    <div class="ov-clouds"><img src="../img/clouds-set.webp" alt=""></div>
+    <div class="ov-clouds"><img src="../img/clouds-set.webp" srcset="../img/m/clouds-set.webp 1400w, ../img/clouds-set.webp 2172w" sizes="(max-width: 767px) 466px, 2172px" alt=""></div>
     <!-- только на телефоне: лента под первым экраном (готовые картинки из Figma) -->
     <div class="m-only ov-m-tape"><img src="../img/m/tape-1.webp" alt=""><img src="../img/m/tape-2.webp" alt=""></div>
     <!-- только на телефоне: круглая марка первого экрана — поверх ленты, как в мобильном макете -->
@@ -567,6 +568,6 @@
   <script src="../js/main.js?v=4efed692"></script>
 <script src="../data/routes.en.js?v=6f265787"></script>
 <script src="../data/reviews.en.js?v=ade7cbd3"></script>
-<script src="../js/home.js?v=8f823678"></script>
+<script src="../js/home.js?v=3d6c6f6b"></script>
 </body>
 </html>

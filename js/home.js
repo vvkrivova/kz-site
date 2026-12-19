@@ -10,7 +10,9 @@
 (function heroIntro() {
   const html = document.documentElement;
   if (!html.classList.contains('hero-wait')) return;
-  const imgs = [...document.querySelectorAll('.hero img, .ov-tape img, .ov-photo-bw img, .ov-lines-a img, .ov-lines-b img')];
+  // только видимые: скрытые на телефоне (display: none) с loading="lazy" не загрузятся никогда — ждать их нельзя
+  const imgs = [...document.querySelectorAll('.hero img, .ov-tape img, .ov-photo-bw img, .ov-lines-a img, .ov-lines-b img')]
+    .filter((img) => img.getClientRects().length);
   const ready = (img) => (img.complete
     ? (img.decode ? img.decode().catch(() => {}) : Promise.resolve())
     : new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); }));

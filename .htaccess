@@ -31,3 +31,25 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+)$ $1.html [L]
+
+# сколько браузеру хранить файлы (20.12.2026, по отчету PageSpeed: картинки не кэшировались — каждый заход заново 5 МБ).
+# Стили и скрипты с меткой версии (?v=… — ставит tools/build.py по содержимому) — год: после правки метка новая, браузер
+# скачает заново. Без метки — час. Картинки — 30 дней (меток нет; замена фото тем же именем дойдет не сразу у тех,
+# кто уже заходил). Шрифты — год. Страницы — всегда сверять с сервером (no-cache), чтобы правки были видны сразу.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpe?g|png|gif|svg|ico|avif)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(woff2?|ttf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <If "%{QUERY_STRING} =~ /(^|&)v=[\w-]+/ && %{REQUEST_URI} =~ /\.(css|js)$/">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
