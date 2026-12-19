@@ -43,9 +43,6 @@
       }, 4000);
     }
   </script>
-  <!-- телефон: фото блока «Первый раз за рулем» видно уже на первом экране — самое крупное на нем (LCP в PageSpeed);
-       браузер начинает качать его сразу, не дожидаясь стилей -->
-  <link rel="preload" as="image" href="../img/m/first-bg.webp" media="(max-width: 767px)" fetchpriority="high">
   <link rel="stylesheet" href="../css/style.css?v=9e586a1d">
   <link rel="stylesheet" href="../css/home.css?v=7bdf011e">
   <!-- мобильная версия (телефоны): те же элементы, координаты из мобильного макета Figma (Frame 151, ширина 402px) -->
@@ -184,7 +181,7 @@
       <div class="formats__valley"><img loading="lazy" src="../img/mountain-valley.webp" alt=""></div>
       <img class="formats__cloud-2" src="../img/cloud-2.webp" srcset="../img/m/cloud-2.webp 800w, ../img/cloud-2.webp 1703w" sizes="(max-width: 767px) 266px, 1703px" alt="">
       <div class="formats__panel"></div>
-      <img class="formats__lines" src="../img/lines-format.webp" alt="">
+      <img class="formats__lines" src="../img/lines-format.webp" fetchpriority="high" alt="">
 
       <h2 class="formats__title" data-cms="home:formats.title">Choose your travel format</h2>
 
