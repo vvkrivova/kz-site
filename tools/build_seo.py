@@ -9,6 +9,9 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree as ET
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from langs import BY_CODE, DEFAULT, ENABLED, OTHERS  # реестр языков data/i18n/languages.json (21.12.2026)
 
 SITE = 'https://tianway.kg/'
 SM = 'http://www.sitemaps.org/schemas/sitemap/0.9'
@@ -31,7 +34,8 @@ class Head(HTMLParser):
 
 
 def url(stem, lang):
-    return SITE + ('en/' if lang == 'en' else '') + ('' if stem == 'index' else stem)
+    return SITE + BY_CODE[lang]['prefix'] + ('' if stem == 'index' else stem)
+
 
 
 def plain(s):
@@ -56,7 +60,7 @@ def schema(stem, lang, meta, text, site, root):
     org_id = SITE+'#organization'; web_id = SITE+'#website'
     h = re.search(r'<h1\b[^>]*>(.*?)</h1>',text,re.I|re.S)
     heading = plain(h.group(1)) if h else meta['title']
-    page = {'@type':'WebPage','@id':u+'#webpage','url':u,'name':meta['title'],'description':meta['description'],'inLanguage':lang,'isPartOf':{'@id':web_id},'publisher':{'@id':org_id}}
+    page = {'@type':'WebPage','@id':u+'#webpage','url':u,'name':meta['title'],'description':meta['description'],'inLanguage':BY_CODE[lang]['hreflang'],'isPartOf':{'@id':web_id},'publisher':{'@id':org_id}}
     graph = [page]
     if stem == 'index':
         org = {'@type':'Organization','@id':org_id,'name':'Tian Way','url':SITE}
@@ -65,7 +69,7 @@ def schema(stem, lang, meta, text, site, root):
         if site.get('email'): org['email']=site['email']
         profiles=[site[k] for k in ('instagram','telegram') if isinstance(site.get(k),str) and site[k].startswith('https://')]
         if profiles: org['sameAs']=profiles
-        graph += [org, {'@type':'WebSite','@id':web_id,'url':SITE,'name':'Tian Way','publisher':{'@id':org_id},'inLanguage':['ru','en']}]
+        graph += [org, {'@type':'WebSite','@id':web_id,'url':SITE,'name':'Tian Way','publisher':{'@id':org_id},'inLanguage':[l['hreflang'] for l in ENABLED]}]
     elif meta.get('service'):
         entity={'@type':'Service','@id':u+'#service','name':meta['service'],'description':meta['description'],'url':u,'provider':{'@id':org_id},'areaServed':{'@type':'Country','name':'Kyrgyzstan'}}
         graph.append(entity); page['mainEntity']={'@id':entity['@id']}
@@ -74,7 +78,7 @@ def schema(stem, lang, meta, text, site, root):
         graph.append(entity); page['mainEntity']={'@id':entity['@id']}
         # The site's tour pages link to the catalogue via their dates/CTA links.
         bc={'@type':'BreadcrumbList','@id':u+'#breadcrumb','itemListElement':[
-            {'@type':'ListItem','position':1,'name':'Туры' if lang=='ru' else 'Tours','item':url('trips',lang)},
+            {'@type':'ListItem','position':1,'name':BY_CODE[lang].get('tours_word','Tours'),'item':url('trips',lang)},
             {'@type':'ListItem','position':2,'name':heading,'item':u}]}
         graph.append(bc); page['breadcrumb']={'@id':bc['@id']}
     return {'@context':'https://schema.org','@graph':graph}
@@ -84,11 +88,11 @@ def main(root):
     manifest=json.loads((root/'data/seo.json').read_text(encoding='utf-8'))
     site=json.loads((root/'data/site.json').read_text(encoding='utf-8'))
     js=root/'js/lang-detect.js'; stamp=hashlib.md5(js.read_bytes()).hexdigest()[:8]
-    paths=sorted([*root.glob('*.html'),*(root/'en').glob('*.html')])
+    paths=sorted([*root.glob('*.html'),*[q for l in OTHERS for q in (root/l['prefix'].rstrip('/')).glob('*.html')]])
     assert paths, 'No HTML pages'
     planned={}; eligible={}; changed=[]
     for p in paths:
-        lang='en' if p.parent.name=='en' else 'ru'; stem=p.stem; u=url(stem,lang)
+        lang=next((l['code'] for l in OTHERS if p.parent.name==l['prefix'].rstrip('/')),DEFAULT['code']); stem=p.stem; u=url(stem,lang)
         s=p.read_text(encoding='utf-8'); old=s; h=Head(s)
         # Fail before writing on unexpected canonical, rather than publishing wrong URLs.
         if h.canon()!=[u]: raise ValueError(f'{p}: expected self-canonical {u}, got {h.canon()}')
@@ -101,7 +105,7 @@ def main(root):
             if m.get('h1'):
                 def update_heading(match):
                     allowed = {m['old_h1'], m['h1']}
-                    if lang == 'en':
+                    if lang != DEFAULT['code']:
                         ru = manifest[stem]['ru']
                         allowed.update(x for x in (ru.get('old_h1'),ru.get('h1')) if x)
                     if plain(match.group(2)) not in allowed:
@@ -124,8 +128,8 @@ def main(root):
     tree=ET.Element(f'{{{SM}}}urlset')
     for (stem,lang),u in sorted(eligible.items(),key=lambda x:(x[0][0],x[0][1]!='ru')):
         elem=ET.SubElement(tree,f'{{{SM}}}url'); ET.SubElement(elem,f'{{{SM}}}loc').text=u
-        if (stem,'ru') in eligible and (stem,'en') in eligible:
-            for alt,target in [('ru',eligible[(stem,'ru')]),('en',eligible[(stem,'en')]),('x-default',eligible[(stem,'ru')])]:
+        if all((stem,l['code']) in eligible for l in ENABLED):
+            for alt,target in [(l['hreflang'],eligible[(stem,l['code'])]) for l in ENABLED]+[('x-default',eligible[(stem,DEFAULT['code'])])]:
                 ET.SubElement(elem,f'{{{XH}}}link',{'rel':'alternate','hreflang':alt,'href':target})
     ET.indent(tree,space='  ')
     xml='<?xml version="1.0" encoding="UTF-8"?>\n'+ET.tostring(tree,encoding='unicode')+'\n'

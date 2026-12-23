@@ -27,6 +27,13 @@
   --stage-w: 1440px;
   --page-gutter: 0px; /* поля слева и справа (пробовали 40px — убрали); масштаб учитывает их в js/main.js */
 }
+/* китайская версия (21.12.2026): латиница и цифры — шрифтами сайта, иероглифы — системным китайским шрифтом
+   (на сайте его нет; PingFang — Apple, Microsoft YaHei — Windows, Noto Sans SC — Android/Linux). Без загрузки
+   внешних шрифтов — сбой шрифта не мешает странице и форме (ТЗ, п. 6) */
+html[lang="zh-Hans"] {
+  --font-display: "Oswald", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-body: "Manrope", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -49,7 +56,7 @@ button[aria-busy="true"] { opacity: .6; cursor: progress; }
 
 .page { width: var(--stage-w); margin: 0 0 0 var(--page-gutter); transform-origin: 0 0; transform: scale(var(--page-scale, 1)); background: var(--beige); /* цвет блоков — чтобы на стыках не просвечивало светлое */ }
 /* масштаб задаёт js/main.js; лишнее за пределами масштабированной страницы обрезаем */
-html { overflow-x: hidden; }
+html { overflow-x: hidden; scrollbar-gutter: stable; }
 /* clip (а не hidden): обрезает, но не создаёт прокручиваемый контейнер — иначе якоря ломают прокрутку */
 body { overflow: clip; }
 
@@ -91,18 +98,31 @@ body { overflow: clip; }
 .lang__globe { width: 20px; height: 20px; flex: none; }
 .lang__ch { width: 10px; height: 6px; flex: none; transition: rotate .25s ease; }
 .lang.is-open .lang__ch { rotate: 180deg; }
-.lang__cur::before { content: "RU"; }
-html[lang="en"] .lang__cur::before { content: "EN"; }
 .lang__list {
-  position: absolute; left: -8px; top: calc(100% + 8px); width: 132px; margin: 0; padding: 6px 0; list-style: none;
+  display: none; position: absolute; left: -8px; top: calc(100% + 8px); width: 132px; margin: 0; padding: 6px 0; list-style: none;
   border-radius: 8px; background: #fdf8f1; box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
-  opacity: 0; visibility: hidden; translate: 0 -4px; transition: opacity .2s ease, translate .2s ease, visibility 0s .2s;
 }
-.lang.is-open .lang__list { opacity: 1; visibility: visible; translate: 0 0; transition: opacity .2s ease, translate .2s ease; }
+.lang.is-open .lang__list { display: block; animation: lang-open .18s ease; }
+@keyframes lang-open { from { opacity: 0; translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) {
+  .lang__ch { transition: none; }
+  .lang.is-open .lang__list { animation: none; }
+}
+@media print {
+  html, body { height: auto !important; overflow: visible !important; }
+  .page { width: auto !important; margin: 0 !important; transform: none !important; }
+  .lang-wrap, .money-toast, .pp__up, .wechat { display: none !important; }
+}
+@media (forced-colors: active) {
+  .corner-logo__img, .faqp__logo, .pp__logo { forced-color-adjust: none; background-color: LinkText; }
+  .trip-consent__box, .rb-pay__dot { border-color: ButtonText; }
+  .trip-consent input:checked + .trip-consent__box::after, .rb-pay__dot::after { background-color: Highlight; }
+}
 .lang__list a { display: flex; justify-content: space-between; padding: 9px 14px; font: 500 15px/1 var(--font-body); color: #2a2320; text-decoration: none; }
 .lang__list a:hover, .lang__list a:focus-visible { background: rgba(222, 72, 17, .08); outline: none; }
-html[lang="ru"] .lang__list a[hreflang="ru"], html[lang="en"] .lang__list a[hreflang="en"] { color: var(--orange-map); font-weight: 700; }
-html[lang="ru"] .lang__list a[hreflang="ru"]::after, html[lang="en"] .lang__list a[hreflang="en"]::after { content: "✓"; }
+/* язык страницы: подпись кнопки (.lang__cur) и отметку aria-current ставит сборка — новый язык не требует правок здесь */
+.lang__list a[aria-current] { color: var(--orange-map); font-weight: 700; }
+.lang__list a[aria-current]::after { content: "✓"; }
 /* на страницах, где в шапке только логотип (путешествия), и на обложке тура — справа, где обычно иконки */
 .header--logo-only .lang-wrap { right: 58px; }
 .lang--tour { position: absolute; left: auto; right: 58px; top: 34px; z-index: 3; }
@@ -112,9 +132,10 @@ html[lang="ru"] .lang__list a[hreflang="ru"]::after, html[lang="en"] .lang__list
 .cur__sym { font-weight: 700; }
 /* без html[data-cur] — сомы (валюта по умолчанию) */
 .cur__sym { display: none; } .cur__code::before { content: "KGS"; }
-html[data-cur="RUB"] .cur__sym, html[data-cur="USD"] .cur__sym { display: inline; }
+html[data-cur="RUB"] .cur__sym, html[data-cur="USD"] .cur__sym, html[data-cur="CNY"] .cur__sym { display: inline; }
 html[data-cur="RUB"] .cur__sym::before { content: "₽"; } html[data-cur="RUB"] .cur__code::before { content: "RUB"; }
 html[data-cur="USD"] .cur__sym::before { content: "$"; } html[data-cur="USD"] .cur__code::before { content: "USD"; }
+html[data-cur="CNY"] .cur__sym::before { content: "¥"; } html[data-cur="CNY"] .cur__code::before { content: "CNY"; }
 .cur .lang__list { left: auto; right: -8px; width: 156px; } /* открывается влево: справа от валюты бывает край экрана (путешествия, туры, аренда) */
 .cur .lang__list button {
   display: flex; align-items: center; width: 100%; padding: 9px 14px; border: 0; background: none; cursor: pointer; text-align: left;
@@ -124,9 +145,18 @@ html[data-cur="USD"] .cur__sym::before { content: "$"; } html[data-cur="USD"] .c
 .cur .lang__list b { flex: none; width: 40px; font-weight: 700; }
 .cur .lang__list span { flex: 1; }
 html:not([data-cur]) .cur [data-cur-opt="KGS"], html[data-cur="RUB"] .cur [data-cur-opt="RUB"],
-html[data-cur="USD"] .cur [data-cur-opt="USD"], html[data-cur="KGS"] .cur [data-cur-opt="KGS"] { color: var(--orange-map); font-weight: 700; }
+html[data-cur="USD"] .cur [data-cur-opt="USD"], html[data-cur="CNY"] .cur [data-cur-opt="CNY"],
+html[data-cur="KGS"] .cur [data-cur-opt="KGS"] { color: var(--orange-map); font-weight: 700; }
 html:not([data-cur]) .cur [data-cur-opt="KGS"]::after, html[data-cur="RUB"] .cur [data-cur-opt="RUB"]::after,
-html[data-cur="USD"] .cur [data-cur-opt="USD"]::after, html[data-cur="KGS"] .cur [data-cur-opt="KGS"]::after { content: "✓"; }
+html[data-cur="USD"] .cur [data-cur-opt="USD"]::after, html[data-cur="CNY"] .cur [data-cur-opt="CNY"]::after,
+html[data-cur="KGS"] .cur [data-cur-opt="KGS"]::after { content: "✓"; }
+
+/* курса выбранной валюты нет — плашка внизу экрана (js/main.js, Money); вне масштабируемой страницы, пиксели экрана */
+.money-toast {
+  position: fixed; left: 50%; bottom: 20px; z-index: 1001; translate: -50% 0; width: max-content; max-width: calc(100% - 32px);
+  padding: 12px 18px; border-radius: 8px; background: #2a2320; color: #f1e7d9; box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  font: 500 15px/1.4 var(--font-body); text-align: center; cursor: pointer;
+}
 
 /* =========================================================
    ФОРМЫ: согласие на обработку данных, анимации «Спасибо», календарь дат

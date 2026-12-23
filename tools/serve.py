@@ -32,12 +32,19 @@ def nbkr_rates():
             out = {'ok': True, 'date': f'{y}-{m}-{d}', 'source': 'НБКР'}
             for c in root.findall('Currency'):
                 code = c.get('ISOCode')
-                if code in ('USD', 'RUB'):
+                if code in ('USD', 'RUB', 'CNY'):
                     out[code] = round(float(c.find('Value').text.replace(',', '.')) / float(c.find('Nominal').text.replace(',', '.')), 6)
+                    if code == 'CNY':
+                        out['CNY_date'] = out['date']   # юань — со своей датой, как на хостинге (api/rates-lib.php)
             _RATES.update(at=time.time(), data=out)
         except Exception as e:  # noqa: BLE001 — только для проверки на компьютере
             print('курс НБКР не получен:', e)
-    return _RATES['data'] or {'ok': False, 'reason': 'none'}
+    data = _RATES['data']
+    if not data:
+        return {'ok': False, 'reason': 'none'}
+    if os.environ.get('TW_RATES') == 'nocny':
+        return {k: v for k, v in data.items() if not k.startswith('CNY')}
+    return data
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -64,4 +71,4 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == '__main__':
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8090
-    http.server.ThreadingHTTPServer(('', port), Handler).serve_forever()
+    http.server.ThreadingHTTPServer(('127.0.0.1', port), Handler).serve_forever()

@@ -6,6 +6,7 @@
    ТЗ: «Интеграция сайта TianWay с Битрикс24», финальная редакция (ноябрь 2026).
    ========================================================= */
 
+@ini_set('display_errors', '0');
 date_default_timezone_set('Asia/Bishkek'); // даты выдачи и возврата — по времени Бишкека
 
 // автодомы сайта (data-car) → ресурс «Онлайн-записи» и вариант поля сделки «Автодом» (подтверждены через REST)
@@ -134,16 +135,19 @@ function tw_tmp($name)
     return $dir . '/' . $name;
 }
 
-/** день «ГГГГ-ММ-ДД» → Unix-время начала этого дня по Бишкеку */
+/** день «ГГГГ-ММ-ДД» → Unix-время начала этого дня по Бишкеку (без автоперекрутки невалидных дат вроде 2026-02-31) */
 function tw_day_ts($day)
 {
+    if (!is_string($day) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $day)) {
+        return null;
+    }
     $d = DateTime::createFromFormat('!Y-m-d', $day, new DateTimeZone('Asia/Bishkek'));
-    return $d ? $d->getTimestamp() : null;
+    return ($d && $d->format('Y-m-d') === $day) ? $d->getTimestamp() : null;
 }
 
 function tw_valid_day($day)
 {
-    return is_string($day) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $day) && tw_day_ts($day) !== null;
+    return tw_day_ts($day) !== null;
 }
 
 /**
@@ -185,10 +189,10 @@ function tw_bookings($resources, $fromTs, $toTs)
         } elseif (count($list) >= 50) {
             $start += 50;
         } else {
-            break;
+            return $out;
         }
     }
-    return $out;
+    throw new TwBitrixError('booking.v1.booking.list: превышен лимит страниц (40)');
 }
 
 function tw_busy($fromDay, $toDay, $cars = null)
@@ -242,7 +246,7 @@ function tw_overlap($ranges, $fromDay, $toDay)
     return null;
 }
 
-/** описания пользовательских полей сделки (тип, варианты списков) — один раз в сутки */
+/** описания пользовательских полей сделки (тип, варианты списков) — все страницы по 50, кэш сутки */
 function tw_deal_fields()
 {
     $cache = tw_tmp('deal-fields.json');
@@ -253,16 +257,30 @@ function tw_deal_fields()
         }
     }
     $fields = array();
-    $res = tw_call('crm.deal.userfield.list', array('filter' => array()));
-    foreach ((isset($res['result']) ? $res['result'] : array()) as $f) {
-        if (isset($f['FIELD_NAME'])) {
-            $fields[$f['FIELD_NAME']] = array(
-                'type' => isset($f['USER_TYPE_ID']) ? $f['USER_TYPE_ID'] : 'string',
-                'list' => isset($f['LIST']) ? $f['LIST'] : array(),
-            );
+    $start = 0;
+    for ($page = 0; $page < 20; $page++) {
+        $res = tw_call('crm.deal.userfield.list', array('filter' => array(), 'start' => $start));
+        $list = isset($res['result']) && is_array($res['result']) ? $res['result'] : array();
+        foreach ($list as $f) {
+            if (isset($f['FIELD_NAME'])) {
+                $fields[$f['FIELD_NAME']] = array(
+                    'type' => isset($f['USER_TYPE_ID']) ? $f['USER_TYPE_ID'] : 'string',
+                    'list' => isset($f['LIST']) ? $f['LIST'] : array(),
+                );
+            }
+        }
+        if (isset($res['next']) && (int) $res['next'] > $start) {
+            $start = (int) $res['next'];
+        } elseif (count($list) >= 50) {
+            $start += 50;
+        } else {
+            break;
         }
     }
-    @file_put_contents($cache, json_encode($fields));
+    $tmp = $cache . '.' . getmypid();
+    if (@file_put_contents($tmp, json_encode($fields)) !== false) {
+        @rename($tmp, $cache);
+    }
     return $fields;
 }
 

@@ -1,4 +1,4 @@
-# собирает tools/build_en.py (python3 tools/build.py) — руками не править
+# собирает tools/build_i18n.py (python3 tools/build.py) — руками не править
 User-agent: *
 Disallow: /api/
 Disallow: /lead.php

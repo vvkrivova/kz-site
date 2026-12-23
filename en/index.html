@@ -16,6 +16,7 @@
        ВАЖНО: когда появится домен, заменить адреса на полные, например https://tianway.kg/img/meta/og-image.jpg -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
   <meta property="og:site_name" content="Tian Way">
   <meta property="og:title" content="Motorhome Travel &amp; Campervan Tours in Kyrgyzstan | Tian Way">
   <meta property="og:description" content="Explore Kyrgyzstan with Tian Way. Rent a motorhome or campervan, discover Issyk-Kul Lake or request a tailor-made journey.">
@@ -43,13 +44,12 @@
       }, 4000);
     }
   </script>
-  <link rel="stylesheet" href="../css/style.css?v=9e586a1d">
+  <link rel="stylesheet" href="../css/style.css?v=27efdd79">
   <link rel="stylesheet" href="../css/home.css?v=7bdf011e">
   <!-- мобильная версия (телефоны): те же элементы, координаты из мобильного макета Figma (Frame 151, ширина 402px) -->
-  <link rel="stylesheet" href="../css/m-common.css?v=6491ed54" media="(max-width: 767px)">
-  <link rel="stylesheet" href="../css/m-home.css?v=1cb250a3" media="(max-width: 767px)">
+  <link rel="stylesheet" href="../css/m-common.css?v=009e3089" media="(max-width: 767px)">
+  <link rel="stylesheet" href="../css/m-home.css?v=bf4d6002" media="(max-width: 767px)">
   <meta property="og:url" content="https://tianway.kg/en/">
-  <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:title" content="Motorhome Travel &amp; Campervan Tours in Kyrgyzstan | Tian Way">
   <meta name="twitter:description" content="Explore Kyrgyzstan with Tian Way. Rent a motorhome or campervan, discover Issyk-Kul Lake or request a tailor-made journey.">
   <meta name="twitter:image" content="https://tianway.kg/img/meta/og-image.jpg">
@@ -58,7 +58,7 @@
   <link rel="alternate" hreflang="ru" href="https://tianway.kg/">
   <link rel="alternate" hreflang="en" href="https://tianway.kg/en/">
   <link rel="alternate" hreflang="x-default" href="https://tianway.kg/">
-  <script src="../js/lang-detect.js?v=d0372dbb"></script>
+  <script src="../js/lang-detect.js?v=a92bf844"></script>
   <!-- /языки -->
   <!-- TW SEO JSON-LD -->
   <script type="application/ld+json">
@@ -139,10 +139,10 @@
         <!-- язык -->
         <div class="lang-wrap">
           <div class="lang" data-lang>
-            <button class="lang__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Site language"><svg class="lang__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5z"/></svg><span class="lang__cur"></span><svg class="lang__ch" viewBox="0 0 10 6" fill="none" stroke="currentColor" aria-hidden="true"><path d="M.5.5 5 5 9.5.5"/></svg></button>
+            <button class="lang__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Site language"><svg class="lang__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5z"/></svg><span class="lang__cur">EN</span><svg class="lang__ch" viewBox="0 0 10 6" fill="none" stroke="currentColor" aria-hidden="true"><path d="M.5.5 5 5 9.5.5"/></svg></button>
             <ul class="lang__list">
               <li><a href="../" hreflang="ru" data-lang-link lang="ru">Русский</a></li>
-              <li><a href="./" hreflang="en" data-lang-link lang="en">English</a></li>
+              <li><a href="./" hreflang="en" data-lang-link lang="en" aria-current="true">English</a></li>
             </ul>
           </div>
           <div class="lang cur" data-lang>
@@ -150,6 +150,7 @@
             <ul class="lang__list">
               <li><button type="button" data-cur-opt="RUB"><b>₽</b><span>Rubles</span></button></li>
               <li><button type="button" data-cur-opt="USD"><b>$</b><span>US dollars</span></button></li>
+              <li><button type="button" data-cur-opt="CNY"><b>¥</b><span>Chinese yuan</span></button></li>
               <li><button type="button" data-cur-opt="KGS"><b>som</b><span>Soms</span></button></li>
             </ul>
           </div>
@@ -219,7 +220,7 @@
       <img class="first__edge" src="../img/svg/torn-edge.svg" alt="">
       <div class="first__shade"></div>
       <h2 class="first__title" data-cms="home:first.title">First time driving a&nbsp;motorhome?</h2>
-      <img class="m-only first__road" src="../img/m/first-road.webp" alt=""><!-- только на телефоне: извилистая дорога между шагами -->
+      <img loading="lazy" class="m-only first__road" src="../img/m/first-road.webp" alt=""><!-- только на телефоне: извилистая дорога между шагами -->
 
       <span class="first__spot first__spot--1"></span>
       <span class="first__spot first__spot--2"></span>
@@ -270,7 +271,7 @@
       <p class="routes__text" data-cms="home:routes.text">We don’t just mark pretty places on a map. We drive the routes ourselves and record what matters for a motorhome: the road, real travel time, campsites, water, fuel, mobile coverage and seasonal restrictions</p>
 
       <img class="routes__mountains" src="../img/map-mountains-bottom.webp" srcset="../img/m/map-mountains-bottom.webp 1250w, ../img/map-mountains-bottom.webp 2167w" sizes="(max-width: 767px) 416px, 2167px" alt="">
-      <img class="m-only routes__edge" src="../img/svg/torn-edge.svg" alt=""><!-- только на телефоне: рваный край внизу блока -->
+      <img loading="lazy" class="m-only routes__edge" src="../img/svg/torn-edge.svg" alt=""><!-- только на телефоне: рваный край внизу блока -->
 
       <!-- коллаж справа сверху -->
             <div class="deco routes__photo-bw"><img loading="lazy" src="../img/map/photo-bw-eagle.webp" alt="Golden eagle over the Tien Shan mountains"></div>
@@ -421,7 +422,7 @@
     <div class="stage">
       <img class="trip__bg" src="../img/form-bg.webp" alt="">
       <div class="m-only trip__fade"></div><!-- только на телефоне: затемнение под подвалом -->
-      <img class="m-only trip__route" src="../img/map/dashed-route.webp" alt=""><!-- только на телефоне: пунктир под заголовком -->
+      <img loading="lazy" class="m-only trip__route" src="../img/map/dashed-route.webp" alt=""><!-- только на телефоне: пунктир под заголовком -->
       <div class="trip__topo"><img src="../img/topo-lines.webp" alt=""></div>
       <img class="trip__photo" src="../img/hero-photo-rv.webp" srcset="../img/m/hero-photo-rv.webp 650w, ../img/hero-photo-rv.webp 1024w" sizes="(max-width: 767px) 216px, 1024px" alt="">
       <img class="trip__stamp-red" src="../img/stamp-red.webp" srcset="../img/m/stamp-red.webp 300w, ../img/stamp-red.webp 585w" sizes="(max-width: 767px) 100px, 585px" alt="">
@@ -488,9 +489,9 @@
           <label class="trip-consent" style="left:422px; top:715px;">
             <input type="checkbox" name="consent">
             <span class="trip-consent__box"></span>
-            <span class="trip-consent__text">I agree to the processing of my personal data under the&nbsp;<a href="#">Data Processing Consent</a>&nbsp;and have read the&nbsp;<a href="privacy">Privacy Policy</a>.</span>
+            <span class="trip-consent__text">I agree to the processing of my personal data<span class="consent-doc" hidden> under the&nbsp;<a href="#">Data Processing Consent</a></span>&nbsp;and have read the&nbsp;<a href="privacy">Privacy Policy</a>.</span>
           </label>
-          <p class="trip-error" data-trip-error hidden></p>
+          <p class="trip-error" data-trip-error role="alert" hidden></p>
 
           <button class="trip-btn trip-btn--back" type="button" data-trip-back style="left:510px; top:813px; width:181px;"><svg class="btn-icon btn-icon--arrow" width="35" height="12" viewBox="0 0 35 12" aria-hidden="true"><path d="M33.1965 4.77344C33.7488 4.77344 34.1965 5.22115 34.1965 5.77344C34.1965 6.32572 33.7488 6.77344 33.1965 6.77344V5.77344V4.77344ZM33.1965 5.77344V6.77344H9.0001V5.77344V4.77344H33.1965V5.77344ZM0.000102997 5.77344L10.0001 -6.53267e-05V11.5469L0.000102997 5.77344Z" fill="currentColor"/></svg> Back</button>
           <button class="trip-btn trip-btn--send" type="submit" style="left:723px; top:813px; width:155px;">Send</button>
@@ -539,7 +540,7 @@
         </div>
         <div class="footer__links">
           <a href="privacy">Privacy Policy</a>
-          <a href="#">Public Offer</a>
+          <span class="footer__slot" aria-hidden="true">&nbsp;</span>
           <span>© 2026 Tian Way. All rights reserved</span>
         </div>
       </footer>
@@ -554,17 +555,17 @@
     <div class="ov-lines-b"><img src="../img/lines-hero.webp" alt=""></div>
     <div class="ov-clouds"><img src="../img/clouds-set.webp" srcset="../img/m/clouds-set.webp 1400w, ../img/clouds-set.webp 2172w" sizes="(max-width: 767px) 466px, 2172px" alt=""></div>
     <!-- только на телефоне: лента под первым экраном (готовые картинки из Figma) -->
-    <div class="m-only ov-m-tape"><img src="../img/m/tape-1.webp" alt=""><img src="../img/m/tape-2.webp" alt=""></div>
+    <div class="m-only ov-m-tape"><img loading="lazy" src="../img/m/tape-1.webp" alt=""><img loading="lazy" src="../img/m/tape-2.webp" alt=""></div>
     <!-- только на телефоне: круглая марка первого экрана — поверх ленты, как в мобильном макете -->
     <div class="m-only ov-m-stamp-round"><img src="../img/stamp-round-logo.webp" alt=""></div>
   </div>
 
 </main>
 
-<script src="../data/i18n/en-scripts.js?v=942b853f"></script>
-  <script src="../js/main.js?v=4efed692"></script>
+<script src="../data/i18n/en-scripts.js?v=ae0864b0"></script>
+  <script src="../js/main.js?v=c7d518b1"></script>
 <script src="../data/routes.en.js?v=6f265787"></script>
 <script src="../data/reviews.en.js?v=ade7cbd3"></script>
-<script src="../js/home.js?v=3d6c6f6b"></script>
+<script src="../js/home.js?v=95d6df74"></script>
 </body>
 </html>

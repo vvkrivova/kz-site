@@ -49,8 +49,12 @@ const rentSearch = (function () {
     if (cal.hidden) onDates = null; // календарь закрыли без выбора — переход отменяется
   }).observe(cal, { attributes: true, attributeFilter: ['class', 'hidden'] });
 
-  // --- начальное состояние
-  const back = document.documentElement.classList.contains('nav-back');
+  // --- начальное состояние (сохраняем выбор при возврате «Назад» и по ссылкам возврата из воронки)
+  let keepFromFunnel = false;
+  try {
+    if (sessionStorage.getItem('tw-rent-keep')) { keepFromFunnel = true; sessionStorage.removeItem('tw-rent-keep'); }
+  } catch (e) { /* приватный режим */ }
+  const back = document.documentElement.classList.contains('nav-back') || keepFromFunnel;
   if (!back) {
     RentStore.update((s) => { delete s.from; delete s.to; delete s.guests; delete s.promo; delete s.car; });
   } else {
@@ -172,12 +176,14 @@ const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + 
 const guestsWord = (n) => RentStore.plural(n, 'гость', 'гостя', 'гостей'); // 1 гость, 2 гостя, 5 гостей
 const nightsWord = (n) => RentStore.plural(n, 'ночь', 'ночи', 'ночей');
 const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'].map((w) => t(w));
-const dayMonth = (d) => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+const dayMonth = (d) => (CJK ? `${d.getMonth() + 1}月${d.getDate()}日` : `${d.getDate()} ${MONTHS[d.getMonth()]}`);
+// число у второй даты того же месяца: «10 — 14 декабря»; по-китайски месяц пишется у обеих дат
+const dayOnly = (a, b) => (!CJK && a.getMonth() === b.getMonth() ? a.getDate() : dayMonth(a));
 // «с 10 по 14 декабря» или «с 29 декабря по 2 января»
-const fromTo = (a, b) => t('с {a} по {b}', { a: a.getMonth() === b.getMonth() ? a.getDate() : dayMonth(a), b: dayMonth(b) });
-const MON = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'].map((w) => t(w + '.'));
+const fromTo = (a, b) => t('с {a} по {b}', { a: dayOnly(a, b), b: dayMonth(b) });
+const MON = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'].map((w) => (w === 'мая' ? t('мая') : t(w + '.')));
 // «12 — 16 дек» или «29 дек — 2 янв»
-const shortRange = (a, b) => (a.getMonth() === b.getMonth() ? `${a.getDate()} — ${b.getDate()} ${MON[b.getMonth()]}`
+const shortRange = (a, b) => (CJK ? `${dayMonth(a)} — ${dayMonth(b)}` : a.getMonth() === b.getMonth() ? `${a.getDate()} — ${b.getDate()} ${MON[b.getMonth()]}`
   : `${a.getDate()} ${MON[a.getMonth()]} — ${b.getDate()} ${MON[b.getMonth()]}`);
 let searched = false; // результаты поиска сейчас на экране
 
@@ -198,7 +204,7 @@ function carReason(card, dates, n) {
 // ближайшие свободные даты той же длины (до 3 вариантов, не раньше сегодняшнего дня, в пределах 2 месяцев)
 function nearestFree(card, dates) {
   const len = nightsBetween(dates.from, dates.to);
-  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const today = typeof bishkekToday === 'function' ? bishkekToday() : (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
   const found = [];
   for (let d = 1; d <= 60 && found.length < 3; d += 1) {
     [d, -d].forEach((shift) => {
@@ -377,7 +383,7 @@ const bookModal = (function () {
     const nights = nightsBetween(dates.from, dates.to);
     const price = RentStore.carRate(card.dataset.car, nights);
     $('[data-m-car]').textContent = t('Автодом {name}', { name: card.dataset.name });
-    $('[data-m-dates]').textContent = `${dates.from.getMonth() === dates.to.getMonth() ? dates.from.getDate() : dayMonth(dates.from)} — ${dayMonth(dates.to)}, ${nights} ${nightsWord(nights)}`;
+    $('[data-m-dates]').textContent = `${dayOnly(dates.from, dates.to)} — ${dayMonth(dates.to)}, ${nights} ${nightsWord(nights)}`;
     $('[data-m-guests]').textContent = `${n} ${guestsWord(n)}`;
     // автодом без цены — «уточняется»: цену назовет менеджер. Ставка — по сроку (чем дольше, тем дешевле сутки)
     $('[data-m-rent-label]').innerHTML = price ? `${RentStore.moneyHtml(price)} × ${nights} ${nightsWord(nights)}` : `${nights} ${nightsWord(nights)}`;
@@ -409,8 +415,24 @@ const bookModal = (function () {
   $('[data-m-back]').addEventListener('click', close);
   $('.rent-modal__close').addEventListener('click', close);
   box.addEventListener('click', (e) => { if (e.target === box) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.classList.contains('is-open')) close(); });
-  return { open };
+  window.addEventListener('pagehide', () => {
+    if (!box.classList.contains('is-open')) return;
+    box.classList.remove('is-open');
+    document.documentElement.style.overflow = '';
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!box.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'Tab') {
+      const list = [...box.querySelectorAll('button, a[href]')].filter((el) => el.getClientRects().length);
+      if (!list.length) return;
+      const last = list[list.length - 1];
+      if (!box.contains(document.activeElement)) { e.preventDefault(); list[0].focus(); }
+      else if (e.shiftKey && document.activeElement === list[0]) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); list[0].focus(); }
+    }
+  });
+  return { open, close };
 }());
 
 /* ---------- 2.2. Карточки: фото, «Подробнее», «Выбрать» / «Забронировать» ---------- */
@@ -446,6 +468,7 @@ const bookModal = (function () {
         track.style.transform = `translateX(${-pos + (edge ? dx * 0.3 : dx)}px)`;
       },
       end(dx) {
+        dx /= parseFloat(getComputedStyle(card.parentElement).zoom) || 1;
         if (dx < -40 && nextStop() !== undefined) show(nextStop());
         else if (dx > 40 && pos > 0) show(prevStop() ?? 0);
         else show(pos);
@@ -498,7 +521,14 @@ const bookModal = (function () {
 })();
 
 /* ---------- 3. Снаряжение: «В корзину» → счетчик «− 1 +» (общая логика — RentStore.cartControls) ---------- */
-RentStore.cartControls(document);
+const rentCart = RentStore.cartControls(document);
+window.addEventListener('storage', (e) => { if (e.key === 'tw-rent-kgs' && rentCart) rentCart.sync(); });
+window.addEventListener('pageshow', (e) => {
+  if (!e.persisted) return;
+  if (bookModal) bookModal.close();
+  if (rentCart) rentCart.sync();
+  if (searchReady()) runSearch();
+});
 
 /* ---------- 4. Большой просмотр фото автодома ----------
    Клик по фото в галерее карточки — фото открывается крупно поверх страницы.
@@ -560,10 +590,23 @@ RentStore.cartControls(document);
   nextBtn.addEventListener('click', () => show(index + 1));
   box.querySelector('.lightbox__btn--close').addEventListener('click', close);
   box.addEventListener('click', (e) => { if (e.target === box) close(); }); // клик по темному фону
+  window.addEventListener('pagehide', () => {
+    if (!box.classList.contains('is-open')) return;
+    box.classList.remove('is-open');
+    document.documentElement.style.overflow = '';
+  });
   document.addEventListener('keydown', (e) => {
     if (!box.classList.contains('is-open')) return;
     if (e.key === 'Escape') close();
     else if (e.key === 'ArrowLeft' && list.length > 1) show(index - 1);
     else if (e.key === 'ArrowRight' && list.length > 1) show(index + 1);
+    else if (e.key === 'Tab') {
+      const btns = [...box.querySelectorAll('button')].filter((el) => !el.hidden && el.getClientRects().length);
+      if (!btns.length) return;
+      const last = btns[btns.length - 1];
+      if (!box.contains(document.activeElement)) { e.preventDefault(); btns[0].focus(); }
+      else if (e.shiftKey && document.activeElement === btns[0]) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); btns[0].focus(); }
+    }
   });
 })();

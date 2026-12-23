@@ -306,7 +306,7 @@ html.hero-play .ov-m-stamp-round { animation: hero-drop .7s cubic-bezier(.2, .7,
 
 /* --- поправки по сравнению с макетом --- */
 .routes__stamp-horses, .routes__stamp-red { z-index: 2; }                 /* марка лежит поверх карточки маршрута */
-.trip__photo, .trip__stamp-red { z-index: 1; }       /* фото и красная марка — поверх зеленой плашки */
+.trip__photo, .trip__stamp-red { z-index: 1; pointer-events: none; }       /* фото и красная марка — поверх зеленой плашки, кликам не мешают */
 .trip-step__title { z-index: 2; }                    /* а заголовок шага — поверх фото, как в макете («?» не прячется под фото) */
 .faq__note { height: 40px; }
 

@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data' / 'rates.json'
 LIMITS = {'USD': (30, 300), 'RUB': (0.2, 5)}   # как в api/rates-lib.php
+OPTIONAL = {'CNY': (5, 40)}                      # юань — необязательный: его ошибка не отменяет доллар и рубль
 
 
 def main() -> None:
@@ -30,12 +31,22 @@ def main() -> None:
         out = {'ok': True, 'date': day.isoformat(), 'source': 'НБКР'}
         for c in root.findall('Currency'):
             code = c.get('ISOCode')
-            if code in LIMITS:
-                rate = round(float(c.find('Value').text.replace(',', '.')) / float(c.find('Nominal').text.replace(',', '.')), 6)
-                lo, hi = LIMITS[code]
+            if code in LIMITS or code in OPTIONAL:
+                try:
+                    rate = round(float(c.find('Value').text.replace(',', '.')) / float(c.find('Nominal').text.replace(',', '.')), 6)
+                except (AttributeError, ValueError, ZeroDivisionError):
+                    if code in OPTIONAL:
+                        continue
+                    raise
+                lo, hi = LIMITS.get(code) or OPTIONAL[code]
                 if not lo <= rate <= hi:
+                    if code in OPTIONAL:
+                        print(f'fetch_rates: курс {code} {rate} вне пределов — пропущен', file=sys.stderr)
+                        continue
                     raise ValueError(f'курс {code} {rate} вне пределов')
                 out[code] = rate
+                if code in OPTIONAL:
+                    out[code + '_date'] = day.isoformat()
         if set(LIMITS) - set(out):
             raise ValueError('нет курса USD или RUB')
     except Exception as e:  # noqa: BLE001 — сборка не должна падать из-за курса

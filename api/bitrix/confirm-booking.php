@@ -61,7 +61,7 @@ if (!hash_equals($secret, $given)) {
 $dealId = (int) param('deal_id');
 if (!$dealId) {
     $doc = isset($_POST['document_id']) ? $_POST['document_id'] : (isset($_GET['document_id']) ? $_GET['document_id'] : '');
-    $doc = is_array($doc) ? implode(' ', array_map('strval', $doc)) : (string) $doc;
+    $doc = is_array($doc) ? implode(' ', array_map('strval', array_filter($doc, 'is_scalar'))) : (is_scalar($doc) ? (string) $doc : '');
     if (preg_match('/DEAL_(\d+)/', $doc, $m)) {
         $dealId = (int) $m[1];
     }
@@ -123,9 +123,10 @@ try {
         $allRes[] = $c['resource'];
     }
     $mine = array();
-    foreach (tw_bookings($allRes, min($from, time()) - 400 * 86400, $to) as $b) {
-        $tail = substr($b['name'], -strlen($marker));
-        if (($savedId && $b['id'] === $savedId) || $tail === $marker) {
+    $allBookings = tw_bookings($allRes, min($from, time()) - 400 * 86400, $to);
+    $markerRe = '/(?:^|[^\d])сделка #' . $dealId . '(?:$|[^\d])/u';
+    foreach ($allBookings as $b) {
+        if (($savedId && $b['id'] === $savedId) || preg_match($markerRe, $b['name'])) {
             $mine[$b['id']] = $b;
         }
     }
@@ -148,8 +149,8 @@ try {
         reply(array('ok' => true, 'result' => 'exists', 'booking' => $same['id']));
     }
 
-    // 4. занятость машины (ошибка чтения — исключение, брони не будет)
-    foreach (tw_bookings(array($car['resource']), $from, $to) as $b) {
+    // 4. занятость машины (переиспользуем уже загруженный список $allBookings)
+    foreach ($allBookings as $b) {
         if (!in_array($car['resource'], $b['resources'], true)) {
             continue;
         }
@@ -162,6 +163,7 @@ try {
     }
 
     // 5. создание, связь, проверка
+    $createdId = 0;
     $made = tw_call('booking.v1.booking.add', array('fields' => array(
         'name' => $name,
         'resourceIds' => array($car['resource']),
@@ -175,15 +177,18 @@ try {
     if (!$bookingId) {
         throw new TwBitrixError('booking.v1.booking.add: нет номера записи');
     }
+    $createdId = $bookingId;
     @file_put_contents($stateFile, json_encode(array('booking' => $bookingId, 'at' => time())));
+    @unlink(tw_tmp('busy-' . date('Y-m-d') . '.json')); // сразу сбрасываем 60-секундный кэш /api/availability
     tw_link_booking($bookingId, $dealId);
     tw_check_booking($bookingId, $dealId);
     tw_deal_comment($dealId, "Бронь создана автоматически: $period (запись №$bookingId в «Онлайн-записи», связана со сделкой). Сайт больше не предлагает эту машину на эти даты.");
     reply(array('ok' => true, 'result' => 'created', 'booking' => $bookingId));
 } catch (TwBitrixError $e) {
     error_log('Tian Way confirm-booking, сделка ' . $dealId . ': ' . $e->getMessage());
-    tw_deal_comment($dealId, 'Автоматическая бронь: техническая ошибка при обращении к Битрикс24, бронь не подтверждена. '
-        . 'Повторите: переведите сделку в другую стадию и снова в «Бронь подтверждена» (созданная ранее бронь не задвоится).');
+    $extra = !empty($createdId) ? " Запись №$createdId уже создана в «Онлайн-записи», но не завершилась привязка к сделке." : '';
+    tw_deal_comment($dealId, 'Автоматическая бронь: техническая ошибка при обращении к Битрикс24, бронь не подтверждена.' . $extra
+        . ' Повторите: переведите сделку в другую стадию и снова в «Бронь подтверждена» (созданная ранее бронь не задвоится).');
     reply(array('ok' => false, 'result' => 'error'), 502);
 }
 
@@ -200,7 +205,10 @@ function tw_link_booking($bookingId, $dealId)
             }
         }
     } catch (TwBitrixError $e) {
-        // список связей не прочитался — ставим только связь со сделкой
+        // пропускаем только отсутствие метода; временную ошибку пробрасываем, чтобы не затереть прежние связи
+        if (stripos($e->getMessage(), 'ERROR_METHOD_NOT_FOUND') === false && stripos($e->getMessage(), 'not found') === false) {
+            throw $e;
+        }
     }
     foreach ($links as $x) {
         if ($x['moduleId'] === 'crm' && $x['entityTypeId'] === 'DEAL' && $x['value'] === (string) $dealId) {

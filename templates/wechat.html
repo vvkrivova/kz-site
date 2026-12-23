@@ -1,0 +1,16 @@
+<!-- WeChat: окно с QR-кодом (ставит tools/build_i18n.py на языках с "wechat": true; данные — data/site.json; js/wechat.js, css/wechat.css) -->
+<div class="wechat" data-wechat-box hidden>
+  <div class="wechat__card" role="dialog" aria-modal="true" aria-labelledby="wechat-title">
+    <button class="wechat__close" type="button" data-wechat-close aria-label="Закрыть"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+    <p class="wechat__title" id="wechat-title">Написать в WeChat</p>
+    <p class="wechat__text wechat__text--desk">Отсканируйте QR-код в WeChat, чтобы добавить нас</p>
+    <p class="wechat__text wechat__text--phone">Удерживайте QR-код, чтобы сохранить его, затем откройте его через сканер WeChat</p>
+    <img class="wechat__qr" src="{{qr}}" width="648" height="648" alt="QR-код Tian Way в WeChat">
+    <p class="wechat__id"><span>WeChat ID</span> <b data-wechat-id>{{id}}</b></p>
+    <div class="wechat__btns">
+      <button class="wechat__btn" type="button" data-wechat-copy="{{copy}}" data-done="Скопировано">{{copy_label}}</button>
+      <a class="wechat__btn wechat__btn--line" href="{{qr}}" download="tianway-wechat{{qr_ext}}">Сохранить QR-код</a>
+    </div>
+    <a class="wechat__open" href="{{url}}" target="_blank" rel="noopener">Открыть в WeChat</a>
+  </div>
+</div>

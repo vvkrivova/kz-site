@@ -1,0 +1,38 @@
+/* Tian Way — WeChat: значок в шапке и подвале, окно с QR-кодом. Подключается сборкой только на языках с "wechat": true */
+
+/* шапка: WeChat — первым из значков, телефон и переключатели сдвинуты левее на шаг значков */
+.header--wechat .header__social--wc { left: 1274px; top: 49px; width: 24px; height: 25px; }
+.header--wechat .header__phone { left: 1107px; }
+.header--wechat:not(.header--logo-only):not(.pp__header) .lang-wrap { right: 355px; }
+
+/* окно — вне масштабируемой страницы, размеры в пикселях экрана */
+.wechat {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; overflow: auto;
+  background: rgba(24, 22, 19, .55); font-family: var(--font-body); color: #2a2320; animation: wechat-in .25s ease;
+}
+.wechat[hidden] { display: none; }
+@keyframes wechat-in { from { opacity: 0; } }
+.wechat__card { position: relative; width: min(380px, 100%); padding: 30px 28px 24px; border-radius: 14px; background: #fffaf2; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); text-align: center; }
+.wechat__close { position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: none; color: inherit; cursor: pointer; }
+.wechat__close:hover, .wechat__close:focus-visible { background: rgba(0, 0, 0, .06); outline: none; }
+.wechat__close svg { width: 20px; height: 20px; }
+.wechat__title { margin: 0; padding: 0 30px; font: 600 26px/1.2 var(--font-display); }
+.wechat__text { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: rgba(42, 35, 32, .7); }
+.wechat__text--phone, .wechat__open { display: none; }
+.wechat__qr { display: block; width: 236px; height: auto; margin: 16px auto 0; padding: 8px; border-radius: 10px; background: #fff; -webkit-touch-callout: default; }
+.wechat__id { margin: 14px 0 0; font-size: 15px; line-height: 1.4; }
+.wechat__id b { -webkit-user-select: all; user-select: all; }
+.wechat__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.wechat__btn { display: grid; place-items: center; min-height: 46px; padding: 0 8px; border: 1px solid var(--orange-map); border-radius: 6px; background: var(--orange-map); color: #fff; font: 600 15px/1.2 var(--font-body); text-decoration: none; cursor: pointer; }
+.wechat__btn--line { background: none; color: var(--orange-map); }
+.wechat__btn:focus-visible, .wechat__open:focus-visible { outline: 2px solid #2a2320; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .wechat { animation: none; } }
+
+@media (max-width: 767px) {
+  .header--wechat .header__social--wc { left: 298px; top: 36px; width: 16px; height: 16px; }   /* место кнопки звонка, она и переключатели — левее на 21px */
+  .header--wechat .header__call { left: 277px; }
+  .header--wechat:not(.pp__header) .lang-wrap, .header--wechat:not(.header--logo-only):not(.pp__header) .lang-wrap { right: 133px; }
+  .wechat__text--desk { display: none; }
+  .wechat__text--phone { display: block; }
+  .wechat__open { display: inline-block; margin-top: 12px; padding: 10px; color: var(--orange-map); font-size: 15px; }
+}

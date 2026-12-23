@@ -77,8 +77,8 @@
 .tp-custom__title { left: 58px; top: 22px; width: 286px; text-align: center; font-size: 48px; }
 .tp-custom__sub { left: 42px; top: 184px; width: 313px; text-align: center; font-size: 15px; }
 /* марки — поверх зеленой плашки, справа от поля дат (анкета компактнее — подняты на 25–28px, под полем «Сколько едет?») */
-.tp-custom__stamp-eagle { left: 251.7px; top: 404px; width: 111.59px; height: 68.99px; transform: rotate(12.66deg); z-index: 1; }
-.tp-custom__stamp-tw { left: 289.66px; top: 364px; width: 124.86px; height: 66.22px; transform: rotate(-7.2deg); z-index: 1; }
+.tp-custom__stamp-eagle { left: 251.7px; top: 404px; width: 111.59px; height: 68.99px; transform: rotate(12.66deg); z-index: 1; pointer-events: none; }
+.tp-custom__stamp-tw { left: 289.66px; top: 364px; width: 124.86px; height: 66.22px; transform: rotate(-7.2deg); z-index: 1; pointer-events: none; }
 
 .tp-panel { left: 9px; top: 271px; width: 387px; height: 584px; background: #515027; }
 .tp-label { font-size: 18px; line-height: 22px; letter-spacing: .7px; }

@@ -40,7 +40,7 @@
 /* ---------- 2. программа по дням: видна одна карточка, следующая выглядывает справа ---------- */
 .tour__program-title { left: 44px; top: 622px; width: 303px; font: 600 48px/1 var(--font-display); color: #000; }
 .tour-days { left: 0; top: 700px; width: 402px; height: 350px; --days-step: 292; --days-visible: 1; }
-.tour-days__track { left: 44px; top: 42px; height: 301px; }
+.tour-days__track { left: 64.5px; top: 42px; height: 301px; }   /* карточка дня — посередине между стрелками (просьба пользователя 23.12.2026; в макете — слева, 44px) */
 .tday { width: 273px; height: 301px; }
 .tday__photo { width: 273px; height: 148px; }
 .tday--short::before { left: 10px; top: -4px; font-size: 140px; }

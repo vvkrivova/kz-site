@@ -558,8 +558,16 @@
 
   // отправка: заявка уходит в Битрикс24, затем экран «Спасибо»
   const sendBtn = form.querySelector('[type="submit"]');
+  form.addEventListener('input', () => { delete form.dataset.leadKey; });
+  form.addEventListener('change', () => { delete form.dataset.leadKey; });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    // Enter на шаге 1 переводит на шаг 2 (а не валидирует скрытые поля шага 2)
+    const step1 = form.querySelector('[data-step="1"]');
+    if (step1 && !step1.hidden) {
+      if (form.elements.kind && form.elements.kind.value) goTo(2);
+      return;
+    }
     if (sendBtn.disabled) return; // заявка уже отправляется
     const name = form.elements.name.value.trim();
     const phone = form.elements.phone.value.trim();
@@ -571,7 +579,7 @@
     const bad = [];
     let contactMsg = '';
     // в поле можно написать телефон или Telegram: есть буквы — это ник/ссылка Telegram, цифры не считаем
-    const phoneShort = phone && !/\p{L}/u.test(phone) && phone.replace(/\D/g, '').length < 10;
+    const phoneShort = phone && !/\p{L}/u.test(phone) && phone.replace(/\D/g, '').length < 9;
     if (!name && !phone) {                       // ничего не заполнено
       contactMsg = 'Укажите имя и телефон или Telegram, чтобы мы могли связаться с вами.';
       bad.push(form.elements.name, form.elements.phone);
@@ -618,7 +626,12 @@
         'Сколько человек': count,
       },
     }, form);
-    if (!sent.ok) { leadBusy(sendBtn, false); errorEl.textContent = leadFailText(); errorEl.hidden = false; return; }
+    if (!sent.ok) {
+      leadBusy(sendBtn, false);
+      errorEl.textContent = sent.reason === 'past' ? t('Дата заезда уже прошла — выберите другие даты') : leadFailText();
+      errorEl.hidden = false;
+      return;
+    }
     goTo(3);
   });
 

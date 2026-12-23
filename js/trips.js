@@ -128,26 +128,32 @@
 })();
 
 /* ---------- 3. Переход со страницы тура: trips.html?trip=ring#custom ----------
-   В форме сразу выбрано нужное путешествие в «Куда хочется?». */
+   В форме сразу выбрано нужное путешествие в «Куда хочется?». Варианты ищем по устойчивому коду data-trip
+   (north / karakol / ring / custom), а не по подписи — она на каждом языке своя (ТЗ «Китайская версия», п. 2).
+   Выбранный вариант записывается в адрес (?trip=…) — при смене языка он сохраняется. */
 (function preselectTrip() {
-  const TRIPS = { north: 'Северный берег', karakol: 'Зимний Каракол', ring: 'Большое кольцо' };
-  const name = t(TRIPS[new URLSearchParams(location.search).get('trip')] || '');
-  if (!name) return;
-  const opt = [...document.querySelectorAll('.tp-form [data-dd] [role="option"]')]
-    .find((o) => o.textContent.trim() === name);
+  const dd = document.querySelector('.tp-form [data-dd]');
+  if (!dd) return;
+  dd.querySelectorAll('[data-trip]').forEach((o) => o.addEventListener('click', () => {
+    const url = new URL(location.href);
+    url.searchParams.set('trip', o.dataset.trip);
+    history.replaceState(history.state, '', url);
+  }));
+  const code = new URLSearchParams(location.search).get('trip');
+  const opt = code && dd.querySelector(`[data-trip="${CSS.escape(code)}"]`);
   if (!opt) return;
   opt.click(); // выпадающий список сам запишет значение в форму
-  opt.closest('[data-dd]').querySelector('button').blur(); // без рамки фокуса при открытии страницы
+  dd.querySelector('button').blur(); // без рамки фокуса при открытии страницы
 })();
 
 /* ---------- 4. «Собрать под себя» на обложке ----------
    Страница плавно едет к анкете (ссылка на #custom — main.js), а в «Куда хочется?» сразу выбирается
-   «Свой маршрут» (data-pick — на английской странице сборка переводит его так же, как пункт списка) и поле коротко подсвечивается. */
+   «Свой маршрут» (data-pick="custom" — код варианта data-trip, одинаковый на всех языках) и поле коротко подсвечивается. */
 (function pickCustom() {
   const dd = document.querySelector('.tp-form [data-dd]');
   if (!dd) return;
   document.querySelectorAll('a[data-pick]').forEach((link) => link.addEventListener('click', () => {
-    const opt = [...dd.querySelectorAll('[role="option"]')].find((o) => o.textContent.trim() === link.dataset.pick);
+    const opt = dd.querySelector(`[data-trip="${CSS.escape(link.dataset.pick)}"]`);
     if (!opt) return;
     opt.click();
     dd.querySelector('button').blur();

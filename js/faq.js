@@ -35,7 +35,7 @@
     // плашка стоит почти у низа страницы (ниже — только подвал) — без запаса снизу
     // браузер упрется в конец страницы и не сможет поставить ее по центру
     const need = Math.ceil(target + window.innerHeight);
-    if (document.body.offsetHeight < need) document.body.style.height = `${need}px`;
+    if (document.body.offsetHeight < need) document.body.style.minHeight = `${need}px`;
     window.scrollTo({ top: target, behavior: 'instant' });
   };
   // после load: к этому моменту main.js уже выставил масштаб и высоту страницы

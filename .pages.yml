@@ -14,6 +14,12 @@ media:
     output: img/tours
     extensions: [jpg, jpeg, png, webp]
     rename: safe
+  - name: wechat
+    label: QR-код WeChat
+    input: img/wechat
+    output: img/wechat
+    extensions: [png, jpg, jpeg, webp]
+    rename: safe
 
 content:
   - name: home
@@ -43,6 +49,12 @@ content:
             description: "До 30 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 30
+          - name: title_zh
+            label: "Заголовок — китайский"
+            type: string
+            description: "До 30 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 30
           - name: subtitle
             label: "Текст под заголовком"
             type: text
@@ -54,6 +66,12 @@ content:
             label: "Текст под заголовком — английский"
             type: text
             description: "Строки — как на сайте: каждая с новой строки (Enter). До 90 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 90
+          - name: subtitle_zh
+            label: "Текст под заголовком — китайский"
+            type: text
+            description: "Строки — как на сайте: каждая с новой строки (Enter). До 90 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 90
 
@@ -74,6 +92,12 @@ content:
             description: "До 30 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 30
+          - name: title_zh
+            label: "Заголовок блока — китайский"
+            type: string
+            description: "До 30 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 30
           - name: rent_title
             label: "Карточка «Аренда»: заголовок"
             type: text
@@ -85,6 +109,12 @@ content:
             label: "Карточка «Аренда»: заголовок — английский"
             type: text
             description: "Строки — как на сайте: каждая с новой строки (Enter). До 20 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 20
+          - name: rent_title_zh
+            label: "Карточка «Аренда»: заголовок — китайский"
+            type: text
+            description: "Строки — как на сайте: каждая с новой строки (Enter). До 20 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 20
           - name: rent_text
@@ -100,6 +130,12 @@ content:
             description: "Строки — как на сайте: каждая с новой строки (Enter). До 65 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 65
+          - name: rent_text_zh
+            label: "Карточка «Аренда»: текст — китайский"
+            type: text
+            description: "Строки — как на сайте: каждая с новой строки (Enter). До 65 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 65
           - name: tours_title
             label: "Карточка «Путешествия»: заголовок"
             type: text
@@ -111,6 +147,12 @@ content:
             label: "Карточка «Путешествия»: заголовок — английский"
             type: text
             description: "Строки — как на сайте: каждая с новой строки (Enter). До 25 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 25
+          - name: tours_title_zh
+            label: "Карточка «Путешествия»: заголовок — китайский"
+            type: text
+            description: "Строки — как на сайте: каждая с новой строки (Enter). До 25 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 25
           - name: tours_text
@@ -126,6 +168,12 @@ content:
             description: "Строки — как на сайте: каждая с новой строки (Enter). До 65 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 65
+          - name: tours_text_zh
+            label: "Карточка «Путешествия»: текст — китайский"
+            type: text
+            description: "Строки — как на сайте: каждая с новой строки (Enter). До 65 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 65
           - name: fishing_title
             label: "Карточка «Рыбалка»: заголовок"
             type: text
@@ -139,6 +187,12 @@ content:
             description: "Строки — как на сайте: каждая с новой строки (Enter). До 25 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 25
+          - name: fishing_title_zh
+            label: "Карточка «Рыбалка»: заголовок — китайский"
+            type: text
+            description: "Строки — как на сайте: каждая с новой строки (Enter). До 25 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 25
           - name: fishing_text
             label: "Карточка «Рыбалка»: текст"
             type: text
@@ -150,6 +204,12 @@ content:
             label: "Карточка «Рыбалка»: текст — английский"
             type: text
             description: "Строки — как на сайте: каждая с новой строки (Enter). До 105 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 105
+          - name: fishing_text_zh
+            label: "Карточка «Рыбалка»: текст — китайский"
+            type: text
+            description: "Строки — как на сайте: каждая с новой строки (Enter). До 105 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 105
 
@@ -170,6 +230,12 @@ content:
             description: "До 40 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 40
+          - name: title_zh
+            label: "Заголовок блока — китайский"
+            type: string
+            description: "До 40 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 40
           - name: step1_title
             label: "Шаг 1: заголовок"
             type: text
@@ -181,6 +247,12 @@ content:
             label: "Шаг 1: заголовок — английский"
             type: text
             description: "Строки — как на сайте: каждая с новой строки (Enter). До 30 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 30
+          - name: step1_title_zh
+            label: "Шаг 1: заголовок — китайский"
+            type: text
+            description: "Строки — как на сайте: каждая с новой строки (Enter). До 30 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 30
           - name: step1_text
@@ -196,6 +268,12 @@ content:
             description: "Строки — как на сайте: каждая с новой строки (Enter). До 85 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 85
+          - name: step1_text_zh
+            label: "Шаг 1: текст — китайский"
+            type: text
+            description: "Строки — как на сайте: каждая с новой строки (Enter). До 85 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 85
           - name: step2_title
             label: "Шаг 2: заголовок"
             type: string
@@ -207,6 +285,12 @@ content:
             label: "Шаг 2: заголовок — английский"
             type: string
             description: "До 40 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 40
+          - name: step2_title_zh
+            label: "Шаг 2: заголовок — китайский"
+            type: string
+            description: "До 40 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 40
           - name: step2_text
@@ -222,6 +306,12 @@ content:
             description: "Строки — как на сайте: каждая с новой строки (Enter). До 80 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 80
+          - name: step2_text_zh
+            label: "Шаг 2: текст — китайский"
+            type: text
+            description: "Строки — как на сайте: каждая с новой строки (Enter). До 80 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 80
           - name: step3_title
             label: "Шаг 3: заголовок"
             type: text
@@ -233,6 +323,12 @@ content:
             label: "Шаг 3: заголовок — английский"
             type: text
             description: "Строки — как на сайте: каждая с новой строки (Enter). До 30 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 30
+          - name: step3_title_zh
+            label: "Шаг 3: заголовок — китайский"
+            type: text
+            description: "Строки — как на сайте: каждая с новой строки (Enter). До 30 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 30
           - name: step3_text
@@ -248,6 +344,12 @@ content:
             description: "До 100 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 100
+          - name: step3_text_zh
+            label: "Шаг 3: текст — китайский"
+            type: text
+            description: "До 100 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 100
           - name: step4_title
             label: "Шаг 4: заголовок"
             type: text
@@ -261,6 +363,12 @@ content:
             description: "Строки — как на сайте: каждая с новой строки (Enter). До 20 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 20
+          - name: step4_title_zh
+            label: "Шаг 4: заголовок — китайский"
+            type: text
+            description: "Строки — как на сайте: каждая с новой строки (Enter). До 20 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 20
           - name: step4_text
             label: "Шаг 4: текст"
             type: text
@@ -272,6 +380,12 @@ content:
             label: "Шаг 4: текст — английский"
             type: text
             description: "До 90 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 90
+          - name: step4_text_zh
+            label: "Шаг 4: текст — китайский"
+            type: text
+            description: "До 90 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 90
 
@@ -292,6 +406,12 @@ content:
             description: "До 40 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 40
+          - name: title_zh
+            label: "Заголовок блока — китайский"
+            type: string
+            description: "До 40 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 40
           - name: text
             label: "Текст под заголовком"
             type: text
@@ -303,6 +423,12 @@ content:
             label: "Текст под заголовком — английский"
             type: text
             description: "До 240 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 240
+          - name: text_zh
+            label: "Текст под заголовком — китайский"
+            type: text
+            description: "До 240 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 240
 
@@ -323,6 +449,12 @@ content:
             description: "До 25 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 25
+          - name: title_zh
+            label: "Заголовок блока — китайский"
+            type: string
+            description: "До 25 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 25
 
       - name: faq
         label: "Остались вопросы?"
@@ -341,6 +473,12 @@ content:
             description: "До 20 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 20
+          - name: title_zh
+            label: "Заголовок блока — китайский"
+            type: string
+            description: "До 20 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 20
           - name: q1
             label: "Вопрос 1"
             type: text
@@ -352,6 +490,12 @@ content:
             label: "Вопрос 1 — английский"
             type: text
             description: "Строки — как на сайте: каждая с новой строки (Enter). До 50 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 50
+          - name: q1_zh
+            label: "Вопрос 1 — китайский"
+            type: text
+            description: "Строки — как на сайте: каждая с новой строки (Enter). До 50 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 50
           - name: a1
@@ -367,6 +511,12 @@ content:
             description: "До 270 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 270
+          - name: a1_zh
+            label: "Ответ 1 — китайский"
+            type: text
+            description: "До 270 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 270
           - name: q2
             label: "Вопрос 2"
             type: string
@@ -378,6 +528,12 @@ content:
             label: "Вопрос 2 — английский"
             type: string
             description: "До 40 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 40
+          - name: q2_zh
+            label: "Вопрос 2 — китайский"
+            type: string
+            description: "До 40 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 40
           - name: a2
@@ -393,6 +549,12 @@ content:
             description: "До 200 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 200
+          - name: a2_zh
+            label: "Ответ 2 — китайский"
+            type: text
+            description: "До 200 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 200
           - name: q3
             label: "Вопрос 3"
             type: string
@@ -404,6 +566,12 @@ content:
             label: "Вопрос 3 — английский"
             type: string
             description: "До 70 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 70
+          - name: q3_zh
+            label: "Вопрос 3 — китайский"
+            type: string
+            description: "До 70 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 70
           - name: a3
@@ -419,6 +587,12 @@ content:
             description: "Строки — как на сайте: каждая с новой строки (Enter). До 240 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 240
+          - name: a3_zh
+            label: "Ответ 3 — китайский"
+            type: text
+            description: "Строки — как на сайте: каждая с новой строки (Enter). До 240 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 240
           - name: ask
             label: "Надпись «Не нашли ответ?»"
             type: text
@@ -430,6 +604,12 @@ content:
             label: "Надпись «Не нашли ответ?» — английский"
             type: text
             description: "Строки — как на сайте: каждая с новой строки (Enter). До 55 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 55
+          - name: ask_zh
+            label: "Надпись «Не нашли ответ?» — китайский"
+            type: text
+            description: "Строки — как на сайте: каждая с новой строки (Enter). До 55 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 55
 
@@ -450,6 +630,12 @@ content:
             description: "До 30 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 30
+          - name: title_zh
+            label: "Заголовок блока — китайский"
+            type: string
+            description: "До 30 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 30
           - name: sub
             label: "Текст под заголовком"
             type: text
@@ -461,6 +647,12 @@ content:
             label: "Текст под заголовком — английский"
             type: text
             description: "Строки — как на сайте: каждая с новой строки (Enter). До 145 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 145
+          - name: sub_zh
+            label: "Текст под заголовком — китайский"
+            type: text
+            description: "Строки — как на сайте: каждая с новой строки (Enter). До 145 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 145
 
@@ -497,6 +689,12 @@ content:
             description: "Название переносится на 2 строки, если нужно — Enter. До 35 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 35
+          - name: title_zh
+            label: "Название — китайский"
+            type: text
+            description: "Название переносится на 2 строки, если нужно — Enter. До 35 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 35
           - name: desc
             label: "Описание"
             type: text
@@ -508,6 +706,12 @@ content:
             label: "Описание — английский"
             type: text
             description: "До 175 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 175
+          - name: desc_zh
+            label: "Описание — китайский"
+            type: text
+            description: "До 175 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 175
           - name: days
@@ -523,6 +727,12 @@ content:
             description: "До 20 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 20
+          - name: days_zh
+            label: "Количество дней — китайский"
+            type: string
+            description: "До 20 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 20
           - name: fun
             label: "Впечатления"
             type: text
@@ -534,6 +744,12 @@ content:
             label: "Впечатления — английский"
             type: text
             description: "До 105 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 105
+          - name: fun_zh
+            label: "Впечатления — китайский"
+            type: text
+            description: "До 105 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 105
           - name: food
@@ -549,6 +765,12 @@ content:
             description: "До 115 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 115
+          - name: food_zh
+            label: "Питание — китайский"
+            type: text
+            description: "До 115 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 115
           - name: season
             label: "Сезон"
             type: string
@@ -562,6 +784,12 @@ content:
             description: "До 75 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 75
+          - name: season_zh
+            label: "Сезон — китайский"
+            type: string
+            description: "До 75 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 75
           - name: who
             label: "Для кого"
             type: text
@@ -573,6 +801,12 @@ content:
             label: "Для кого — английский"
             type: text
             description: "До 105 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 105
+          - name: who_zh
+            label: "Для кого — китайский"
+            type: text
+            description: "До 105 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 105
           - name: page
@@ -615,6 +849,12 @@ content:
             description: "До 25 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 25
+          - name: name_zh
+            label: "Кто оставил отзыв — китайский"
+            type: string
+            description: "До 25 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 25
           - name: trip
             label: "Какое путешествие"
             type: string
@@ -626,6 +866,12 @@ content:
             label: "Какое путешествие — английский"
             type: string
             description: "До 75 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 75
+          - name: trip_zh
+            label: "Какое путешествие — китайский"
+            type: string
+            description: "До 75 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 75
           - name: days
@@ -641,6 +887,12 @@ content:
             description: "Например: 6 дней. До 10 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 10
+          - name: days_zh
+            label: "Сколько дней — китайский"
+            type: string
+            description: "Например: 6 дней. До 10 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 10
           - name: text
             label: "Текст отзыва"
             type: text
@@ -652,6 +904,12 @@ content:
             label: "Текст отзыва — английский"
             type: text
             description: "В карточке видно 4 строки, полностью — по «Читать отзыв полностью». До 1495 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 1495
+          - name: text_zh
+            label: "Текст отзыва — китайский"
+            type: text
+            description: "В карточке видно 4 строки, полностью — по «Читать отзыв полностью». До 1495 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 1495
           - name: pics
@@ -692,6 +950,12 @@ content:
             description: "Каждая строка заголовка — с новой строки (Enter). До 30 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 30
+          - name: title_zh
+            label: "Заголовок на обложке — китайский"
+            type: text
+            description: "Каждая строка заголовка — с новой строки (Enter). До 30 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 30
 
           - name: lead
             label: Текст под заголовком
@@ -706,6 +970,12 @@ content:
             description: "До 290 знаков — иначе на телефоне текст наедет на плашки «8 дней» и «Старт в Бишкеке». Пусто — на английской странице будет русский текст."
             options:
               maxlength: 290
+          - name: lead_zh
+            label: "Текст под заголовком — китайский"
+            type: text
+            description: "До 290 знаков — иначе на телефоне текст наедет на плашки «8 дней» и «Старт в Бишкеке». Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 290
 
           - name: days_label
             label: Длительность на плашке
@@ -718,6 +988,12 @@ content:
             label: "Длительность на плашке — английский"
             type: string
             description: "Например: 8 дней Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 10
+          - name: days_label_zh
+            label: "Длительность на плашке — китайский"
+            type: string
+            description: "Например: 8 дней Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 10
 
@@ -752,6 +1028,12 @@ content:
                 description: "До 24 знаков. «→» между словами рисуется тонкой стрелкой: Бишкек → Иссык-Куль Пусто — на английской странице будет русский текст."
                 options:
                   maxlength: 24
+              - name: title_zh
+                label: "Название дня — китайский"
+                type: string
+                description: "До 24 знаков. «→» между словами рисуется тонкой стрелкой: Бишкек → Иссык-Куль Пусто — на китайской странице будет русский текст."
+                options:
+                  maxlength: 24
               - name: photo
                 label: Фото дня
                 type: image
@@ -768,6 +1050,12 @@ content:
                 label: "Что на фото (для поисковиков и незрячих) — английский"
                 type: string
                 description: "Коротко: например, «Красные скалы Джети-Огуза» Пусто — на английской странице будет русский текст."
+                options:
+                  maxlength: 80
+              - name: alt_zh
+                label: "Что на фото (для поисковиков и незрячих) — китайский"
+                type: string
+                description: "Коротко: например, «Красные скалы Джети-Огуза» Пусто — на китайской странице будет русский текст."
                 options:
                   maxlength: 80
               - name: photo_pos
@@ -793,30 +1081,54 @@ content:
                 description: "До 125 знаков (4 строки на телефоне). Показывается и без фото. Пусто — на английской странице будет русский текст."
                 options:
                   maxlength: 125
+              - name: text_zh
+                label: "Описание дня — китайский"
+                type: text
+                description: "До 125 знаков (4 строки на телефоне). Показывается и без фото. Пусто — на китайской странице будет русский текст."
+                options:
+                  maxlength: 125
 
           - name: name
-            label: Название во вкладке браузера
+            label: Название во вкладке браузера (SEO в data/seo.json)
             type: string
             required: true
+            readonly: true
             options:
               maxlength: 40
           - name: name_en
-            label: "Название во вкладке браузера — английский"
+            label: "Название во вкладке браузера — английский (SEO в data/seo.json)"
             type: string
-            description: "Пусто — на английской странице будет русский текст."
+            readonly: true
+            description: "Управляется SEO-файлом data/seo.json (здесь только для справки)."
+            options:
+              maxlength: 40
+          - name: name_zh
+            label: "Название во вкладке браузера — китайский (SEO в data/seo.json)"
+            type: string
+            readonly: true
+            description: "Управляется SEO-файлом data/seo.json (здесь только для справки)."
             options:
               maxlength: 40
 
           - name: description
-            label: Описание для поисковиков
+            label: Описание для поисковиков (SEO в data/seo.json)
             type: text
-            description: "Его показывают Google и Яндекс под ссылкой на страницу. До 160 знаков."
+            readonly: true
+            description: "Управляется SEO-файлом data/seo.json (здесь только для справки)."
             options:
               maxlength: 160
           - name: description_en
-            label: "Описание для поисковиков — английский"
+            label: "Описание для поисковиков — английский (SEO в data/seo.json)"
             type: text
-            description: "Его показывают Google и Яндекс под ссылкой на страницу. До 160 знаков. Пусто — на английской странице будет русский текст."
+            readonly: true
+            description: "Управляется SEO-файлом data/seo.json (здесь только для справки)."
+            options:
+              maxlength: 160
+          - name: description_zh
+            label: "Описание для поисковиков — китайский (SEO в data/seo.json)"
+            type: text
+            readonly: true
+            description: "Управляется SEO-файлом data/seo.json (здесь только для справки)."
             options:
               maxlength: 160
 
@@ -927,6 +1239,12 @@ content:
             description: "Например: Популярный выбор. До 25 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 25
+          - name: tag_zh
+            label: "Пометка над названием — китайский"
+            type: string
+            description: "Например: Популярный выбор. До 25 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 25
           - name: lead
             label: "Коротко под названием"
             type: string
@@ -940,6 +1258,12 @@ content:
             description: "До 65 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 65
+          - name: lead_zh
+            label: "Коротко под названием — китайский"
+            type: string
+            description: "До 65 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 65
           - name: about
             label: "Описание («Подробнее»)"
             type: text
@@ -951,6 +1275,12 @@ content:
             label: "Описание («Подробнее») — английский"
             type: text
             description: "До 350 знаков. Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 350
+          - name: about_zh
+            label: "Описание («Подробнее») — китайский"
+            type: text
+            description: "До 350 знаков. Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 350
           - name: sections
@@ -977,6 +1307,12 @@ content:
                 description: "До 40 знаков. Пусто — на английской странице будет русский текст."
                 options:
                   maxlength: 40
+              - name: title_zh
+                label: "Заголовок списка — китайский"
+                type: string
+                description: "До 40 знаков. Пусто — на китайской странице будет русский текст."
+                options:
+                  maxlength: 40
               - name: items
                 label: Пункты
                 type: object
@@ -998,6 +1334,12 @@ content:
                     label: "Пункт — английский"
                     type: string
                     description: "Один пункт — одна короткая строка. До 75 знаков. Пусто — на английской странице будет русский текст."
+                    options:
+                      maxlength: 75
+                  - name: text_zh
+                    label: "Пункт — китайский"
+                    type: string
+                    description: "Один пункт — одна короткая строка. До 75 знаков. Пусто — на китайской странице будет русский текст."
                     options:
                       maxlength: 75
           - name: id
@@ -1075,6 +1417,12 @@ content:
             description: "До 24 знаков. Пусто — на английской странице будет русский текст."
             options:
               maxlength: 24
+          - name: price_text_zh
+            label: "Надпись на карточке (бесплатное и доставка) — китайский"
+            type: string
+            description: "До 24 знаков. Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 24
           - name: label
             label: Что написать в итоге заказа (бесплатное)
             type: string
@@ -1087,6 +1435,12 @@ content:
             description: "Пусто — на английской странице будет русский текст."
             options:
               maxlength: 20
+          - name: label_zh
+            label: "Что написать в итоге заказа (бесплатное) — китайский"
+            type: string
+            description: "Пусто — на китайской странице будет русский текст."
+            options:
+              maxlength: 20
           - name: note
             label: Подсказка к строке в итоге заказа
             type: text
@@ -1096,6 +1450,12 @@ content:
             label: "Подсказка к строке в итоге заказа — английский"
             type: text
             description: "Пусто — на английской странице будет русский текст."
+            options:
+              maxlength: 220
+          - name: note_zh
+            label: "Подсказка к строке в итоге заказа — китайский"
+            type: text
+            description: "Пусто — на китайской странице будет русский текст."
             options:
               maxlength: 220
           - name: free_from
@@ -1148,14 +1508,36 @@ content:
       - name: telegram
         label: Telegram (ссылка)
         type: string
+      - name: wechat_show
+        label: Показывать WeChat (китайская версия)
+        type: boolean
+        description: "Выключено — на китайских страницах нет значка и окна WeChat."
+      - name: wechat_id
+        label: WeChat ID
+        type: string
+        description: "Например tianway_kg. Пусто — строки с ID в окне нет, кнопка копирует ссылку."
+      - name: wechat_url
+        label: WeChat (ссылка из QR-кода)
+        type: string
+        description: "Начинается с https://u.wechat.com/. Должна вести на тот же аккаунт, что и QR-код."
+      - name: wechat_qr
+        label: WeChat (картинка QR-кода)
+        type: image
+        description: "Квадратная картинка только с QR-кодом, без имени и фото."
+        options:
+          media: wechat
       - name: privacy_url
         label: Ссылка на «Политику конфиденциальности»
         type: string
         description: "Страница политики на сайте — privacy (не менять). Текст политики — в разделе «Политика конфиденциальности»."
+      - name: consent_url
+        label: Ссылка на «Согласие на обработку персональных данных»
+        type: string
+        description: "Пока документа нет — оставьте пустым: в формах фраза «в соответствии с Согласием…» не показывается. Появится адрес — ссылка вернется на всех языках."
       - name: offer_url
         label: Ссылка на «Публичную оферту»
         type: string
-        description: "Пока документа нет — оставьте #"
+        description: "Пока документа нет — оставьте # или пусто: в подвале ссылки не будет. Появится адрес — ссылка вернется на всех языках."
       - name: copyright
         label: Подпись в подвале
         type: string
@@ -1163,6 +1545,10 @@ content:
         label: Подпись в подвале — английский
         type: string
         description: "Пусто — на английской странице будет русская подпись."
+      - name: copyright_zh
+        label: Подпись в подвале — китайский
+        type: string
+        description: "Пусто — на китайской странице будет русская подпись."
 
   # «Политика конфиденциальности» (data/privacy.json → privacy.html и en/privacy.html, tools/build_privacy.py).
   # Текст идет потоком — длина не ограничена. «Подпись: текст» — подпись жирным; 【…】 — место, которое нужно заполнить (подсвечено желтым).
@@ -1177,12 +1563,16 @@ content:
         hidden: true
       - { name: title, label: "Заголовок", type: string, required: true }
       - { name: title_en, label: "Заголовок — английский", type: string }
+      - { name: title_zh, label: "Заголовок — китайский", type: string }
       - { name: edition, label: "Редакция", type: string, description: "Например: Редакция 1.4 · 27.11.2026" }
       - { name: edition_en, label: "Редакция — английский", type: string }
+      - { name: edition_zh, label: "Редакция — китайский", type: string }
       - { name: effective, label: "Дата вступления в силу", type: text, description: "Заполните место в 【…】 и уберите скобки." }
       - { name: effective_en, label: "Дата вступления в силу — английский", type: text }
+      - { name: effective_zh, label: "Дата вступления в силу — китайский", type: text }
       - { name: intro, label: "Вступление", type: text }
       - { name: intro_en, label: "Вступление — английский", type: text }
+      - { name: intro_zh, label: "Вступление — китайский", type: text }
       - name: sections
         label: "Разделы"
         type: object
@@ -1195,6 +1585,7 @@ content:
         fields:
           - { name: title, label: "Название раздела", type: string, required: true }
           - { name: title_en, label: "Название раздела — английский", type: string }
+          - { name: title_zh, label: "Название раздела — китайский", type: string }
           - name: paragraphs
             label: "Абзацы"
             type: object
@@ -1205,3 +1596,4 @@ content:
             fields:
               - { name: text, label: "Текст", type: text, description: "Места в 【…】 — заполнить реквизитами и убрать скобки." }
               - { name: text_en, label: "Текст — английский", type: text, description: "Пусто — на английской странице будет русский текст." }
+              - { name: text_zh, label: "Текст — китайский", type: text, description: "Пусто — на китайской странице будет русский текст." }

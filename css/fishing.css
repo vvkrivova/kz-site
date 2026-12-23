@@ -63,6 +63,7 @@ html.reveal-on .fish__tag { animation: fish-tag-in .7s cubic-bezier(.3, 1.5, .5,
 
 /* ---------- форма (светлая панель) ---------- */
 .fish-panel { left: 363px; top: 1140px; width: 690px; height: 674px; border-radius: 17px; background: var(--beige); z-index: 2; }
+.fish-panel:has(.calendar:not([hidden]), .ask-dd.is-open) { z-index: 5; }
 .fish__stamp-eagle, .fish__stamp-tw { z-index: 3; }
 .fish-panel > *, .fish-form > * { position: absolute; }
 .fish-form { inset: 0; }

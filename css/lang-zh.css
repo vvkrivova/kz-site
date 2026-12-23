@@ -1,0 +1,74 @@
+/* =========================================================
+   Tian Way — поправки китайской версии (zh/…). Подключается только на китайских страницах:
+   tools/build_i18n.py ставит css/lang-<код>.css, если такой файл есть (так же можно сделать для любого языка).
+   Иероглифы выше латиницы: где у текста межстрочный интервал меньше ~1.2, строки наползали друг на друга
+   (найдено замером всех китайских страниц на компьютере и телефоне, 21.12.2026). Координаты блоков не меняем.
+   ========================================================= */
+
+/* абзацы и подписи в несколько строк */
+html[lang="zh-Hans"] .route-card__desc,
+html[lang="zh-Hans"] .route-row dd,
+html[lang="zh-Hans"] .trip-option span,
+html[lang="zh-Hans"] .tcard__desc { line-height: 1.35; }
+
+/* вопросы и короткие заголовки карточек */
+html[lang="zh-Hans"] .route-card__title,
+html[lang="zh-Hans"] .faq-item__q,
+html[lang="zh-Hans"] .qa__q,
+html[lang="zh-Hans"] .fish-label,
+html[lang="zh-Hans"] .gear__title,
+html[lang="zh-Hans"] .svc__title,
+html[lang="zh-Hans"] .tday__title,
+html[lang="zh-Hans"] .tcard__title,
+html[lang="zh-Hans"] .format-card__title { line-height: 1.2; }
+html[lang="zh-Hans"] .review__trip { line-height: 1.25; }
+
+/* крупные заголовки (переносы в них расставлены в переводе) */
+html[lang="zh-Hans"] .hero__title,
+html[lang="zh-Hans"] .first__title,
+html[lang="zh-Hans"] .routes__title,
+html[lang="zh-Hans"] .trip__title,
+html[lang="zh-Hans"] .tp-hero__title,
+html[lang="zh-Hans"] .tp-season__title,
+html[lang="zh-Hans"] .tp-custom__title,
+html[lang="zh-Hans"] .fish__title,
+html[lang="zh-Hans"] .ask__title,
+html[lang="zh-Hans"] .faqp__title,
+html[lang="zh-Hans"] .tour__title { line-height: 1.12; }
+
+/* телефон: «吉尔吉斯斯坦» в 48px не помещался в строку обложки */
+@media (max-width: 767px) {
+  html[lang="zh-Hans"] .hero__title { font-size: 42px; }
+}
+
+/* компьютер: две строки заголовка обложки — той же высоты, что русские (иначе заходили на подпись под ними) */
+@media (min-width: 768px) {
+  html[lang="zh-Hans"] .hero__title { font-size: 100px; line-height: 1.05; }
+  html[lang="zh-Hans"] .fish__title { font-size: 84px; line-height: 1.05; margin-top: -66px; }   /* лента под заголовком закрывала вторую строку */
+}
+@media (max-width: 767px) {
+  html[lang="zh-Hans"] .fish__title { font-size: 31px; line-height: 1.1; margin-top: -9px; }
+  html[lang="zh-Hans"] .tp-hero__title { font-size: 42px; line-height: 1.08; }
+  html[lang="zh-Hans"] .faqp__title { left: 106.5px; width: 196px; font-size: 44px; line-height: 1.05; }
+}
+
+/* в конце абзаца не остается одного иероглифа (Chrome, новый Safari; старые браузеры просто переносят как обычно).
+   Именно text-wrap-style: короткое text-wrap отменило бы white-space: nowrap */
+html[lang="zh-Hans"] :is(p, li, dd, dt, h1, h2, h3, h4, span) { text-wrap-style: pretty; }
+/* короткие заголовки карточек и вопросы — строки примерно одной длины */
+html[lang="zh-Hans"] :is(.tcard__title, .svc__title, .faq-item__q, .qa__q, .tday__title, .gear__title) { text-wrap-style: balance; }
+/* рукописное «我们在您身边» и подписи полей — в одну строку; явный CJK-стек вместо случайного системного cursive */
+html[lang="zh-Hans"] :is(.faq__note, .faqp__note, .fish-label, .cur .lang__list span) { white-space: nowrap; }
+html[lang="zh-Hans"] :is(.faq__note, .faqp__note) { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", var(--font-body); font-style: italic; }
+@media (min-width: 768px) {
+  html[lang="zh-Hans"] .format-card__title { line-height: 1.05; }
+  html[lang="zh-Hans"] .tp-custom__title { white-space: nowrap; transform-origin: 0 0; margin-top: 0; }
+}
+@media (max-width: 767px) {
+  html[lang="zh-Hans"] .trip__title { font-size: 34px; }
+  html[lang="zh-Hans"] .faq__note { font-size: 16px; line-height: 1.1; height: auto; top: 4px; }
+  html[lang="zh-Hans"] .faqp__note { font-size: 16px; line-height: 1.1; height: auto; top: 44px; }
+  html[lang="zh-Hans"] .ask__error { line-height: 1.3; }
+  /* рыбалка: русские подписи — в две строки, китайские помещаются в одну; стоят у самого поля */
+  html[lang="zh-Hans"] :is(#fish-what-label, #fish-people-label) { white-space: nowrap; padding-top: 22px; }
+}

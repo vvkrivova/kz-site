@@ -15,7 +15,16 @@ window.RentStore = (function () {
   let memory = null;
   const read = () => {
     if (memory) return JSON.parse(JSON.stringify(memory));
-    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { memory = {}; return {}; }
+    let raw;
+    try { raw = localStorage.getItem(KEY); } catch (e) { memory = {}; return {}; }
+    if (!raw) return {};
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (e) {
+      try { localStorage.removeItem(KEY); } catch (err) { /* ничего */ }
+      return {};
+    }
   };
   // перенос старой корзины: даты, гости, автодом и количество вещей остаются, старые цены — нет
   try {
@@ -73,11 +82,11 @@ window.RentStore = (function () {
     update(fn) { const s = read(); fn(s); write(s); return s; },
     toKey,
     fromKey,
-    /* сохраненные даты, если они еще не в прошлом */
+    /* сохраненные даты, если они еще не в прошлом (по времени Бишкека UTC+6) */
     dates() {
       const s = read();
       const from = fromKey(s.from); const to = fromKey(s.to);
-      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const today = typeof bishkekToday === 'function' ? bishkekToday() : (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
       return from && to && from >= today && to > from ? { from, to } : null;
     },
     qty(id) { const it = (read().items || {})[id]; return it ? it.qty : 0; },
@@ -112,7 +121,11 @@ window.RentStore = (function () {
       const g = /^(\d+)\s*(.*)$/.exec(s.guests || '');
       const rate = s.car ? carRate(s.car.id, days) : 0;
       const car = s.car ? { ...s.car, price: rate, sum: rate * days } : null;
-      const items = Object.entries(s.items || {}).map(([id, it]) => ({ id, ...it, ...itemCalc(id, it, nights) }));
+      const items = Object.entries(s.items || {}).map(([id, it]) => {
+        const safeQty = Math.max(0, Math.min(10, Math.trunc(Number(it && it.qty)) || 0));
+        const clean = { ...(it || {}), qty: safeQty };
+        return { id, ...clean, ...itemCalc(id, clean, nights) };
+      }).filter((it) => it.qty > 0);
       const total = (car ? car.sum : 0) + items.reduce((a, it) => a + it.sum, 0);
       // предоплата — до тыйына (сотые доли сома), остаток — разница, чтобы вместе ровно total
       const prepay = Math.round(total * P.prepay) / 100;
@@ -141,6 +154,8 @@ window.RentStore = (function () {
     dayParts(d) {
       const M = ['Января', 'Февраля', 'Марта', 'Апреля', 'Мая', 'Июня', 'Июля', 'Августа', 'Сентября', 'Октября', 'Ноября', 'Декабря'].map((w) => t(w));
       const W = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'].map((w) => t(w));
+      // по-китайски: «2月 · 周三»
+      if (CJK) return { day: d.getDate(), rest: `${d.getMonth() + 1}月 · 周${W[d.getDay()]}` };
       return { day: d.getDate(), rest: `${M[d.getMonth()]}, ${W[d.getDay()]}` };
     },
 
@@ -176,16 +191,17 @@ window.RentStore = (function () {
       const minus = '<svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M0 5h10" stroke="currentColor" stroke-width="2"/></svg>';
       const plus = '<svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M0 5h10M5 0v10" stroke="currentColor" stroke-width="2"/></svg>';
 
+      const syncers = [];
       root.querySelectorAll('[data-cart]').forEach((ctl) => {
         const card = ctl.closest('[data-item]');
         const id = card.dataset.item;
         const MAX = Number(card.dataset.max) || MAX_ALL;   // у доставки — 2 (туда и обратно)
         const info = { title: card.dataset.title, label: card.dataset.label || '', note: card.dataset.note || '' };
         ctl.innerHTML = `<button class="cart-add" type="button">${t('В корзину')}</button>
-          <div class="cart-qty" role="group" aria-label="${t(info.title)}: ${t('количество')}">
-            <button class="cart-qty__btn" type="button" data-dec aria-label="${t('Убрать одну')}">${minus}</button>
+          <div class="cart-qty" role="group" aria-label="${store.esc(t(info.title))}: ${store.esc(t('количество'))}">
+            <button class="cart-qty__btn" type="button" data-dec aria-label="${store.esc(t('Убрать одну'))}">${minus}</button>
             <span class="cart-qty__val" aria-live="polite"></span>
-            <button class="cart-qty__btn" type="button" data-inc aria-label="${t('Добавить еще')}">${plus}</button>
+            <button class="cart-qty__btn" type="button" data-inc aria-label="${store.esc(t('Добавить еще'))}">${plus}</button>
           </div>`;
         const add = ctl.querySelector('.cart-add');
         const val = ctl.querySelector('.cart-qty__val');
@@ -213,7 +229,9 @@ window.RentStore = (function () {
 
         if (store.qty(id)) store.setQty(id, store.qty(id), info); // цена и подписи — как на странице сейчас
         render(store.qty(id), false);
+        syncers.push(() => render(store.qty(id), false));
       });
+      return { sync() { syncers.forEach((fn) => fn()); } };
     },
   };
 }());

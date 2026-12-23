@@ -6,8 +6,14 @@
   "instagram": "https://www.instagram.com/tian_way/",
   "whatsapp": "https://wa.me/79272082971",
   "telegram": "https://t.me/tianway",
+  "wechat_show": true,
+  "wechat_id": "",
+  "wechat_url": "https://u.wechat.com/kBaXJpzdZQdmO2MQqfMR3UI?s=2",
+  "wechat_qr": "img/wechat/wechat-qr.png",
   "privacy_url": "privacy",
+  "consent_url": "",
   "offer_url": "#",
   "copyright": "© 2026 «Tian Way». Все права защищены",
-  "copyright_en": "© 2026 Tian Way. All rights reserved"
+  "copyright_en": "© 2026 Tian Way. All rights reserved",
+  "copyright_zh": "© 2026 Tian Way。保留所有权利"
 }

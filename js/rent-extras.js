@@ -116,14 +116,12 @@ const rentBooking = (function () {
   });
 
   render();
-  // изменения из другой вкладки (например, в каталоге добавили снаряжение); смена валюты или курса
-  window.addEventListener('storage', (e) => { if (e.key === 'tw-rent-kgs') render(); });
   window.addEventListener('tw:money', render);
   return { render };
 }());
 
 /* ---------- 2. Кнопки «В корзину» у услуг ---------- */
-RentStore.cartControls(document, () => { if (rentBooking) rentBooking.render(); if (deliveryWhere) deliveryWhere.sync(); });
+const extrasCart = RentStore.cartControls(document, () => { if (rentBooking) rentBooking.render(); if (deliveryWhere) deliveryWhere.sync(); });
 
 /* ---------- 2.1. Доставка: куда — по Бишкеку или в аэропорт ----------
    Цена — за одно направление (количество в корзине — 1 или 2: туда и обратно); бесплатно по Бишкеку и в аэропорт —
@@ -143,16 +141,41 @@ const deliveryWhere = (function () {
     box.hidden = !RentStore.qty(id);
     box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.v === v)));
   };
-  box.addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (!b) return;
+  const pick = (b) => {
     RentStore.setVariant(id, b.dataset.v);
     sync();
     if (rentBooking) rentBooking.render();
+  };
+  box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick(b); });
+  box.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const btns = [...box.querySelectorAll('button')];
+    const i = btns.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    const next = btns[(i + (e.key === 'ArrowRight' ? 1 : -1) + btns.length) % btns.length];
+    pick(next);
+    next.focus();
   });
   sync();
   return { sync };
 }());
+
+// синхронизация корзины, кнопок и доставки при правках из другой вкладки и при возврате «Назад» (bfcache)
+const syncAll = () => {
+  if (rentBooking) rentBooking.render();
+  if (extrasCart) extrasCart.sync();
+  if (deliveryWhere) deliveryWhere.sync();
+};
+window.addEventListener('storage', (e) => { if (e.key === 'tw-rent-kgs') syncAll(); });
+window.addEventListener('pageshow', (e) => { if (e.persisted) syncAll(); });
+// ссылки возврата на страницу аренды не сбрасывают выбранные даты/гостей/промокод
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="rent"]');
+  if (a && /^rent(?:$|[?#])/.test(a.getAttribute('href') || '')) {
+    try { sessionStorage.setItem('tw-rent-keep', '1'); } catch (err) { /* ничего */ }
+  }
+});
 
 /* ---------- 3. Список услуг: своя прокрутка и оранжевый ползунок ----------
    Колесико и тачпад крутят сам список; ползунок можно тянуть мышью, клик по дорожке — прыжок туда.

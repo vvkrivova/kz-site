@@ -139,6 +139,7 @@ html { overflow-anchor: none; }
 .rb-fin__rows dd small { display: block; margin-top: 4px; font-size: 16px; }
 .rb-fin__rate { margin: 16px 0 0; font: 500 16px/1.4 var(--font-body); color: rgba(0, 0, 0, .6); }
 .rb-fin__rate[hidden], .rb-fin__exact[hidden] { display: none; }
+.rb-fin__rate.is-missing { color: var(--orange-map); }
 .rb-fin__note { margin: 12px 0 0; font: 400 15px/1.45 var(--font-body); color: rgba(0, 0, 0, .6); }
 .rb-sum__rows li > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -202,7 +203,7 @@ html { overflow-anchor: none; }
 }
 
 /* подсказка об ошибке — под самим полем (ставит js/rent-booking.js) */
-.rb-hint { margin: 0; font: 600 13px/1.2 var(--font-body); color: #c4400f; white-space: nowrap; pointer-events: none; animation: rb-hint-in .25s ease; }
+.rb-hint { margin: 0; max-width: 259px; font: 600 13px/1.2 var(--font-body); color: #c4400f; white-space: normal; pointer-events: none; animation: rb-hint-in .25s ease; }
 .rb-hint[hidden] { display: none; }
 @keyframes rb-hint-in { from { opacity: 0; translate: 0 -4px; } }
 .rb-consent input.is-invalid + .trip-consent__box { box-shadow: 0 0 0 2px rgba(196, 64, 15, .35); }
@@ -219,9 +220,11 @@ html { overflow-anchor: none; }
    Левая плашка в потоке: scale не меняет место в разметке, поэтому снизу забираем лишнее —
    конец блока (и рисунок гор, он прижат к низу) встает примерно в 100px под плашкой.
    Заголовок поднят на 20px. */
-.rb-title { scale: .72; transform-origin: 50% 0; margin-top: -20px; }
-.rb-sum { scale: .72; transform-origin: 50% 0; margin: -105px 0 -301px 82.6px; }
-.rb-client { scale: .72; transform-origin: 50% 0; margin: -105px 0 0 -100.8px; }
+@media (min-width: 1100px) {
+  .rb-title { scale: .72; transform-origin: 50% 0; margin-top: -20px; }
+  .rb-sum { scale: .72; transform-origin: 50% 0; margin: -105px 0 -301px 82.6px; }
+  .rb-client { scale: .72; transform-origin: 50% 0; margin: -105px 0 0 -100.8px; }
+}
 
 /* цвет полей при «оттягивании» страницы сверху и снизу (js/main.js, edgeColors) — бежевый сверху и снизу */
 :root { --edge-top: #f1e7d9; --edge-bottom: #f1e7d9; }

@@ -69,6 +69,11 @@ def resolve(data, path: str):
     return node, field
 
 
+sys.path.insert(0, str(ROOT / 'tools'))
+from langs import ALL  # noqa: E402
+LANGS = ALL[1:]   # все языки, кроме русского (и выключенные — их тексты в панели тоже собираются)
+
+
 class Pairs:
     def __init__(self):
         self.map = {}
@@ -128,14 +133,14 @@ def en_html(text: str) -> str:
     return (text or '').replace(NBSP, '&nbsp;')
 
 
-def tour_pairs(pairs: Pairs) -> None:
-    """туры: страницы собирает build_tours.py — повторяем те же куски на русском и английском"""
+def tour_pairs(pairs: Pairs, code: str = 'en') -> None:
+    """туры: страницы собирает build_tours.py — повторяем те же куски на русском и на языке code (поля *_<code>)"""
     sys.path.insert(0, str(ROOT / 'tools'))
     import build_tours as bt
     esc = lambda t: html.escape(t or '', quote=False)
     tours = json.loads((ROOT / 'data' / 'tours.json').read_text(encoding='utf-8'))['tours']
     for p in tours:
-        en = lambda k: (p.get(k + '_en') or '').strip()
+        en = lambda k: (p.get(f'{k}_{code}') or '').strip()
         if en('name') and p.get('name'):
             pairs.add_html(esc(p['name']) + ' — Tian Way', en_html(esc(en('name'))) + ' — Tian Way')
         if en('description') and p.get('description'):
@@ -146,26 +151,27 @@ def tour_pairs(pairs: Pairs) -> None:
             if en(k) and p.get(k):
                 pairs.add_html(esc(p[k]), en_html(esc(en(k))))
         for n, d in enumerate(p.get('days') or [], 1):
-            d_en = {**d, **{k: d.get(k + '_en') or d.get(k) or '' for k in ('title', 'alt', 'text')}}
+            d_en = {**d, **{k: d.get(f'{k}_{code}') or d.get(k) or '' for k in ('title', 'alt', 'text')}}
             pairs.add_fragment(bt.day_card(n, d), en_html(bt.day_card(n, d_en)), f'{p["page"]}, день {n}')
 
 
-def rent_pairs(pairs: Pairs, rent: dict) -> None:
+def rent_pairs(pairs: Pairs, rent: dict, code: str = 'en') -> None:
     """надписи услуг аренды: текст вместо цены, подпись в итоге и подсказка (build_rent.py)"""
     sys.path.insert(0, str(ROOT / 'tools'))
     import build_rent
-    import build_en
+    import build_i18n as build_en
     for it in [*rent.get('gear', []), *rent.get('services', [])]:
-        if it.get('price_text') and it.get('price_text_en'):
+        if it.get('price_text') and it.get(f'price_text_{code}'):
             ru = build_rent.typo(it['price_text'])
-            if not build_en.Translator.price(norm(ru)):  # «от 50 $» переводится само
-                pairs.add_html(ru, en_html(html.escape(it['price_text_en'].strip(), quote=False)))
+            if not build_en.Translator.price(norm(ru), code):  # «от 50 $» переводится само
+                pairs.add_html(ru, en_html(html.escape(it[f'price_text_{code}'].strip(), quote=False)))
         for k in ('label', 'note'):
-            if it.get(k) and it.get(k + '_en') and not build_en.Translator.price(norm(it[k])):
-                pairs.add_html(html.escape(it[k]), en_html(html.escape(it[k + '_en'].strip())))
+            if it.get(k) and it.get(f'{k}_{code}') and not build_en.Translator.price(norm(it[k]), code):
+                pairs.add_html(html.escape(it[k]), en_html(html.escape(it[f'{k}_{code}'].strip())))
 
 
-def fill_pages(data: dict, pairs: Pairs) -> None:
+def fill_pages(data: dict, pairs: dict) -> None:
+    """pairs — {код языка: Pairs}: тексты из панели ставятся в русские страницы, переводы (поля *_<код>) — в пары"""
     for name in PAGES:
         page = ROOT / name
         s = page.read_text(encoding='utf-8')
@@ -177,7 +183,8 @@ def fill_pages(data: dict, pairs: Pairs) -> None:
             ru = to_html(node.get(field, ''))
             if not ru:
                 sys.exit(f'{name}: пустой текст {ref} — заполните его в панели')
-            pairs.add(ru, node.get(field + '_en'))
+            for code, pr in pairs.items():
+                pr.add(ru, node.get(f'{field}_{code}'))
             return f'<{tag}{attrs}>{ru}</{tag}>'
 
         def lst(m):
@@ -188,7 +195,8 @@ def fill_pages(data: dict, pairs: Pairs) -> None:
             lis = []
             for it in items:
                 ru = to_html(it['text'])
-                pairs.add(ru, it.get('text_en'))
+                for code, pr in pairs.items():
+                    pr.add(ru, it.get(f'text_{code}'))
                 lis.append(f'<li>{ru}</li>')
             return f'{head}{lead}{"".join(lis)}{tail}</ul>'
 
@@ -207,8 +215,8 @@ def write_js(rel: str, header: str, var: str, items: list, keys: list, lang: str
     for it in items:
         lines = []
         for k in keys:
-            # английская версия: поле _en, а если оно пустое — русский текст; pics / page / path — служебные, общие
-            v = (it.get(f'{k}_en') or it.get(k)) if lang == 'en' and k not in ('pics', 'page', 'path') else it.get(k)
+            # другой язык: поле _<код>, а если оно пустое — русский текст; pics / page / path — служебные, общие
+            v = (it.get(f'{k}_{lang}') or it.get(k)) if lang != 'ru' and k not in ('pics', 'page', 'path') else it.get(k)
             lines.append(f'    {k}: {js_string(str(v if v is not None else ""))},')
         rows.append('  {\n' + '\n'.join(lines) + '\n  },')
     out = ROOT / rel
@@ -230,29 +238,32 @@ def build_lists() -> None:
     rv = json.loads((ROOT / 'data' / 'reviews.json').read_text(encoding='utf-8'))['reviews']
     keys = ['name', 'trip', 'days', 'text', 'pics']
     write_js('data/reviews.js', header('ОТЗЫВЫ на главной («Уже ездили с Tian Way»)', 'data/reviews.json'), 'TW_REVIEWS', rv, keys, 'ru')
-    write_js('data/reviews.en.js', header('ОТЗЫВЫ на главной, английская версия', 'data/reviews.json'), 'TW_REVIEWS', rv, keys, 'en')
+    for l in LANGS:
+        write_js(f'data/reviews.{l["code"]}.js', header(f'ОТЗЫВЫ на главной, {l["name_ru"][:-2] + "ая"} версия', 'data/reviews.json'), 'TW_REVIEWS', rv, keys, l['code'])
     ro = json.loads((ROOT / 'data' / 'routes.json').read_text(encoding='utf-8'))['routes']
     keys = ['title', 'desc', 'days', 'fun', 'food', 'season', 'who', 'page', 'path']
     write_js('data/routes.js', header('МАРШРУТЫ на главной («Куда на автодоме реально проехать»)', 'data/routes.json'), 'TW_ROUTES', ro, keys, 'ru')
-    write_js('data/routes.en.js', header('МАРШРУТЫ на главной, английская версия', 'data/routes.json'), 'TW_ROUTES', ro, keys, 'en')
+    for l in LANGS:
+        write_js(f'data/routes.{l["code"]}.js', header(f'МАРШРУТЫ на главной, {l["name_ru"][:-2] + "ая"} версия', 'data/routes.json'), 'TW_ROUTES', ro, keys, l['code'])
 
 
 def main() -> None:
     data = {k: json.loads((ROOT / v).read_text(encoding='utf-8')) for k, v in SOURCES.items()}
-    pairs = Pairs()
+    pairs = {l['code']: Pairs() for l in LANGS}
     fill_pages(data, pairs)
-    tour_pairs(pairs)
-    rent_pairs(pairs, data['rent'])
-    # подпись в подвале: английская — из поля copyright_en (data/site.json, панель «Контакты»)
     site = json.loads((ROOT / 'data' / 'site.json').read_text(encoding='utf-8'))
-    if site.get('copyright'):
-        pairs.add(html.escape(str(site['copyright']), quote=False), site.get('copyright_en'))
-    out = ROOT / 'data' / 'i18n' / 'cms-en.json'
-    text = json.dumps({'_readme': 'Собирается сам (tools/build_content.py): переводы текстов из панели. Руками не править.',
-                       **pairs.map}, ensure_ascii=False, indent=2) + '\n'
-    if not out.exists() or out.read_text(encoding='utf-8') != text:
-        out.write_text(text, encoding='utf-8')
-        print('переводы из панели: data/i18n/cms-en.json')
+    for code, pr in pairs.items():
+        tour_pairs(pr, code)
+        rent_pairs(pr, data['rent'], code)
+        # подпись в подвале: перевод — из поля copyright_<код> (data/site.json, панель «Контакты»)
+        if site.get('copyright'):
+            pr.add(html.escape(str(site['copyright']), quote=False), site.get(f'copyright_{code}'))
+        out = ROOT / 'data' / 'i18n' / f'cms-{code}.json'
+        text = json.dumps({'_readme': 'Собирается сам (tools/build_content.py): переводы текстов из панели. Руками не править.',
+                           **pr.map}, ensure_ascii=False, indent=2) + '\n'
+        if not out.exists() or out.read_text(encoding='utf-8') != text:
+            out.write_text(text, encoding='utf-8')
+            print(f'переводы из панели: data/i18n/cms-{code}.json')
     build_lists()
 
 

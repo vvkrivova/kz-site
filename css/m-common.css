@@ -85,7 +85,7 @@
 /* ---------- мелкие кнопки (13–20px по макету): невидимая зона нажатия чуть больше самой кнопки ----------
    Вид не меняется; зоны не заходят на соседние кнопки (между значками соцсетей ~5px — поэтому там только 4px). */
 .footer__social a, .route-card__arrow, .cart-qty__btn { position: relative; }
-.header__social::after, .header__call::after, .footer__social a::after { content: ""; position: absolute; inset: -4px; }
+.header__social::after, .header__call::after, .footer__social a::after { content: ""; position: absolute; inset: -10px -2px; }
 .lang__btn { position: relative; }
 .lang__btn::after { content: ""; position: absolute; inset: -8px -6px; }
 .route-card__arrow::after { content: ""; position: absolute; inset: -6px; }

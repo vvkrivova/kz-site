@@ -1,0 +1,67 @@
+{
+  "_readme": "Реестр языков сайта (ТЗ «Китайская версия», 21.12.2026). Его читают сборка (tools/build_i18n.py и другие шаги tools/build.py), переключатель языка и js/lang-detect.js. Первый язык — основной (русский, без префикса в адресе). Новый язык: добавить запись, словари data/i18n/<code>.json и <code>-scripts.json, поля *_<code> в data/*.json и .pages.yml — см. data/i18n/README.md. enabled: false — язык не собирается для сайта (папка удаляется, ссылок на него нет); посмотреть его на компьютере можно сборкой с TW_PREVIEW_LANGS=<code>. Поля: name_ru / name_ru_f — название по-русски («казахский» / «казахской») для панели и комментария в Битриксе; crm_match — по каким буквам искать вариант в поле «Язык общения»; tours_word — «Туры» в разметке для поисковиков; price_words — слова у цен (нет — английские); wechat, cjk — особенности языка.",
+  "languages": [
+    {
+      "code": "ru",
+      "name": "Русский",
+      "short": "RU",
+      "prefix": "",
+      "html_lang": "ru",
+      "hreflang": "ru",
+      "locale": "ru-RU",
+      "og_locale": "ru_RU",
+      "currency": "KGS",
+      "enabled": true,
+      "name_ru": "русский",
+      "name_ru_f": "русской",
+      "crm_match": "рус|russ",
+      "tours_word": "Туры"
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "short": "EN",
+      "prefix": "en/",
+      "html_lang": "en",
+      "hreflang": "en",
+      "locale": "en-US",
+      "og_locale": "en_US",
+      "currency": "KGS",
+      "enabled": true,
+      "name_ru": "английский",
+      "name_ru_f": "английской",
+      "crm_match": "англ|engl",
+      "tours_word": "Tours",
+      "price_words": {
+        "ask": "Price to be confirmed",
+        "call": "Call: {}",
+        "from": "from {}",
+        "from_small": "{s1}from{s2} {m}"
+      }
+    },
+    {
+      "code": "zh",
+      "name": "简体中文",
+      "short": "中文",
+      "prefix": "zh/",
+      "html_lang": "zh-Hans",
+      "hreflang": "zh-Hans",
+      "locale": "zh-CN",
+      "og_locale": "zh_CN",
+      "currency": "CNY",
+      "enabled": false,
+      "cjk": true,
+      "wechat": true,
+      "name_ru": "китайский",
+      "name_ru_f": "китайской",
+      "crm_match": "кит|chin|中文",
+      "tours_word": "旅游线路",
+      "price_words": {
+        "ask": "价格待确认",
+        "call": "致电：{}",
+        "from": "{} 起",
+        "from_small": "{m}{s1}起{s2}"
+      }
+    }
+  ]
+}

@@ -90,7 +90,11 @@ function tw_rent_calc($car, $fromDay, $toDay, $items)
 {
     $nights = 0;
     if ($fromDay && $toDay) {
-        $nights = (int) round((strtotime($toDay . ' 12:00:00') - strtotime($fromDay . ' 12:00:00')) / 86400);
+        $a = function_exists('tw_day_ts') ? tw_day_ts($fromDay) : null;
+        $b = function_exists('tw_day_ts') ? tw_day_ts($toDay) : null;
+        if ($a !== null && $b !== null && $b > $a) {
+            $nights = (int) round(($b - $a) / 86400);
+        }
     }
     $days = max(1, $nights);
     $rate = $car ? tw_rent_rate($car, $days) : 0;
@@ -135,7 +139,7 @@ function tw_rent_calc($car, $fromDay, $toDay, $items)
         $out['lines'][] = array('id' => $id, 'title' => $it['name'], 'qty' => $qty, 'sum' => $sum, 'note' => $note);
     }
     $d = tw_rent_data();
-    $percent = tw_rent_num(isset($d['prepay_percent']) ? $d['prepay_percent'] : 30) ?: 30;
+    $percent = min(100, tw_rent_num(isset($d['prepay_percent']) ? $d['prepay_percent'] : 30) ?: 30);
     $out['total'] = $total;
     $out['percent'] = $percent;
     $out['prepay'] = intdiv($total * $percent + 50, 100);   // до тыйына, половина — вверх

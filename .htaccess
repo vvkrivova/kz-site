@@ -1,12 +1,15 @@
 # Tian Way — короткие адреса страниц: tianway.kg/trips вместо tianway.kg/trips.html (хостинг kyrgyz.cloud, Apache в Plesk).
 # Ссылки внутри сайта уже короткие (tools/clean_urls.py); здесь — как сервер находит файл и что делать со старыми адресами.
-Options -MultiViews
+Options -MultiViews -Indexes
 DirectoryIndex index.html
 RewriteEngine On
 
 # служебные файлы с точкой в начале имени (.ftp-deploy-sync-state.json автозагрузки и т. п.) — не показывать;
 # .well-known оставляем: через нее хостинг продлевает сертификат HTTPS
 RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+
+# закрываем прямой доступ к файлу секретов и внутренним PHP-библиотекам
+RewriteRule ^(lead-config\.php|api/(bitrix|rates-lib|rent-calc|langs)\.php)$ - [F,L]
 
 # один адрес сайта: www.tianway.kg → tianway.kg. Браузер хранит выбор языка и валюты отдельно для каждого адреса —
 # без этого выбор, сделанный на www, на tianway.kg не виден (и наоборот). Заявки (lead.php, api/) и продление
@@ -15,18 +18,19 @@ RewriteCond %{HTTP_HOST} ^www\.tianway\.kg$ [NC]
 RewriteCond %{REQUEST_URI} !^/(lead\.php|api/|\.well-known/) [NC]
 RewriteRule ^ https://tianway.kg%{REQUEST_URI} [R=301,L]
 
-# старые адреса с .html перекидываем на короткие (301 — «страница переехала навсегда», так поймут и поисковики)
-RewriteCond %{THE_REQUEST} \s/+((?:en/)?)index\.html[\s?] [NC]
+# старые адреса с .html перекидываем на короткие (301 — «страница переехала навсегда», так поймут и поисковики);
+# папки языков — en/, zh/ (реестр data/i18n/languages.json); параметры адреса (?…) сохраняются
+RewriteCond %{THE_REQUEST} \s/+((?:en/|zh/)?)index\.html[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]
-RewriteCond %{THE_REQUEST} \s/+((?:en/)?[\w-]+)\.html[\s?] [NC]
+RewriteCond %{THE_REQUEST} \s/+((?:en/|zh/)?[\w-]+)\.html[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]
 
-# адреса сервера без .php: /api/availability → api/availability.php (занятость машин из Битрикс24)
+# адреса сервера без .php: публичные эндпоинты /api/availability, /api/rates и хостинговый /api/telegram-notify
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.php -f
-RewriteRule ^(api/[\w-]+)$ $1.php [L]
+RewriteRule ^(api/(?:availability|rates|telegram-notify))$ $1.php [L]
 
-# короткий адрес → файл страницы: /trips → trips.html, /en/trips → en/trips.html
+# короткий адрес → файл страницы: /trips → trips.html, /en/trips → en/trips.html, /zh/trips → zh/trips.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f

@@ -233,7 +233,7 @@
 /* первый экран (фото) — только заголовок */
 /* первый экран ровно по высоте окна (как в макете — фото на весь экран): высота блока = высота окна в единицах макета;
    фото обрезается снизу, верх с горами сохраняется. Не ниже 700px, чтобы кнопки не упирались в край */
-.tp-hero .stage { height: max(700px, calc(100vh / var(--page-scale, 1))); }
+.tp-hero .stage { height: clamp(700px, calc(100vh / var(--page-scale, 1)), 1050px); }
 .tp-hero__bg, .tp-hero__shade { height: calc(100% + 2px); }
 .tp-hero__bg { object-position: 50% 0; }
 .tp-hero__title { scale: .8; transform-origin: 0 0; }

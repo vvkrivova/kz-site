@@ -13,8 +13,8 @@ Tian Way — сборка сайта. Запускать после любых �
 3. Метки версии ?v=… у файлов стилей и скриптов во всех страницах — по содержимому файла:
    метка меняется только у того файла, который изменился, и браузер заказчика сразу берет
    свежую версию (раньше метки меняли вручную).
-4. Английская версия — папка en/ (tools/build_en.py): тексты — data/i18n/en.json,
-   надписи скриптов — data/i18n/en-scripts.json.
+4. Языковые версии — папки en/, zh/ … (tools/build_i18n.py; список языков — data/i18n/languages.json):
+   тексты — data/i18n/<код>.json, надписи скриптов — data/i18n/<код>-scripts.json.
 5. Короткие адреса: ссылки на страницы без «.html» (tools/clean_urls.py; сервер — .htaccess, tools/serve.py).
 """
 import hashlib
@@ -26,6 +26,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+from langs import DEFAULT, ENABLED, OTHERS  # noqa: E402
 
 
 def fill(tpl: str, values: dict) -> str:
@@ -44,6 +46,19 @@ def apply_layout() -> None:
                             + (ROOT / 'templates' / 'footer.html').read_text(encoding='utf-8'))) - {'theme', 'page', 'mod'}
     values = {k: '' for k in fields}
     values.update({k: html.escape(str(v)) for k, v in site.items() if not k.startswith('_') and v is not None})
+    # документы: адреса — в data/site.json (панель «Контакты»); пусто или «#» — документа нет, ссылку не показываем
+    # (ТЗ «Китайская версия»: не публиковать пустые ссылки). В подвале на месте оферты — пустая строка,
+    # чтобы копирайт остался на одной линии с иконками; в согласиях форм прячется кусок «в соответствии с Согласием…»
+    doc = lambda k: (str(site.get(k) or '').strip() if str(site.get(k) or '').strip() not in ('', '#') else '')
+    values['offer_link'] = (f'<a href="{html.escape(doc("offer_url"))}">Публичная оферта</a>' if doc('offer_url')
+                            else '<span class="footer__slot" aria-hidden="true">&nbsp;</span>')
+    consent_url = doc('consent_url')
+    consent_re = re.compile(r'<span class="consent-doc"[^>]*>(.*?)<a href="[^"]*">', re.S)
+
+    def consent(m):
+        if consent_url:
+            return f'<span class="consent-doc">{m.group(1)}<a href="{html.escape(consent_url)}">'
+        return f'<span class="consent-doc" hidden>{m.group(1)}<a href="#">'
     contacts = fill((ROOT / 'templates' / 'header-contacts.html').read_text(encoding='utf-8'), values)
     footer_tpl = (ROOT / 'templates' / 'footer.html').read_text(encoding='utf-8').rstrip('\n')
     # шапка: строка с логотипом остается своя у каждой страницы, телефон и соцсети — из шаблона
@@ -56,13 +71,17 @@ def apply_layout() -> None:
 
     def lang_switch(m, page):
         ind, mod = m.group(1), (m.group(2) or '').strip()
-        body = fill(lang_tpl, {'page': page, 'mod': f' {mod}' if mod else ''})
+        # пункты списка языков — из реестра data/i18n/languages.json (только включенные)
+        items = '\n'.join(f'      <li><a href="{l["prefix"]}{page}" hreflang="{l["hreflang"]}" data-lang-link lang="{l["html_lang"]}"{" aria-current=" + chr(34) + "true" + chr(34) if l is DEFAULT else ""}>{l["name"]}</a></li>'
+                          for l in ENABLED)
+        body = fill(lang_tpl, {'page': page, 'mod': f' {mod}' if mod else '', 'lang_items': items, 'lang_short': DEFAULT['short']})
         body = '\n'.join(ind + line for line in body.split('\n'))
         return f'{ind}<!-- язык{" " + mod if mod else ""} -->\n{body}\n{ind}<!-- /язык -->'
 
     for page in sorted(ROOT.glob('*.html')):
         s = page.read_text(encoding='utf-8')
         new = header_re.sub(lambda m: m.group(1) + contacts + m.group(3), s)
+        new = consent_re.sub(consent, new)
         new = lang_re.sub(lambda m: lang_switch(m, page.name), new)
         new, n = footer_re.subn(lambda m: fill(footer_tpl, {**values, 'theme': m.group(1)}), new)
         if n != 1:
@@ -79,7 +98,7 @@ def file_tag(path: Path) -> str:
 def stamp_versions() -> None:
     tags = {}
     ref = re.compile(r'((?:css|js|data)/[\w./-]+\.(?:css|js))\?v=[\w-]+')
-    for page in sorted([*ROOT.glob('*.html'), *ROOT.glob('templates/*.html'), *ROOT.glob('en/*.html')]):  # и шаблоны — чтобы туры не перештамповывались каждый раз
+    for page in sorted([*ROOT.glob('*.html'), *ROOT.glob('templates/*.html'), *[p for l in OTHERS for p in ROOT.glob(l['prefix'] + '*.html')]]):  # и шаблоны — чтобы туры не перештамповывались каждый раз
         s = page.read_text(encoding='utf-8')
 
         def repl(m):
@@ -98,13 +117,14 @@ def stamp_versions() -> None:
 
 
 if __name__ == '__main__':
+    subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_langs.py')], check=True)   # панель и сервер — по списку языков
     subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_tours.py')], check=True)
     subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_rent.py')], check=True)
     subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_content.py')], check=True)
     subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_privacy.py')], check=True)
     apply_layout()
     stamp_versions()
-    subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_en.py')], check=True)
+    subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_i18n.py')], check=True)
     subprocess.run([sys.executable, str(ROOT / 'tools' / 'clean_urls.py')], check=True)
     stamp_versions()
     # SEO (04.12.2026, патч SEO-специалиста): title/description из data/seo.json, короткие H1, JSON-LD,

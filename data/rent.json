@@ -30,132 +30,164 @@
       "busy": [],
       "tag": "Популярный выбор",
       "tag_en": "Popular choice",
+      "tag_zh": "热门之选",
       "lead": "Универсальный и комфортный для компании до 6 человек",
       "lead_en": "Versatile and comfortable for a group of up to 6 people",
+      "lead_zh": "舒适实用，最多可供 6 人",
       "about": "Автодом, в котором продумана каждая деталь для спокойного и комфортного путешествия: автоматическая коробка передач берет на себя рутину управления, позволяя водителю сосредоточиться на дороге, а ассистенты вроде круиз-контроля и камеры заднего вида заметно снижают усталость и делают маневры увереннее.",
       "about_en": "A motorhome where every detail is designed for a calm and comfortable journey: the automatic gearbox takes over the routine of driving so you can focus on the road, while assistants such as cruise control and a rear-view camera noticeably reduce fatigue and make manoeuvring easier.",
+      "about_zh": "一辆处处为平稳舒适旅行而设计的房车：自动变速箱免去驾驶中的繁琐操作，让您专注路况；定速巡航和倒车影像等辅助功能明显减轻疲劳，让操控更轻松。",
       "sections": [
         {
           "title": "Оснащение автодома и мебели:",
           "title_en": "Motorhome equipment and furniture:",
+          "title_zh": "房车设备与家具：",
           "items": [
             {
               "text": "Раскладной стол",
-              "text_en": "Folding table"
+              "text_en": "Folding table",
+              "text_zh": "折叠桌"
             },
             {
               "text": "Мягкие сиденья",
-              "text_en": "Upholstered seats"
+              "text_en": "Upholstered seats",
+              "text_zh": "软座椅"
             },
             {
               "text": "Напольные шкафы",
-              "text_en": "Floor cabinets"
+              "text_en": "Floor cabinets",
+              "text_zh": "落地储物柜"
             },
             {
               "text": "Телевизор",
-              "text_en": "TV"
+              "text_en": "TV",
+              "text_zh": "电视"
             },
             {
               "text": "Кондиционер",
-              "text_en": "Air conditioning"
+              "text_en": "Air conditioning",
+              "text_zh": "空调"
             },
             {
               "text": "Отопление",
-              "text_en": "Heating"
+              "text_en": "Heating",
+              "text_zh": "暖气"
             },
             {
               "text": "Маркиза",
-              "text_en": "Awning"
+              "text_en": "Awning",
+              "text_zh": "遮阳篷"
             },
             {
               "text": "Уличное освещение",
-              "text_en": "Exterior lighting"
+              "text_en": "Exterior lighting",
+              "text_zh": "车外照明"
             },
             {
               "text": "Механическая подножка",
-              "text_en": "Manual entry step"
+              "text_en": "Manual entry step",
+              "text_zh": "手动踏板"
             },
             {
               "text": "Места для крепления велосипедов",
-              "text_en": "Bike mounts"
+              "text_en": "Bike mounts",
+              "text_zh": "自行车架"
             }
           ]
         },
         {
           "title": "Спальные места:",
           "title_en": "Sleeping places:",
+          "title_zh": "床位：",
           "items": [
             {
               "text": "6 спальных мест",
-              "text_en": "Sleeps 6"
+              "text_en": "Sleeps 6",
+              "text_zh": "可睡 6 人"
             },
             {
               "text": "1 двуспальная кровать 140×200 см",
-              "text_en": "1 double bed 140×200 cm"
+              "text_en": "1 double bed 140×200 cm",
+              "text_zh": "1 张 140×200 厘米双人床"
             },
             {
               "text": "1 раскладная кровать за счет трансформации стола и мягких сидений",
-              "text_en": "1 convertible bed made from the table and seats"
+              "text_en": "1 convertible bed made from the table and seats",
+              "text_zh": "1 张由餐桌和座椅变成的床"
             },
             {
               "text": "Индивидуальные LED-светильники",
-              "text_en": "Individual LED reading lights"
+              "text_en": "Individual LED reading lights",
+              "text_zh": "独立 LED 阅读灯"
             },
             {
               "text": "Шторки для уединения",
-              "text_en": "Privacy curtains"
+              "text_en": "Privacy curtains",
+              "text_zh": "遮光帘"
             },
             {
               "text": "Хранение вещей рядом со спальными местами",
-              "text_en": "Storage next to the beds"
+              "text_en": "Storage next to the beds",
+              "text_zh": "床边储物空间"
             }
           ]
         },
         {
           "title": "Ванная комната:",
           "title_en": "Bathroom:",
+          "title_zh": "卫生间：",
           "items": [
             {
               "text": "Душевая кабина",
-              "text_en": "Shower cabin"
+              "text_en": "Shower cabin",
+              "text_zh": "淋浴间"
             },
             {
               "text": "Умывальник с зеркалом и шкафчиком",
-              "text_en": "Washbasin with mirror and cabinet"
+              "text_en": "Washbasin with mirror and cabinet",
+              "text_zh": "带镜子和柜子的洗手盆"
             },
             {
               "text": "Биотуалет",
-              "text_en": "Chemical toilet"
+              "text_en": "Chemical toilet",
+              "text_zh": "化学马桶"
             },
             {
               "text": "Водонагреватель для горячей воды",
-              "text_en": "Water heater for hot water"
+              "text_en": "Water heater for hot water",
+              "text_zh": "热水器"
             }
           ]
         },
         {
           "title": "Кухня:",
           "title_en": "Kitchen:",
+          "title_zh": "厨房：",
           "items": [
             {
               "text": "Рабочая поверхность с мойкой",
-              "text_en": "Worktop with sink"
+              "text_en": "Worktop with sink",
+              "text_zh": "带水槽的台面"
             },
             {
               "text": "Индукционная плита (2 конфорки)",
-              "text_en": "Induction hob (2 zones)"
+              "text_en": "Induction hob (2 zones)",
+              "text_zh": "电磁炉（双灶）"
             },
             {
               "text": "Микроволновая печь",
-              "text_en": "Microwave"
+              "text_en": "Microwave",
+              "text_zh": "微波炉"
             },
             {
               "text": "Холодильник до 100 л",
-              "text_en": "Fridge up to 100 L"
+              "text_en": "Fridge up to 100 L",
+              "text_zh": "冰箱（最大 100 升）"
             },
             {
               "text": "Вентиляция/вытяжка над плитой",
-              "text_en": "Ventilation/extractor hood"
+              "text_en": "Ventilation/extractor hood",
+              "text_zh": "通风 / 抽油烟机"
             }
           ]
         }
@@ -175,96 +207,119 @@
       "busy": [],
       "tag": "Для больших историй",
       "tag_en": "For big stories",
+      "tag_zh": "为精彩旅程而生",
       "lead": "Больше пространства для больших путешествий",
       "lead_en": "More space for bigger journeys",
+      "lead_zh": "更大空间，适合更远的旅程",
       "about": "Жилой модуль на базе пикапа Great Wall Cannon с автоматической коробкой: просторный салон с обеденной зоной, полноценная кухня и отдельный санузел. Удобен для компании до 4 человек.",
       "about_en": "A living module built on a Great Wall Cannon pickup with automatic transmission: a spacious interior with a dining area, a full kitchen and a separate bathroom. Comfortable for a group of up to 4 people.",
+      "about_zh": "基于 Great Wall Cannon 自动挡皮卡打造的生活舱：内部宽敞，设有用餐区、完整厨房和独立卫生间，最多可供 4 人舒适出行。",
       "sections": [
         {
           "title": "Оснащение автодома и мебели:",
           "title_en": "Motorhome equipment and furniture:",
+          "title_zh": "房车设备与家具：",
           "items": [
             {
               "text": "Обеденный стол",
-              "text_en": "Dining table"
+              "text_en": "Dining table",
+              "text_zh": "餐桌"
             },
             {
               "text": "Мягкие диваны",
-              "text_en": "Upholstered sofas"
+              "text_en": "Upholstered sofas",
+              "text_zh": "软沙发"
             },
             {
               "text": "Шкафы над окнами",
-              "text_en": "Cabinets above the windows"
+              "text_en": "Cabinets above the windows",
+              "text_zh": "窗上储物柜"
             },
             {
               "text": "Окна с жалюзи",
-              "text_en": "Windows with blinds"
+              "text_en": "Windows with blinds",
+              "text_zh": "带遮光帘的车窗"
             },
             {
               "text": "Светодиодная подсветка",
-              "text_en": "LED lighting"
+              "text_en": "LED lighting",
+              "text_zh": "LED 照明"
             }
           ]
         },
         {
           "title": "Спальные места:",
           "title_en": "Sleeping places:",
+          "title_zh": "床位：",
           "items": [
             {
               "text": "4 спальных места",
-              "text_en": "Sleeps 4"
+              "text_en": "Sleeps 4",
+              "text_zh": "可睡 4 人"
             },
             {
               "text": "Двуспальная кровать над кабиной",
-              "text_en": "Double bed over the cab"
+              "text_en": "Double bed over the cab",
+              "text_zh": "驾驶室上方的双人床"
             },
             {
               "text": "Откидная полка над столом",
-              "text_en": "Fold-down shelf above the table"
+              "text_en": "Fold-down shelf above the table",
+              "text_zh": "餐桌上方的折叠搁板"
             },
             {
               "text": "Обеденная зона раскладывается в кровать",
-              "text_en": "Dining area converts into a bed"
+              "text_en": "Dining area converts into a bed",
+              "text_zh": "用餐区可变成床"
             }
           ]
         },
         {
           "title": "Ванная комната:",
           "title_en": "Bathroom:",
+          "title_zh": "卫生间：",
           "items": [
             {
               "text": "Отдельный санузел",
-              "text_en": "Separate bathroom"
+              "text_en": "Separate bathroom",
+              "text_zh": "独立卫生间"
             },
             {
               "text": "Биотуалет",
-              "text_en": "Chemical toilet"
+              "text_en": "Chemical toilet",
+              "text_zh": "化学马桶"
             },
             {
               "text": "Умывальник со смесителем и душевой лейкой",
-              "text_en": "Washbasin with tap and shower head"
+              "text_en": "Washbasin with tap and shower head",
+              "text_zh": "带水龙头和花洒的洗手盆"
             }
           ]
         },
         {
           "title": "Кухня:",
           "title_en": "Kitchen:",
+          "title_zh": "厨房：",
           "items": [
             {
               "text": "Рабочая поверхность с мойкой",
-              "text_en": "Worktop with sink"
+              "text_en": "Worktop with sink",
+              "text_zh": "带水槽的台面"
             },
             {
               "text": "Индукционная плита",
-              "text_en": "Induction hob"
+              "text_en": "Induction hob",
+              "text_zh": "电磁炉"
             },
             {
               "text": "Холодильник",
-              "text_en": "Fridge"
+              "text_en": "Fridge",
+              "text_zh": "冰箱"
             },
             {
               "text": "Шкафы и выдвижные ящики",
-              "text_en": "Cabinets and drawers"
+              "text_en": "Cabinets and drawers",
+              "text_zh": "储物柜和抽屉"
             }
           ]
         }
@@ -284,120 +339,149 @@
       "busy": [],
       "tag": "Авто + кемпер",
       "tag_en": "Car + camper",
+      "tag_zh": "越野车 + 拖挂房车",
       "lead": "Внедорожник 4WD с жилым кемпером-прицепом",
       "lead_en": "4WD SUV with a camper trailer",
+      "lead_zh": "四驱越野车加拖挂房车",
       "about": "Свобода путешествий с комфортом собственного дома. Исследуйте Кыргызстан за рулем легендарного Toyota Land Cruiser Prado с жилым кемпером-прицепом: останавливайтесь у озер, открывайте живописные маршруты и наслаждайтесь природой без необходимости каждый день искать гостиницу.",
       "about_en": "Freedom to travel with the comfort of your own home. Explore Kyrgyzstan behind the wheel of the legendary Toyota Land Cruiser Prado with a camper trailer: stop by lakes, discover scenic routes and enjoy nature without having to look for a hotel every day.",
+      "about_zh": "自由旅行，享受家一般的舒适。驾驶传奇的 Toyota Land Cruiser Prado，拖着房车探索吉尔吉斯斯坦：在湖边停留，发现风景路线，亲近自然，无需每天寻找酒店。",
       "sections": [
         {
           "title": "Автомобиль:",
           "title_en": "Vehicle:",
+          "title_zh": "车辆：",
           "items": [
             {
               "text": "Toyota Land Cruiser Prado 120, 2004 г.",
-              "text_en": "Toyota Land Cruiser Prado 120, 2004"
+              "text_en": "Toyota Land Cruiser Prado 120, 2004",
+              "text_zh": "Toyota Land Cruiser Prado 120，2004 年款"
             },
             {
               "text": "Дизельный двигатель 3.0 л",
-              "text_en": "3.0 L diesel engine"
+              "text_en": "3.0 L diesel engine",
+              "text_zh": "3.0 升柴油发动机"
             },
             {
               "text": "Автоматическая коробка передач",
-              "text_en": "Automatic transmission"
+              "text_en": "Automatic transmission",
+              "text_zh": "自动挡"
             },
             {
               "text": "Полный привод 4WD",
-              "text_en": "Four-wheel drive (4WD)"
+              "text_en": "Four-wheel drive (4WD)",
+              "text_zh": "四轮驱动（4WD）"
             },
             {
               "text": "5 пассажирских мест",
-              "text_en": "5 passenger seats"
+              "text_en": "5 passenger seats",
+              "text_zh": "5 个乘客座位"
             },
             {
               "text": "Камера заднего вида и CarPlay",
-              "text_en": "Rear-view camera and CarPlay"
+              "text_en": "Rear-view camera and CarPlay",
+              "text_zh": "倒车影像和 CarPlay"
             },
             {
               "text": "Багажный бокс на крыше",
-              "text_en": "Roof cargo box"
+              "text_en": "Roof cargo box",
+              "text_zh": "车顶行李箱"
             }
           ]
         },
         {
           "title": "Кемпер:",
           "title_en": "Camper:",
+          "title_zh": "拖挂房车：",
           "items": [
             {
               "text": "Спальные места для 3 взрослых или 2 взрослых и 2 детей",
-              "text_en": "Sleeps 3 adults or 2 adults and 2 children"
+              "text_en": "Sleeps 3 adults or 2 adults and 2 children",
+              "text_zh": "可睡 3 名成人或 2 名成人和 2 名儿童"
             },
             {
               "text": "Большой обеденный стол",
-              "text_en": "Large dining table"
+              "text_en": "Large dining table",
+              "text_zh": "大餐桌"
             },
             {
               "text": "Мягкие скамьи вдоль стен",
-              "text_en": "Upholstered benches along the walls"
+              "text_en": "Upholstered benches along the walls",
+              "text_zh": "沿墙软长椅"
             },
             {
               "text": "Навесные шкафы и полки для вещей",
-              "text_en": "Wall cabinets and shelves"
+              "text_en": "Wall cabinets and shelves",
+              "text_zh": "壁柜和搁架"
             },
             {
               "text": "Окна с трех сторон — светлый салон",
-              "text_en": "Windows on three sides — a bright interior"
+              "text_en": "Windows on three sides — a bright interior",
+              "text_zh": "三面有窗，车内明亮"
             },
             {
               "text": "Панель управления светом и электрикой",
-              "text_en": "Lighting and power control panel"
+              "text_en": "Lighting and power control panel",
+              "text_zh": "照明和电源控制面板"
             }
           ]
         },
         {
           "title": "Санузел:",
           "title_en": "Bathroom:",
+          "title_zh": "卫生间：",
           "items": [
             {
               "text": "Отдельная кабинка с дверью",
-              "text_en": "Separate cubicle with a door"
+              "text_en": "Separate cubicle with a door",
+              "text_zh": "带门的独立隔间"
             },
             {
               "text": "Биотуалет",
-              "text_en": "Chemical toilet"
+              "text_en": "Chemical toilet",
+              "text_zh": "化学马桶"
             },
             {
               "text": "Умывальник из нержавеющей стали",
-              "text_en": "Stainless steel washbasin"
+              "text_en": "Stainless steel washbasin",
+              "text_zh": "不锈钢洗手盆"
             },
             {
               "text": "Окно для проветривания и подсветка",
-              "text_en": "Ventilation window and lighting"
+              "text_en": "Ventilation window and lighting",
+              "text_zh": "通风窗和照明"
             }
           ]
         },
         {
           "title": "Кухня:",
           "title_en": "Kitchen:",
+          "title_zh": "厨房：",
           "items": [
             {
               "text": "Мойка со смесителем",
-              "text_en": "Sink with tap"
+              "text_en": "Sink with tap",
+              "text_zh": "带水龙头的水槽"
             },
             {
               "text": "Рабочая поверхность",
-              "text_en": "Worktop"
+              "text_en": "Worktop",
+              "text_zh": "操作台"
             },
             {
               "text": "Автохолодильник Alpicool",
-              "text_en": "Alpicool car fridge"
+              "text_en": "Alpicool car fridge",
+              "text_zh": "Alpicool 车载冰箱"
             },
             {
               "text": "Встроенная микроволновая печь",
-              "text_en": "Built-in microwave"
+              "text_en": "Built-in microwave",
+              "text_zh": "嵌入式微波炉"
             },
             {
               "text": "Шкафы для посуды и продуктов",
-              "text_en": "Cabinets for dishes and food"
+              "text_en": "Cabinets for dishes and food",
+              "text_zh": "餐具和食品储物柜"
             }
           ]
         }
@@ -485,10 +569,13 @@
       "price": 0,
       "price_text": "Бесплатно при аренде",
       "price_text_en": "Free with rental",
+      "price_text_zh": "租车免费",
       "label": "бесплатно",
       "label_en": "free",
+      "label_zh": "免费",
       "note": "бесплатно при аренде автодома",
-      "note_en": "free with motorhome rental"
+      "note_en": "free with motorhome rental",
+      "note_zh": "租房车即可免费使用"
     },
     {
       "id": "sv-custom-route",
@@ -496,7 +583,8 @@
       "type": "from",
       "price": 4500,
       "note": "разовая оплата, точную цену назовет менеджер",
-      "note_en": "one-off payment, the manager will confirm the exact price"
+      "note_en": "one-off payment, the manager will confirm the exact price",
+      "note_zh": "一次性付费，具体价格由工作人员确认"
     },
     {
       "id": "sv-sputnik",
@@ -517,8 +605,10 @@
       "price": 2200,
       "price_text": "Бесплатно от 3 суток",
       "price_text_en": "Free from 3 days",
+      "price_text_zh": "租满 3 天免费",
       "note": "по Бишкеку — бесплатно от 3 суток, в аэропорт — от 5 суток; за пределы Бишкека — по запросу",
       "note_en": "within Bishkek — free from 3 days, to the airport — from 5 days; outside Bishkek — on request",
+      "note_zh": "比什凯克市内：租满 3 天免费；送至机场：租满 5 天免费；比什凯克以外：另行商定",
       "free_from": 3,
       "free_from_airport": 5
     },
@@ -529,10 +619,13 @@
       "price": 0,
       "price_text": "Бесплатно",
       "price_text_en": "Free",
+      "price_text_zh": "免费",
       "label": "бесплатно",
       "label_en": "free",
+      "label_zh": "免费",
       "note": "инструктаж и помощь в начале поездки — бесплатно",
-      "note_en": "briefing and help at the start of the trip — free"
+      "note_en": "briefing and help at the start of the trip — free",
+      "note_zh": "出发时讲解并协助 —— 免费"
     }
   ]
 }

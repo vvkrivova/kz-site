@@ -32,19 +32,44 @@ if ($vehicle !== '' && !isset(TW_CARS[$vehicle])) {
     out(array('ok' => false, 'reason' => 'vehicle'), 400);
 }
 
-// один кэш на всех (все машины, сегодняшний период) — 60 секунд
+// один кэш на всех (все машины, сегодняшний период) — 60 секунд, с блокировкой от stampede и атомарной записью
 $cache = tw_tmp('busy-' . $from . '.json');
-$busy = null;
-if (is_file($cache) && filemtime($cache) > time() - 60) {
-    $busy = json_decode((string) file_get_contents($cache), true);
-}
+$cached = is_file($cache) ? json_decode((string) file_get_contents($cache), true) : null;
+$fresh = is_array($cached) && is_file($cache) && filemtime($cache) > time() - 60;
+$busy = $fresh ? $cached : null;
 if (!is_array($busy)) {
-    try {
-        $busy = tw_busy($from, $to);
-    } catch (TwBitrixError $e) {
-        error_log('Tian Way availability: ' . $e->getMessage());
-        out(array('ok' => false, 'reason' => 'check'), 503);
+    $lock = @fopen($cache . '.lock', 'c');
+    $locked = $lock && flock($lock, is_array($cached) ? (LOCK_EX | LOCK_NB) : LOCK_EX);
+    if (!$locked && is_array($cached)) {
+        $busy = $cached; // другой запрос уже обновляет кэш — отдаем слегка устаревший вместо stampede
+    } else {
+        if (is_file($cache) && filemtime($cache) > time() - 60) {
+            $busy = json_decode((string) file_get_contents($cache), true);
+        }
+        if (!is_array($busy)) {
+            try {
+                $busy = tw_busy($from, $to);
+            } catch (TwBitrixError $e) {
+                if ($locked) {
+                    flock($lock, LOCK_UN);
+                }
+                if ($lock) {
+                    fclose($lock);
+                }
+                error_log('Tian Way availability: ' . $e->getMessage());
+                out(array('ok' => false, 'reason' => 'check'), 503);
+            }
+            $tmp = $cache . '.' . getmypid();
+            if (@file_put_contents($tmp, json_encode($busy)) !== false) {
+                @rename($tmp, $cache);
+            }
+        }
+        if ($locked) {
+            flock($lock, LOCK_UN);
+        }
     }
-    @file_put_contents($cache, json_encode($busy));
+    if ($lock) {
+        fclose($lock);
+    }
 }
 out(array('ok' => true, 'busy' => $vehicle !== '' ? array($vehicle => $busy[$vehicle]) : $busy));

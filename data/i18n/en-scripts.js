@@ -207,10 +207,14 @@ window.TW_I18N = {
  "Остаток {p}%": "Balance {p}%",
  "Сумма к расчету в сомах: {sum}": "Amount payable in soms: {sum}",
  "Справочный курс НБКР на {date}: {rate}": "Reference NBKR rate on {date}: {rate}",
- "Ставка {name}: {rate} в сутки за срок {range} суток. Чем дольше аренда, тем ниже ставка — она действует на все сутки: {all}.": "{name} rate: {rate} per day for a {range}-day rental. The longer the rental, the lower the rate — it applies to every day: {all}.",
- "от {n}": "from {n}",
+ "Ставка {name}: {rate} в сутки за срок {range} суток. Чем дольше аренда, тем ниже ставка — она действует на все сутки: {all}.": "{name} rate: {rate} per day for a {range} day rental. The longer the rental, the lower the rate — it applies to every day: {all}.",
+ "от {n}": "{n}+",
  "{date} — выберите дату выезда (аренда от {n} суток)": "{date} — choose a check-out date (rental from {n} days)",
  "Аренда — от {n} суток: выберите другие даты — <a href=\"rent\">к выбору автодома</a>": "Rental is from {n} days: choose other dates — <a href=\"rent\">back to motorhomes</a>",
  "Аренда — от {n} суток": "Rental is from {n} days",
+ "Дата заезда уже прошла — выберите другие даты": "The check-in date has already passed — please choose other dates",
+ "Выберите даты и гостей и нажмите «Найти»": "Choose dates and guests and press “Search”",
+ "Курс {cur} временно недоступен — цены показаны в сомах": "The {cur} rate is temporarily unavailable — prices are shown in KGS",
+ "Курс обновился — проверьте сумму и отправьте заявку еще раз. Стоимость в сомах не изменилась.": "The exchange rate has been updated — please check the amount and send your request again. The price in KGS has not changed.",
  "по Бишкеку — бесплатно от 3 суток, в аэропорт — от 5 суток; за пределы Бишкека — по запросу": "within Bishkek — free from 3 days, to the airport — from 5 days; outside Bishkek — on request"
 };

@@ -63,14 +63,17 @@ const rbSummary = (function () {
     // курс, по которому показаны доллары или рубли, и его дата
     const rate = $('[data-s-rate]');
     const cur = Money.shown();
-    rate.hidden = cur === 'KGS';
-    if (!rate.hidden) {
+    rate.hidden = cur === 'KGS' && !Money.missing;
+    rate.classList.toggle('is-missing', Money.missing);
+    if (Money.missing) rate.textContent = Money.missingText();   // курса выбранной валюты нет — почему суммы в сомах
+    else if (!rate.hidden) {
       const r = Money.rates;
-      const [y, m, d] = r.date.split('-');
-      const one = LANG === 'en' ? `${cur === 'USD' ? '$' : '₽'}1` : `1\u00a0${cur === 'USD' ? '$' : '₽'}`;
-      const val = r[cur].toLocaleString(LANG === 'en' ? 'en-US' : 'ru-RU', { maximumFractionDigits: 4 });
+      const [y, m, d] = ((cur === 'CNY' && r.CNY_date) || r.date).split('-');   // у юаня может быть своя дата (ТЗ, п. 4)
+      const sym = { USD: '$', RUB: '₽', CNY: 'CNY' }[cur];
+      const one = cur === 'CNY' ? `1\u00a0CNY` : (LATIN_NUM ? `${sym}1` : `1\u00a0${sym}`);
+      const val = r[cur].toLocaleString(LATIN_NUM ? 'en-US' : 'ru-RU', { maximumFractionDigits: 4 });
       rate.textContent = t('Справочный курс НБКР на {date}: {rate}', {
-        date: `${d}.${m}.${y}`, rate: `${one} = ${val}\u00a0${LANG === 'en' ? 'KGS' : 'сом'}`,
+        date: `${d}.${m}.${y}`, rate: `${one} = ${val}\u00a0${LATIN_NUM ? 'KGS' : 'сом'}`,
       });
     }
 
@@ -90,13 +93,14 @@ const rbSummary = (function () {
       tiers.forEach((from, i) => { if (days >= from) cur2 = i; });
       tariff.textContent = t('Ставка {name}: {rate} в сутки за срок {range} суток. Чем дольше аренда, тем ниже ставка — она действует на все сутки: {all}.', {
         name: sm.car.name, rate: `${Money.kgs(rates[cur2])}${Money.approx(rates[cur2]) ? ` (${Money.approx(rates[cur2])})` : ''}`, range: label(cur2),
-        all: `${rates.map((v, i) => `${label(i)} — ${Money.kgs(v).replace(/\u00a0(сом|KGS)$/, '')}`).join('; ')} ${LANG === 'en' ? 'KGS' : 'сом'}`,
+        all: `${rates.map((v, i) => `${label(i)} — ${Money.kgs(v).replace(/\u00a0(сом|KGS)$/, '')}`).join('; ')} ${LATIN_NUM ? 'KGS' : 'сом'}`,
       });
     }
   }
 
   render();
   window.addEventListener('storage', (e) => { if (e.key === 'tw-rent-kgs') render(); });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) render(); });
   window.addEventListener('tw:money', render);   // смена валюты или курса
   return { render };
 }());
@@ -185,6 +189,15 @@ const rbSummary = (function () {
   };
   [f.name, f.surname, f.phone, f.email].forEach((el) => el.addEventListener('input', () => clearError(el)));
   f.consent.addEventListener('change', () => clearError(f.consent));
+  form.addEventListener('input', () => { delete form.dataset.leadKey; });
+  form.addEventListener('change', () => { delete form.dataset.leadKey; });
+  window.addEventListener('storage', (e) => { if (e.key === 'tw-rent-kgs') delete form.dataset.leadKey; });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="rent"]');
+    if (a && /^rent(?:$|[?#])/.test(a.getAttribute('href') || '')) {
+      try { sessionStorage.setItem('tw-rent-keep', '1'); } catch (err) { /* ничего */ }
+    }
+  });
 
   const submitBtn = form.querySelector('[type="submit"]');
   form.addEventListener('submit', async (e) => {
@@ -210,7 +223,7 @@ const rbSummary = (function () {
     // обязательны все поля, кроме «Примечаний»
     check(f.name, f.name.value.trim() ? '' : 'Укажите имя');
     check(f.surname, f.surname.value.trim() ? '' : 'Укажите фамилию');
-    check(f.phone, !f.phone.value.trim() ? 'Укажите телефон или Telegram' : !isTelegram && phoneDigits < 10 ? 'В номере не хватает цифр' : '');
+    check(f.phone, !f.phone.value.trim() ? 'Укажите телефон или Telegram' : !isTelegram && phoneDigits < 9 ? 'В номере не хватает цифр' : '');
     check(f.email, !email ? 'Укажите e-mail' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Проверьте e-mail — в адресе ошибка' : '');
     check(f.consent, f.consent.checked ? '' : 'Нужно согласие на обработку персональных данных');
     if (bad.length) { bad[0].focus({ preventScroll: true }); return; }
@@ -218,6 +231,13 @@ const rbSummary = (function () {
     // заявка — в Битрикс24 (sendLead в js/main.js); не ушла — ошибка с телефоном у кнопки
     const day = (d) => d && d.toLocaleDateString('ru-RU');
     leadBusy(submitBtn, true);
+    // курс изменился, пока человек заполнял форму: показываем новые суммы и просим проверить их до создания сделки (ТЗ, п. 4)
+    if (await Money.refresh()) {
+      errorEl.textContent = t('Курс обновился — проверьте сумму и отправьте заявку еще раз. Стоимость в сомах не изменилась.');
+      errorEl.hidden = false;
+      leadBusy(submitBtn, false);
+      return;
+    }
     const sent = await sendLead({
       form: 'rent',
       title: `Бронирование: ${sm.car ? sm.car.name : 'автодом'}`,

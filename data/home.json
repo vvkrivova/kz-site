@@ -3,77 +3,108 @@
   "hero": {
     "title": "Кыргызстан на автодоме",
     "title_en": "Kyrgyzstan by motorhome",
+    "title_zh": "房车畅游\n吉尔吉斯斯坦",
     "subtitle": "Для тех, кто выбирает свободу\nв путешествиях — без компромисса с комфортом",
-    "subtitle_en": "For those who choose freedom\nin travel — with no compromise on comfort"
+    "subtitle_en": "For those who choose freedom\nin travel — with no compromise on comfort",
+    "subtitle_zh": "献给追求自由旅行、\n又不愿牺牲舒适的人"
   },
   "formats": {
     "title": "Выбери формат путешествия",
     "title_en": "Choose your travel format",
+    "title_zh": "选择您的出行方式",
     "rent_title": "Аренда\nавтодома",
     "rent_title_en": "Motorhome\nrental",
+    "rent_title_zh": "房车\n租赁",
     "rent_text": "Выбираете автодом, даты\nи собираете поездку\nпод себя.",
     "rent_text_en": "Pick a motorhome\nand dates, plan your trip.",
+    "rent_text_zh": "挑选房车和日期，\n自己规划行程。",
     "tours_title": "Готовые\nпутешествия",
     "tours_title_en": "Ready-made\ntrips",
+    "tours_title_zh": "成熟\n路线",
     "tours_text": "Организуем путешествие\nпод вас, вашу семью\nили компанию.",
     "tours_text_en": "We’ll plan a trip\nfor you, your family\nor your group.",
+    "tours_text_zh": "为您、您的家人\n或团队规划行程。",
     "fishing_title": "Рыбалка\nи охота",
     "fishing_title_en": "Fishing\nand hunting",
+    "fishing_title_zh": "钓鱼\n与狩猎",
     "fishing_text": "Отдельные программы для тех,\nкто едет в Кыргызстан прежде\nвсего за рыбалкой или охотой.",
-    "fishing_text_en": "Dedicated programmes for those\nwho come to Kyrgyzstan first\nof all for fishing or hunting."
+    "fishing_text_en": "Dedicated programmes for those\nwho come to Kyrgyzstan first\nof all for fishing or hunting.",
+    "fishing_text_zh": "专为以钓鱼或狩猎\n为主要目的\n来吉尔吉斯斯坦的旅行者。"
   },
   "first": {
     "title": "Первый раз за рулем автодома?",
     "title_en": "First time driving a motorhome?",
+    "title_zh": "第一次\n开房车？",
     "step1_title": "Показываем\nи рассказываем",
     "step1_title_en": "We show\nand explain",
+    "step1_title_zh": "演示\n与讲解",
     "step1_text": "Перед выездом спокойно разбираем управление\nи все оборудование в машине",
     "step1_text_en": "Before you set off, we calmly go through\nthe controls and equipment",
+    "step1_text_zh": "出发前，我们会耐心地\n讲解操作和设备",
     "step2_title": "Проезжаем первые километры вместе",
     "step2_title_en": "First kilometres together",
+    "step2_title_zh": "头几公里一起开",
     "step2_text": "Сначала проезжаем пробный круг вместе — без спешки\nи сложных дорог",
     "step2_text_en": "First we drive a test loop together — no rush\nand no difficult roads",
+    "step2_text_zh": "先一起试驾一圈 —— 不赶时间，\n也不走难走的路",
     "step3_title": "Передаем там,\nгде удобно",
     "step3_title_en": "Handover\nwhere you like",
+    "step3_title_zh": "在方便的地点\n交车",
     "step3_text": "Возможность доставки машины / передачи в удобной точке",
     "step3_text_en": "Delivery or handover at a convenient point",
+    "step3_text_zh": "可送车上门或在约定地点交车",
     "step4_title": "Остаемся\nна связи",
     "step4_title_en": "We stay\nin touch",
+    "step4_title_zh": "全程\n保持联系",
     "step4_text": "На протяжении всей поездки: остаемся на связи по вопросам машины и маршрута",
-    "step4_text_en": "Throughout the trip we stay in touch about the vehicle and the route"
+    "step4_text_en": "Throughout the trip we stay in touch about the vehicle and the route",
+    "step4_text_zh": "整个行程中，车辆和路线问题随时可以联系我们"
   },
   "routes": {
     "title": "Куда на автодоме реально проехать",
     "title_en": "Where a motorhome can really go",
+    "title_zh": "房车真正\n能去哪儿",
     "text": "Не просто отмечаем красивые места на карте. Мы сами проезжаем направления и фиксируем то, что важно именно для автодома: дорогу, реальное время в пути, стоянки, воду, топливо, связь\nи сезонные ограничения",
-    "text_en": "We don’t just mark pretty places on a map. We drive the routes ourselves and record what matters for a motorhome: the road, real travel time, campsites, water, fuel, mobile coverage and seasonal restrictions"
+    "text_en": "We don’t just mark pretty places on a map. We drive the routes ourselves and record what matters for a motorhome: the road, real travel time, campsites, water, fuel, mobile coverage and seasonal restrictions",
+    "text_zh": "我们不只是在地图上标出美丽的地方。每条路线都亲自跑过，并记录下对房车来说重要的信息：路况、实际行驶时间、营地、水源、加油站、手机信号和季节性限制"
   },
   "reviews": {
     "title": "Уже ездили с Tian Way",
-    "title_en": "Guest stories"
+    "title_en": "Guest stories",
+    "title_zh": "游客故事"
   },
   "faq": {
     "title": "Остались вопросы?",
     "title_en": "Any questions?",
+    "title_zh": "还有疑问？",
     "q1": "Я никогда\nне водил автодом.\nЯ справлюсь?",
     "q1_en": "Never driven\na motorhome.\nCan I do it?",
+    "q1_zh": "从没开过\n房车，\n我能行吗？",
     "a1": "Перед выдачей покажем управление и оборудование, а первые километры проедем вместе. Автодом больше обычной машины, поэтому здесь важнее спокойно привыкнуть к габаритам, чем иметь опыт именно с автодомами.",
     "a1_en": "Before handover we’ll show you the controls and equipment, and drive the first kilometres together. A motorhome is bigger than a regular car, so what matters most is getting used to its size calmly, not previous motorhome experience.",
+    "a1_zh": "交车前，我们会讲解操作和设备，并陪您一起开头几公里。房车比普通汽车大，关键是从容适应它的尺寸，而不是以前有没有开过房车。",
     "q2": "А если машина сломается в дороге?",
     "q2_en": "What if the vehicle breaks down?",
+    "q2_zh": "车辆坏了怎么办？",
     "a2": "Вы не остаетесь с проблемой один на один. Мы заранее пропишем, как действуем при неисправности, когда можем решить вопрос на месте и в каких случаях возможна замена машины",
     "a2_en": "You won’t be left alone with the problem. We agree in advance what we do in case of a fault, when we can fix it on the spot and when the vehicle can be replaced",
+    "a2_zh": "您不会独自面对问题。我们会提前约定出现故障时如何处理：什么情况下可以现场修理，什么情况下可以更换车辆",
     "q3": "Что если испортится погода или дорога станет непроходимой?",
     "q3_en": "What if the weather turns bad or a road becomes impassable?",
+    "q3_zh": "如果天气变坏或道路无法通行怎么办？",
     "a3": "Если условия на участке изменились, помогаем скорректировать дорогу и выбрать безопасный вариант из доступных.\n\nИменно поэтому в маршрутах отдельно отмечаем сезонность и участки, которые зависят от погоды.",
     "a3_en": "If conditions on a section change, we help adjust the route and choose a safe option from those available.\n\nThat’s why our routes note seasonality and the sections that depend on the weather.",
+    "a3_zh": "如果某段路况发生变化，我们会帮您调整路线，并在可行方案中选择安全的走法。\n\n因此，我们的路线都标注了季节性以及受天气影响的路段。",
     "ask": "Не нашли ответ?\nНапишите нам — подскажем",
-    "ask_en": "Didn’t find an answer?\nWrite to us — we’ll help"
+    "ask_en": "Didn’t find an answer?\nWrite to us — we’ll help",
+    "ask_zh": "没找到答案？\n写信给我们，我们来帮您"
   },
   "trip": {
     "title": "Соберем поездку под вас",
     "title_en": "We’ll plan a trip for you",
+    "title_zh": "我们为您规划行程",
     "sub": "Не обязательно знать точные даты, маршрут или программу.\nРасскажите, что примерно хотите — мы предложим подходящий вариант.",
-    "sub_en": "You don’t need to know exact dates, route or programme.\nTell us roughly what you want — we’ll suggest the right option."
+    "sub_en": "You don’t need to know exact dates, route or programme.\nTell us roughly what you want — we’ll suggest the right option.",
+    "sub_zh": "您不需要知道确切的日期、路线或行程。\n大致告诉我们您的想法，我们会推荐合适的方案。"
   }
 }

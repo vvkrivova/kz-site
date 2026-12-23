@@ -105,7 +105,8 @@
 .rb-fin__rate { margin-top: 8px; font-size: 10px; }
 .rb-fin__note { margin-top: 6px; font-size: 9px; }
 
-.rb-client { height: 604px; }
+.rb-client { min-height: 604px; height: auto; padding-bottom: 36px; }
+.rb-hint { max-width: 154px; }
 .rb-consent { top: 294px; }
 .rb-pay { left: 11px; top: 372px; width: 316px; }
 .rb-pay__title { margin-bottom: 8px; font-size: 16px; }

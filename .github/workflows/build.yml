@@ -71,31 +71,30 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "Сборка после правок в панели"
-            # пока шла сборка, в панели могли сохранить еще одну правку — подтягиваем ее и пробуем еще раз
+            # пока шла сборка, в панели могли сохранить еще одну правку — пробуем подтянуть и запушить;
+            # при конфликте rebase сразу откатываем и падаем, чтобы на хостинг не ушли конфликтные файлы
+            pushed=false
             for try in 1 2 3; do
-              git pull --rebase --quiet && git push && break
+              if ! git pull --rebase --quiet; then
+                git rebase --abort 2>/dev/null || true
+                echo "Конфликт при rebase — пропускаем деплой, следующий запуск пересоберет чисто"
+                exit 1
+              fi
+              if git push; then
+                pushed=true
+                break
+              fi
               sleep 5
             done
+            if [ "$pushed" != "true" ]; then
+              echo "Не удалось отправить коммит сборки в main"
+              exit 1
+            fi
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      # ключ Битрикс24 — только на хостинге, в репозиторий не попадает (lead-config.php в .gitignore)
-      - name: Ключ Битрикс24 для lead.php
-        if: env.FTP_SERVER != '' && env.HAS_BITRIX == 'true' && env.HOLD != 'true'
-        env:
-          BITRIX_WEBHOOK: ${{ secrets.BITRIX_WEBHOOK }}
-          BOOKING_ROBOT_SECRET: ${{ secrets.BOOKING_ROBOT_SECRET }}
-        run: |
-          python - <<'PY'
-          import os
-          clean = lambda v: (v or '').strip().replace('\\', '').replace("'", '')
-          hook = clean(os.environ.get('BITRIX_WEBHOOK'))
-          robot = clean(os.environ.get('BOOKING_ROBOT_SECRET'))
-          open('lead-config.php', 'w', encoding='utf-8').write(
-              "<?php\n// создан автозагрузкой (.github/workflows/build.yml) из секретов BITRIX_WEBHOOK и BOOKING_ROBOT_SECRET\n"
-              f"return array('webhook' => '{hook}', 'robot_secret' => '{robot}', 'hosts' => array('tianway.kg', 'www.tianway.kg'));\n")
-          PY
-
+      # lead-config.php хранится на хостинге (через HTTPS Plesk) и исключен из FTP-синхронизации,
+      # чтобы секреты Битрикс24 не передавались по открытому FTP и не удалялись при пустом секрете
       - name: Загрузить сайт на хостинг
         if: env.FTP_SERVER != '' && env.HOLD != 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
@@ -115,8 +114,12 @@ jobs:
             .nojekyll
             .deploy-hold
             CLAUDE.md
+            lead-config.php
+            api/telegram-notify.php
+            api/.telegram-config.php
             data/i18n/*.json
             data/i18n/missing.txt
+            data/i18n/README.md
             data/seo.json
 
       # коммит от этой сборки сам GitHub Pages не перезапускает — просим опубликовать явно

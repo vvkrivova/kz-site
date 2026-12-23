@@ -6,20 +6,26 @@
    ========================================================= */
 
 /* ---------- Язык страницы и перевод надписей скриптов ----------
-   Русская версия — главная; на английских страницах (папка en/) перед этим файлом подключен
-   data/i18n/en-scripts.js — словарь window.TW_I18N «русский → английский» (из data/i18n/en-scripts.json).
+   Русская версия — главная; на других языках (папки en/, zh/ — реестр data/i18n/languages.json) перед этим файлом
+   подключен data/i18n/<код>-scripts.js — словарь window.TW_I18N «русский → перевод» (из data/i18n/<код>-scripts.json).
    t('текст') — перевод (или сам текст, если перевода нет); t('Занят {when}', { when }) — с подстановкой.
-   plural(n, 'ночь', 'ночи', 'ночей') — слово для числа: по-русски три формы, по-английски одна/много. */
-const LANG = document.documentElement.lang === 'en' ? 'en' : 'ru';
-// английские страницы лежат в папке en/ — картинки, которые подставляют скрипты, ищем уровнем выше
-const SITE_ROOT = LANG === 'en' ? '../' : '';
+   plural(n, 'ночь', 'ночи', 'ночей') — слово для числа: по-русски три формы, по-английски одна/много,
+   по-китайски форма одна (в словаре обе формы переведены одинаково).
+   LANG — код языка ('ru' | 'en' | 'zh'): из <html lang> (у китайской версии lang="zh-Hans"). */
+const LANG = (document.documentElement.lang || 'ru').toLowerCase().split('-')[0];
+// страницы других языков лежат в папке (en/, zh/) — картинки, данные и lead.php ищем уровнем выше
+const SITE_ROOT = LANG === 'ru' ? '' : '../';
+// как писать числа: 21 900 / 21,900
+const LATIN_NUM = LANG !== 'ru';
+// китайский: даты «12月5日», без пробелов между словами
+const CJK = LANG === 'zh';
 function t(text, vars) {
   let r = (window.TW_I18N && window.TW_I18N[text]) || text;
   if (vars) r = r.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
   return r;
 }
 function plural(n, one, few, many) {
-  if (LANG === 'en') return t(n === 1 ? one : many);
+  if (LANG !== 'ru') return t(n === 1 ? one : many);
   const m10 = n % 10; const m100 = n % 100;
   if (m10 === 1 && m100 !== 11) return one;
   if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
@@ -43,11 +49,25 @@ function plural(n, one, few, many) {
    Отправка идет только с tianway.kg: на копии сайта на GitHub и на компьютере PHP нет —
    там заявка пишется в консоль браузера, а форма, как раньше, сразу показывает «Спасибо». */
 const LEAD_HOSTS = ['tianway.kg', 'www.tianway.kg'];
+// UTM-метки рекламы: запоминаем при входе (30 дней, новые метки заменяют старые) и шлем с каждой заявкой —
+// иначе метка терялась бы на пути «главная → аренда → бронь» и при смене языка (ТЗ «Китайская версия», п. 5)
+const UTM = (function () {
+  const KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  const q = new URLSearchParams(location.search);
+  const now = {};
+  KEYS.forEach((k) => { const v = q.get(k); if (v) now[k] = v.slice(0, 100); });
+  try {
+    if (Object.keys(now).length) { localStorage.setItem('tianway_utm', JSON.stringify({ at: Date.now(), utm: now })); return now; }
+    const saved = JSON.parse(localStorage.getItem('tianway_utm'));
+    if (saved && Date.now() - saved.at < 30 * 86400000) return saved.utm || {};
+  } catch (e) { /* приватный режим */ }
+  return now;
+}());
 const newLeadKey = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID()
   : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
 async function sendLead(lead, form) {
   const key = form ? (form.dataset.leadKey || (form.dataset.leadKey = newLeadKey())) : newLeadKey();
-  const payload = { ...lead, key, page: location.href, lang: LANG, ms: Math.round(performance.now()) };
+  const payload = { ...lead, key, page: location.href, lang: LANG, utm: UTM, ms: Math.round(performance.now()) };
   if (!LEAD_HOSTS.includes(location.hostname)) {
     console.info(`${lead.title} (отправка в Битрикс24 работает только на tianway.kg):`, payload);
     if (form) delete form.dataset.leadKey;
@@ -147,6 +167,11 @@ function leadBusy(btn, on) {
   if ('ResizeObserver' in window) new ResizeObserver(apply).observe(page);
 })();
 
+const bishkekToday = () => {
+  const d = new Date(Date.now() + 6 * 3600000);
+  return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+};
+
 /* ---------- Календарь «даты заезда и выезда» (общий для форм) ----------
    rangeCalendar(cal, { toggle, onApply, minNights }) — оживляет разметку .calendar[data-calendar]:
    два месяца, выбор диапазона, предпросмотр под курсором, «Применить».
@@ -156,12 +181,13 @@ function rangeCalendar(cal, { toggle, onApply, minNights = 1 } = {}) {
   const MONTHS = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'].map((w) => t(w));
   const MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'].map((w) => t(w));
   const WD = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'].map((w) => t(w));
-  const today = new Date(); today.setHours(0, 0, 0, 0);
+  let today = bishkekToday();
   let view = new Date(today.getFullYear(), today.getMonth(), 1);
   let from = null; let to = null;
 
   const nightsWord = (n) => plural(n, 'ночь', 'ночи', 'ночей');
-  const fmtLong = (d) => `${d.getDate()} ${MONTHS_GEN[d.getMonth()]} ${d.getFullYear()}`;
+  const fmtLong = (d) => (CJK ? `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`
+    : `${d.getDate()} ${MONTHS_GEN[d.getMonth()]} ${d.getFullYear()}`);
   const fmtShort = (d) => `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
 
   // ----- календарь: дни создаются один раз на месяц, выбор лишь меняет их состояние (для плавности)
@@ -177,7 +203,7 @@ function rangeCalendar(cal, { toggle, onApply, minNights = 1 } = {}) {
     container.textContent = '';
     const title = document.createElement('div');
     title.className = 'cal-title';
-    title.textContent = MONTHS[first.getMonth()];
+    title.textContent = first.getFullYear() === today.getFullYear() ? MONTHS[first.getMonth()] : `${MONTHS[first.getMonth()]} ${first.getFullYear()}`;
     container.append(title);
     WD.forEach((w, i) => {
       const el = document.createElement('span');
@@ -272,17 +298,20 @@ function rangeCalendar(cal, { toggle, onApply, minNights = 1 } = {}) {
   let closeTimer = null;
   function openCal() {
     clearTimeout(closeTimer);
+    today = bishkekToday();
     if (from) view = new Date(from.getFullYear(), from.getMonth(), 1);
+    else if (view < new Date(today.getFullYear(), today.getMonth(), 1)) view = new Date(today.getFullYear(), today.getMonth(), 1);
     cal.hidden = false;
     hoverT = null;
     buildCalendar();
     requestAnimationFrame(() => requestAnimationFrame(() => cal.classList.add('is-open')));
   }
-  function closeCal() {
+  function closeCal(returnFocus = false) {
     if (cal.hidden) return;
     cal.classList.remove('is-open');
     clearTimeout(closeTimer);
     closeTimer = setTimeout(() => { if (!cal.classList.contains('is-open')) cal.hidden = true; }, 230);
+    if (returnFocus && toggle) toggle.focus({ preventScroll: true });
   }
 
   cal.querySelector('[data-cal-prev]').addEventListener('click', () => {
@@ -290,21 +319,26 @@ function rangeCalendar(cal, { toggle, onApply, minNights = 1 } = {}) {
     if (prev >= new Date(today.getFullYear(), today.getMonth(), 1)) { view = prev; buildCalendar(-1); }
   });
   cal.querySelector('[data-cal-next]').addEventListener('click', () => {
-    view = new Date(view.getFullYear(), view.getMonth() + 1, 1); buildCalendar(1);
+    const next = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+    const maxView = new Date(today.getFullYear(), today.getMonth() + 13, 1);
+    if (next <= maxView) { view = next; buildCalendar(1); }
   });
   cal.querySelector('[data-cal-apply]').addEventListener('click', () => {
     if (from && to && onApply) onApply(from, to);
-    closeCal();
+    closeCal(true);
   });
   if (toggle) {
     toggle.addEventListener('click', () => {
       if (cal.hidden || !cal.classList.contains('is-open')) openCal(); else closeCal();
     });
   }
-  // закрываем календарь по клику мимо него
+  // закрываем календарь по клику мимо него и по Escape
   document.addEventListener('click', (e) => {
     const path = e.composedPath();
     if (!cal.hidden && !path.includes(cal) && !(toggle && path.includes(toggle))) closeCal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !cal.hidden && cal.classList.contains('is-open')) closeCal(true);
   });
 
   return {
@@ -519,6 +553,8 @@ function leadForm(o) {
     Object.values(fields).forEach((f) => f.classList.remove('is-invalid'));
   };
   Object.values(fields).forEach((f) => f.addEventListener('input', clearErrors));
+  form.addEventListener('input', () => { delete form.dataset.leadKey; });
+  form.addEventListener('change', () => { delete form.dataset.leadKey; });
   form.elements.consent.addEventListener('change', () => { errorEl.hidden = true; });
 
   const submitBtn = form.querySelector('[type="submit"]');
@@ -533,6 +569,16 @@ function leadForm(o) {
       missing.forEach((k) => fields[k].classList.add('is-invalid'));
       fields[missing[0]].focus({ preventScroll: true });
       return;
+    }
+    if (fields.contact) {
+      const cv = fields.contact.value.trim();
+      if (!/\p{L}/u.test(cv) && cv.replace(/\D/g, '').length < 9) {
+        errorEl.textContent = t('В номере не хватает цифр');
+        errorEl.hidden = false;
+        fields.contact.classList.add('is-invalid');
+        fields.contact.focus({ preventScroll: true });
+        return;
+      }
     }
     if (!form.elements.consent.checked) {
       errorEl.textContent = t('Нужно согласие на обработку персональных данных.');
@@ -630,8 +676,8 @@ function swipeable(area, { move, end }) {
     area.addEventListener('click', stop, true);
     setTimeout(() => area.removeEventListener('click', stop, true), 80);
   };
-  area.addEventListener('pointerup', () => finish(false));
-  area.addEventListener('pointercancel', () => finish(true));
+  area.addEventListener('pointerup', (e) => { if (e.pointerId === id) finish(false); });
+  area.addEventListener('pointercancel', (e) => { if (e.pointerId === id) finish(true); });
 
   // тачпад (два пальца вбок) и горизонтальное колесико мыши: один жест — одна карточка.
   // Тачпад присылает события еще долго после жеста (инерция), поэтому следующий шаг — только после паузы.
@@ -692,9 +738,18 @@ function swipeable(area, { move, end }) {
     document.addEventListener('click', (e) => { if (!box.contains(e.target)) set(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
     box.querySelectorAll('[data-lang-link]').forEach((a) => a.addEventListener('click', (e) => {
-      try { localStorage.setItem('tianway_language', a.hreflang); } catch (err) { /* приватный режим — просто перейдем */ }
-      // та же страница, то же место (#раздел) — в другой версии
-      if (location.hash) { e.preventDefault(); location.href = a.href.split('#')[0] + location.hash; }
+      try {
+        localStorage.setItem('tianway_language', (a.hreflang || '').toLowerCase().split('-')[0]);
+        // валюта, которую человек сейчас видит, переходит на другой язык (ТЗ «Китайская версия», п. 4), даже если
+        // он ее не выбирал сам (юани по умолчанию на китайской версии); сам выбор (tianway_currency) важнее
+        sessionStorage.setItem('tianway_currency_carry', document.documentElement.getAttribute('data-cur') || '');
+      } catch (err) { /* приватный режим — просто перейдем */ }
+      // та же страница, то же место (#раздел) и те же параметры адреса (?trip=…, UTM) — в другой версии;
+      // Cmd/Ctrl/Shift-клик оставляем браузеру (новая вкладка)
+      if ((location.hash || location.search) && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+        e.preventDefault();
+        location.href = a.href.split(/[?#]/)[0] + location.search + location.hash;
+      }
     }));
     // валюта: выбор запоминается в браузере (tianway_currency) и сразу меняет html[data-cur];
     // скрипты с ценами слушают событие tw:currency (пересчет — когда будут базовые цены в сомах, ТЗ № 1)
@@ -707,17 +762,19 @@ function swipeable(area, { move, end }) {
 }());
 
 /* ---------- Валюта цен (ТЗ № 1) ----------
-   currency() — выбранная валюта: 'RUB' | 'USD' | 'KGS' (по умолчанию — сомы, CUR_DEFAULT в js/lang-detect.js).
+   currency() — выбранная валюта: 'RUB' | 'USD' | 'CNY' | 'KGS' (без выбора — по языку, CUR_DEFAULT в js/lang-detect.js:
+   сомы, на китайской версии — юани).
    setCurrency(code) — выбрать (запоминается для всех страниц и языков; в других вкладках — через событие storage). */
-const CURRENCIES = ['RUB', 'USD', 'KGS'];
+const CURRENCIES = ['RUB', 'USD', 'CNY', 'KGS'];
 function currency() {
   const c = document.documentElement.getAttribute('data-cur');
   return CURRENCIES.includes(c) ? c : 'KGS';
 }
 function setCurrency(code, save = true) {
-  if (!CURRENCIES.includes(code) || code === document.documentElement.getAttribute('data-cur')) return;
-  document.documentElement.setAttribute('data-cur', code);
+  if (!CURRENCIES.includes(code)) return;
   if (save) { try { localStorage.setItem('tianway_currency', code); } catch (e) { /* приватный режим — только эта страница */ } }
+  if (code === document.documentElement.getAttribute('data-cur')) return;
+  document.documentElement.setAttribute('data-cur', code);
   window.dispatchEvent(new CustomEvent('tw:currency', { detail: code }));
 }
 window.addEventListener('storage', (e) => { if (e.key === 'tianway_currency' && e.newValue) setCurrency(e.newValue, false); });
@@ -733,27 +790,30 @@ window.addEventListener('storage', (e) => { if (e.key === 'tianway_currency' && 
 const Money = (function () {
   const MAX_AGE = 72 * 3600 * 1000;        // курс старше 72 часов не показываем (ТЗ)
   const RATES_KEY = 'tianway_rates';
-  let rates = null;                         // { date: 'ГГГГ-ММ-ДД', USD, RUB } — сомов за 1 доллар / 1 рубль
-  const fresh = (r) => {
-    if (!r || !(r.USD > 0) || !(r.RUB > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(r.date || '')) return false;
-    const day = Date.parse(`${r.date}T00:00:00+06:00`);  // дата курса — по Бишкеку
-    return Date.now() - day < MAX_AGE;
-  };
+  // { date: 'ГГГГ-ММ-ДД', USD, RUB, CNY?, CNY_date? } — сомов за 1 доллар / рубль / юань.
+  // Юань проверяется отдельно (ТЗ «Китайская версия», п. 4): его может не быть или у него своя дата —
+  // тогда доллары и рубли работают, а вместо юаней показываем сомы
+  let rates = null;
+  const recent = (date) => /^\d{4}-\d{2}-\d{2}$/.test(date || '') && Date.now() - Date.parse(`${date}T00:00:00+06:00`) < MAX_AGE; // дата курса — по Бишкеку
+  const fresh = (r) => !!r && r.USD > 0 && r.RUB > 0 && recent(r.date);
+  const cnyOk = (r) => !!r && r.CNY > 0 && recent(r.CNY_date || r.date);
   try { const r = JSON.parse(localStorage.getItem(RATES_KEY)); if (fresh(r)) rates = r; } catch (e) { /* нет сохраненного */ }
 
+  // «от 18 800 сом» / «from 18,800 KGS» / «18,800 KGS 起» (по-китайски «起» — после суммы)
+  const fromWord = (text) => (CJK ? `${text} ${t('от')}` : `${t('от')} ${text}`);
   const group = (s, sep) => s.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
   // число по правилам языка: 21 900 / 21,900; дробная часть — только если она есть (или digits для долларов)
   const num = (n, digits) => {
     const fixed = Math.abs(n).toFixed(digits);
     let [int, frac] = fixed.split('.');
     if (frac && /^0+$/.test(frac) && digits !== 2) frac = '';
-    int = group(int, LANG === 'en' ? ',' : ' ');
-    return (n < 0 ? '−' : '') + int + (frac ? (LANG === 'en' ? '.' : ',') + frac : '');
+    int = group(int, LATIN_NUM ? ',' : ' ');
+    return (n < 0 ? '−' : '') + int + (frac ? (LATIN_NUM ? '.' : ',') + frac : '');
   };
   const kgs = (n, from) => {
     const v = num(Math.round(n * 100) / 100, Number.isInteger(Math.round(n * 100) / 100) ? 0 : 2);
-    const text = LANG === 'en' ? `${v} KGS` : `${v} сом`;
-    return from ? `${t('от')} ${text}` : text;
+    const text = LATIN_NUM ? `${v} KGS` : `${v} сом`;
+    return from ? fromWord(text) : text;
   };
   // доллары и рубли — всегда до целого, без центов и копеек (решение заказчика 28.11.2026; в ТЗ доллары — 2 знака).
   // «≈» (сумма справочная) — только на последнем шаге
@@ -762,13 +822,15 @@ const Money = (function () {
   let approxSign = false;
   const other = (n, cur, from) => {
     const v = num(Math.round(n / rates[cur]), 0);
-    const sym = cur === 'USD' ? '$' : '₽';
-    const text = LANG === 'en' ? `${sym}${v}` : `${v} ${sym}`;
-    return from ? `${t('от')} ${text}` : `${approxSign ? '≈ ' : ''}${text}`;
+    const sym = { USD: '$', RUB: '₽', CNY: 'CNY' }[cur];
+    // юань — кодом CNY (ТЗ «Китайская версия»: «Обозначение — CNY»): «5,525 CNY» / «5 525 CNY»
+    const text = cur === 'CNY' ? `${v} CNY` : (LATIN_NUM ? `${sym}${v}` : `${v} ${sym}`);
+    return from ? fromWord(text) : `${approxSign ? '≈ ' : ''}${text}`;
   };
-  const shown = () => { const c = currency(); return c !== 'KGS' && rates ? c : 'KGS'; };
+  const shown = () => { const c = currency(); return c !== 'KGS' && rates && (c !== 'CNY' || cnyOk(rates)) ? c : 'KGS'; };
   const api = {
     get rates() { return rates; },
+    cnyOk: () => cnyOk(rates),                    // есть ли проверенный курс юаня (нет — вместо юаней показываем сомы)
     shown,                                         // в какой валюте сейчас на самом деле показываем
     set approxSign(on) { approxSign = !!on; api.render(); },
     kgs: (n, from = false) => kgs(n, from),
@@ -791,21 +853,57 @@ const Money = (function () {
   // курс с сервера (на хостинге — /api/rates); на GitHub Pages сервера нет — курс из data/rates.json,
   // его кладет автосборка (tools/fetch_rates.py); старше 72 часов — только сомы
   const ratesUrl = /github\.io$/.test(location.hostname) ? `${SITE_ROOT}data/rates.json?v=${Math.floor(Date.now() / 3600000)}` : `${SITE_ROOT}api/rates`;
-  fetch(ratesUrl, { headers: { Accept: 'application/json' } })
+  // что видит посетитель: валюта и ее курс — по ним понимаем, изменились ли показанные суммы
+  const seen = () => { const c = shown(); return c === 'KGS' ? c : `${c} ${rates[c]}`; };
+  const load = () => fetch(ratesUrl, { headers: { Accept: 'application/json' }, cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : null))
     .then((r) => {
       if (r && r.ok && fresh(r)) {
         const next = { date: r.date, USD: Number(r.USD), RUB: Number(r.RUB) };
-        const same = rates && rates.date === next.date && rates.USD === next.USD && rates.RUB === next.RUB;
+        if (cnyOk(r)) { next.CNY = Number(r.CNY); next.CNY_date = r.CNY_date || r.date; }
+        const same = rates && rates.date === next.date && rates.USD === next.USD && rates.RUB === next.RUB
+          && rates.CNY === next.CNY && rates.CNY_date === next.CNY_date;
         rates = next;
         try { localStorage.setItem(RATES_KEY, JSON.stringify(next)); } catch (e) { /* только эта страница */ }
         if (!same) changed();
-      } else if (r && !r.ok && rates) {          // сервер сказал: курса нет или он устарел — только сомы
+      } else if (rates && ((r && !r.ok) || !fresh(rates))) {   // курса нет или он устарел — только сомы
         rates = null;
         try { localStorage.removeItem(RATES_KEY); } catch (e) { /* ничего */ }
         changed();
       }
     })
     .catch(() => { /* сервер не ответил — остается последний проверенный курс (если он не старше 72 часов) */ });
+
+  /* курса выбранной валюты нет — цены в сомах, и мы об этом говорим (ТЗ «Китайская версия», п. 4): короткая плашка
+     внизу экрана на страницах с ценами; на последнем шаге брони — еще и строка под суммами (js/rent-booking.js).
+     Ждем ответа сервера, чтобы плашка не мелькала при загрузке. */
+  let settled = false;
+  let toast = null;
+  Object.defineProperty(api, 'missing', { get: () => settled && currency() !== 'KGS' && shown() === 'KGS' });
+  api.missingText = () => t('Курс {cur} временно недоступен — цены показаны в сомах', { cur: currency() });
+  const notice = () => {
+    if (toast) { toast.remove(); toast = null; }
+    if (!api.missing || !document.querySelector('[data-kgs], [data-summary]')) return;
+    toast = document.createElement('div');
+    toast.className = 'money-toast';
+    toast.setAttribute('role', 'status');
+    toast.textContent = api.missingText();
+    toast.addEventListener('click', () => { toast.remove(); });
+    document.body.append(toast);
+    const own = toast;
+    setTimeout(() => own.remove(), 9000);
+  };
+  window.addEventListener('tw:currency', notice);
+  load().then(() => { settled = true; if (api.missing) changed(); notice(); });
+
+  /* перед отправкой брони: свежий курс с сервера; true — показанные суммы изменились, человеку нужно их проверить
+     (сервер запишет в сделку именно этот курс). Сервер не ответил за 4 секунды — отправляем как есть. */
+  api.refresh = async () => {
+    const before = seen();
+    await Promise.race([load(), new Promise((r) => setTimeout(r, 4000))]);
+    if (seen() === before) return false;
+    notice();
+    return true;
+  };
   return api;
 }());
