@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><!-- maximum-scale: iPhone не приближает страницу при нажатии на поле ввода (у нас поля мельче 16px); пальцами увеличивать можно -->
+  <title>房车租赁露营装备与增值服务 | Tian Way</title>
+  <meta name="description" content="为您的吉尔吉斯斯坦房车之旅添加露营装备、自行车、桨板、儿童座椅、卫星通讯及比什凯克市内送车服务。">
+  <meta name="theme-color" content="#353f2b">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/meta/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../img/meta/icon-192.png">
+  <link rel="apple-touch-icon" href="../img/meta/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/fonts.css?v=77e4ec4c">
+  <!-- масштаб считаем до отрисовки страницы, чтобы она не «прыгала» -->
+  <script>
+    // телефоны (уже 768px) — мобильный макет шириной 402px (css/m-common.css), остальные — 1440px
+    (function () { var w = document.documentElement.clientWidth; document.documentElement.style.setProperty('--page-scale', (w / (w < 768 ? 402 : 1440)).toFixed(5)); })();
+    // возврат кнопкой «Назад»/«Вперед»: страницу показываем сразу как была — без вступления и появления блоков
+    var twNav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var twBack = !!twNav && twNav.type === 'back_forward';
+    if (twBack) document.documentElement.classList.add('nav-back');
+    if (!twBack && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      document.documentElement.classList.add('reveal-on'); // блоки появляются при прокрутке
+    }
+  </script>
+  <link rel="stylesheet" href="../css/style.css?v=27efdd79">
+  <link rel="stylesheet" href="../css/rent.css?v=3f95cf78">
+  <link rel="stylesheet" href="../css/rent-extras.css?v=a506b6d5">
+  <!-- мобильная версия (телефоны): координаты из мобильного макета Figma (Frame 155, ширина 402px) -->
+  <link rel="stylesheet" href="../css/m-common.css?v=009e3089" media="(max-width: 767px)">
+  <link rel="stylesheet" href="../css/m-rent-extras.css?v=365027d6" media="(max-width: 767px)">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Tian Way">
+  <meta property="og:title" content="房车租赁露营装备与增值服务 | Tian Way">
+  <meta property="og:description" content="为您的吉尔吉斯斯坦房车之旅添加露营装备、自行车、桨板、儿童座椅、卫星通讯及比什凯克市内送车服务。">
+  <meta property="og:url" content="https://tianway.kg/zh/rent-extras">
+  <meta property="og:image" content="https://tianway.kg/img/meta/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="房车租赁露营装备与增值服务 | Tian Way">
+  <meta name="twitter:description" content="为您的吉尔吉斯斯坦房车之旅添加露营装备、自行车、桨板、儿童座椅、卫星通讯及比什凯克市内送车服务。">
+  <meta name="twitter:image" content="https://tianway.kg/img/meta/og-image.jpg">
+  <link rel="stylesheet" href="../css/wechat.css?v=f97da5d5">
+  <link rel="stylesheet" href="../css/lang-zh.css?v=d54443bb">
+  <!-- языки: альтернативные версии и автовыбор (собирает tools/build.py) -->
+  <link rel="canonical" href="https://tianway.kg/zh/rent-extras">
+  <link rel="alternate" hreflang="ru" href="https://tianway.kg/rent-extras">
+  <link rel="alternate" hreflang="en" href="https://tianway.kg/en/rent-extras">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tianway.kg/zh/rent-extras">
+  <link rel="alternate" hreflang="x-default" href="https://tianway.kg/rent-extras">
+  <script src="../js/lang-detect.js?v=a92bf844"></script>
+  <!-- /языки -->
+  <!-- TW SEO JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://tianway.kg/zh/rent-extras#webpage",
+      "url": "https://tianway.kg/zh/rent-extras",
+      "name": "房车租赁露营装备与增值服务 | Tian Way",
+      "description": "为您的吉尔吉斯斯坦房车之旅添加露营装备、自行车、桨板、儿童座椅、卫星通讯及比什凯克市内送车服务。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://tianway.kg/#website"
+      },
+      "publisher": {
+        "@id": "https://tianway.kg/#organization"
+      }
+    }
+  ]
+}
+  </script>
+  <!-- /TW SEO JSON-LD -->
+</head>
+<body>
+<main class="page">
+
+  <!-- ============ СОБЕРИТЕ АВТОДОМ ПОД СЕБЯ ============
+       Один экран (макет Desktop - 65 / 68 / 69 / 70): слева список услуг со своей прокруткой
+       и оранжевым ползунком, справа — «Ваше бронирование» с итогом. -->
+  <section class="section rx" id="top">
+    <div class="stage">
+      <!-- логотип слева сверху — как на других страницах (28.11.2026); оранжевый на светлом фоне, ведет на главную -->
+      <a class="corner-logo" href="./" aria-label="Tian Way — 首页"><span class="corner-logo__img"></span></a>
+      <!-- язык lang--corner -->
+      <div class="lang-wrap lang--corner">
+        <div class="lang" data-lang>
+          <button class="lang__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="网站语言"><svg class="lang__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5z"/></svg><span class="lang__cur">中文</span><svg class="lang__ch" viewBox="0 0 10 6" fill="none" stroke="currentColor" aria-hidden="true"><path d="M.5.5 5 5 9.5.5"/></svg></button>
+          <ul class="lang__list">
+            <li><a href="../rent-extras" hreflang="ru" data-lang-link lang="ru">Русский</a></li>
+            <li><a href="../en/rent-extras" hreflang="en" data-lang-link lang="en">English</a></li>
+            <li><a href="rent-extras" hreflang="zh-Hans" data-lang-link lang="zh-Hans" aria-current="true">简体中文</a></li>
+          </ul>
+        </div>
+        <div class="lang cur" data-lang>
+          <button class="lang__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="价格货币"><span class="cur__sym"></span><span class="cur__code"></span><svg class="lang__ch" viewBox="0 0 10 6" fill="none" stroke="currentColor" aria-hidden="true"><path d="M.5.5 5 5 9.5.5"/></svg></button>
+          <ul class="lang__list">
+            <li><button type="button" data-cur-opt="RUB"><b>₽</b><span>卢布</span></button></li>
+            <li><button type="button" data-cur-opt="USD"><b>$</b><span>美元</span></button></li>
+            <li><button type="button" data-cur-opt="CNY"><b>¥</b><span>人民币</span></button></li>
+            <li><button type="button" data-cur-opt="KGS"><b>KGS</b><span>索姆</span></button></li>
+          </ul>
+        </div>
+      </div>
+      <!-- /язык -->
+      <img class="rx-topo" src="../img/topo-mountains.svg" alt="">
+
+      <h1 class="rx-title" data-reveal>定制您的房车</h1>
+
+      <!-- услуги -->
+      <div class="rx-list" data-rx-list tabindex="0" aria-label="增值服务" data-reveal style="--rd:.1s">
+        <article class="svc" data-item="sv-route" data-title="Готовый маршрут Tian Way" data-label="бесплатно" data-note="бесплатно при аренде автодома">
+          <img class="svc__photo" src="../img/rent/sv-route.webp" alt="雪山之间的高山河流">
+          <div class="svc__body">
+            <h2 class="svc__title">Tian&nbsp;Way 成熟路线</h2>
+            <p class="svc__text">经过实地验证的路线，<br>含停靠点、景点<br>和 GPS 轨迹</p>
+          </div>
+          <p class="svc__price svc__price--ask">租车免费</p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <!-- индивидуальный маршрут: разовая оплата «от 50 $» — в итог не входит, точную цену называет менеджер.
+             Картинка — фото с маршрутом «от руки»; английская копия с подписями — sv-custom-route.en.webp (шаблон — в папке оригиналов) -->
+        <article class="svc" data-item="sv-custom-route" data-title="Индивидуальный маршрут" data-note="разовая оплата, точную цену назовет менеджер">
+          <img class="svc__photo" src="../img/rent/sv-custom-route.zh.webp" alt="手绘在山路上的路线：比什凯克、阿拉阿查、伊塞克湖、卡拉科尔、杰特奥古兹" style="object-position:50% 70%;">
+          <div class="svc__body">
+            <h2 class="svc__title">定制路线</h2>
+            <p class="svc__text">根据您的兴趣、日期和出行节奏设计路线</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="4500" data-from>4,500 KGS 起</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <article class="svc" data-item="sv-sputnik" data-title="Спутниковая связь">
+          <img class="svc__photo" src="../img/rent/sv-sputnik.webp" alt="雪山中仪表台上显示地图的手机">
+          <div class="svc__body">
+            <h2 class="svc__title">卫星网络</h2>
+            <p class="svc__text">在 Starlink 覆盖范围外的山区上网</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="1300">1,300 KGS</span><span class="price-per">/ 天</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <!-- SUP и рыболовный комплект — те же позиции, что в каталоге снаряжения (общий счетчик) -->
+        <article class="svc" data-item="sup" data-title="SUP-доска">
+          <img class="svc__photo" src="../img/rent/sv-sup.webp" alt="高山湖边的桨板">
+          <div class="svc__body">
+            <h2 class="svc__title">桨板（SUP）</h2>
+            <p class="svc__text">适用于湖泊和平缓河流。含桨板、桨、打气筒和救生衣</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="900">900 KGS</span><span class="price-per">/ 天</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <article class="svc" data-item="fishing" data-title="Рыболовный комплект">
+          <img class="svc__photo" src="../img/rent/sv-fishing.webp" alt="水边栈桥上的钓竿">
+          <div class="svc__body">
+            <h2 class="svc__title">钓具套装</h2>
+            <p class="svc__text">钓竿和渔具，在吉尔吉斯斯坦钓鱼所需的一切</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="700">700 KGS</span><span class="price-per">/ 天</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <article class="svc" data-item="sv-kid-seat" data-title="Детское кресло">
+          <img class="svc__photo" src="../img/rent/sv-kid-seat.webp" alt="车内的儿童安全座椅">
+          <div class="svc__body">
+            <h2 class="svc__title">儿童座椅</h2>
+            <p class="svc__text">带 1 岁以上的孩子<br>安全出行</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="200">200 KGS</span><span class="price-per">/ 天</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <article class="svc" data-item="sv-delivery" data-max="2" data-where data-title="Доставка автодома" data-note="по Бишкеку — бесплатно от 3 суток, в аэропорт — от 5 суток; за пределы Бишкека — по запросу">
+          <img class="svc__photo" src="../img/rent/sv-delivery.webp" alt="群山前的 Toyota Prado 拖挂房车 —— 房车交接" style="object-position:50% 30%;">
+          <div class="svc__body">
+            <h2 class="svc__title">送车上门</h2>
+            <p class="svc__text">比什凯克：租满 3 天，机场：租满 5 天。否则 —— <span class="money" data-kgs="2200">2,200 KGS</span> 单程</p>
+          </div>
+          <p class="svc__price svc__price--ask">租满 3 天免费</p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <article class="svc" data-item="sv-escort" data-title="Первый участок с Tian Way" data-label="бесплатно" data-note="инструктаж и помощь в начале поездки — бесплатно">
+          <img class="svc__photo" src="../img/rent/sv-escort.webp" alt="Tian Way 教练在湖上的小船里竖起大拇指" style="object-position:50% 22%;">
+          <div class="svc__body">
+            <h2 class="svc__title">Tian&nbsp;Way<br>陪您开第一段</h2>
+            <p class="svc__text">出发时讲解并协助</p>
+          </div>
+          <p class="svc__price svc__price--ask">免费</p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <!-- снаряжение из каталога (rent.html) — те же позиции и общий счетчик; фото без фона — на светлой подложке. -->
+        <article class="svc svc--gear" data-item="tent" data-title="Туристическая палатка">
+          <span class="svc__photo svc__photo--item"><img src="../img/rent/eq-tent.webp" alt="露营帐篷" loading="lazy"></span>
+          <div class="svc__body">
+            <h2 class="svc__title">露营帐篷</h2>
+            <p class="svc__text">适合野外过夜和伊塞克湖畔露营</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="600">600 KGS</span><span class="price-per">/ 天</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <article class="svc svc--gear" data-item="chair" data-title="Кемпинговое кресло">
+          <span class="svc__photo svc__photo--item"><img src="../img/rent/eq-chair.webp" alt="露营椅" loading="lazy"></span>
+          <div class="svc__body">
+            <h2 class="svc__title">露营椅</h2>
+            <p class="svc__text">折叠椅，适合在湖边和篝火旁休息</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="150">150 KGS</span><span class="price-per">/ 天</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <article class="svc svc--gear" data-item="lantern" data-title="Походный фонарь">
+          <span class="svc__photo svc__photo--item"><img src="../img/rent/eq-lantern.webp" alt="露营灯" loading="lazy"></span>
+          <div class="svc__body">
+            <h2 class="svc__title">露营灯</h2>
+            <p class="svc__text">充电或电池款 LED 灯，适用于帐篷和营地</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="200">200 KGS</span><span class="price-per">/ 天</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <article class="svc svc--gear" data-item="table" data-title="Складной туристический стол">
+          <span class="svc__photo svc__photo--item"><img src="../img/rent/eq-table.webp" alt="折叠露营桌" loading="lazy"></span>
+          <div class="svc__body">
+            <h2 class="svc__title">折叠露营桌</h2>
+            <p class="svc__text">小巧的桌子，适合户外用餐和休息</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="200">200 KGS</span><span class="price-per">/ 天</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <article class="svc svc--gear" data-item="bike" data-title="Велосипед">
+          <span class="svc__photo svc__photo--item"><img src="../img/rent/eq-bike.webp" alt="自行车" loading="lazy"></span>
+          <div class="svc__body">
+            <h2 class="svc__title">自行车</h2>
+            <p class="svc__text">沿伊塞克湖和风景路线骑行</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="900">900 KGS</span><span class="price-per">/ 天</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <article class="svc svc--gear" data-item="poles" data-title="Треккинговые палки">
+          <span class="svc__photo svc__photo--item"><img src="../img/rent/eq-poles.webp" alt="登山杖" loading="lazy"></span>
+          <div class="svc__body">
+            <h2 class="svc__title">登山杖</h2>
+            <p class="svc__text">可调节登山杖，适合山间小路和徒步。价格按一对计</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="250">250 KGS</span><span class="price-per">/ 天</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <article class="svc svc--gear" data-item="sleeping-bag" data-title="Спальный мешок">
+          <span class="svc__photo svc__photo--item"><img src="../img/rent/eq-sleeping-bag.webp" alt="睡袋" loading="lazy"></span>
+          <div class="svc__body">
+            <h2 class="svc__title">睡袋</h2>
+            <p class="svc__text">根据您出行的季节和天气挑选</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="350">350 KGS</span><span class="price-per">/ 天</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <article class="svc svc--gear" data-item="grill" data-title="Мангал / переносной гриль">
+          <span class="svc__photo svc__photo--item"><img src="../img/rent/eq-grill.webp" alt="便携烤架" loading="lazy"></span>
+          <div class="svc__body">
+            <h2 class="svc__title">烤架 / 便携烧烤炉</h2>
+            <p class="svc__text">折叠烤架、烤网和烤签</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="450">450 KGS</span><span class="price-per">/ 天</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <article class="svc svc--gear" data-item="mat" data-title="Туристический коврик">
+          <span class="svc__photo svc__photo--item"><img src="../img/rent/eq-mat.webp" alt="防潮垫" loading="lazy"></span>
+          <div class="svc__body">
+            <h2 class="svc__title">防潮垫</h2>
+            <p class="svc__text">轻便保暖的帐篷睡垫</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="150">150 KGS</span><span class="price-per">/ 天</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <!-- готовые наборы — вместе, в конце списка -->
+        <article class="svc svc--gear" data-item="kit-camping" data-title="Набор «Кемпинг»">
+          <span class="svc__photo svc__photo--item"><img src="../img/rent/set-camping.webp" alt="帐篷、睡袋、防潮垫和露营灯" loading="lazy"></span>
+          <div class="svc__body">
+            <h2 class="svc__title">“露营”套装</h2>
+            <p class="svc__text">帐篷、2 个睡袋、2 张防潮垫和 1 盏露营灯</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="1600">1,600 KGS</span><span class="price-per">/ 天</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <article class="svc svc--gear" data-item="kit-picnic" data-title="Набор «Пикник»">
+          <span class="svc__photo svc__photo--item"><img src="../img/rent/set-picnic.webp" alt="折叠桌、两把椅子和便携烤架" loading="lazy"></span>
+          <div class="svc__body">
+            <h2 class="svc__title">“野餐”套装</h2>
+            <p class="svc__text">桌子、2 把露营椅和便携烤架</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="850">850 KGS</span><span class="price-per">/ 天</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+        <article class="svc svc--gear" data-item="kit-bike" data-title="Набор «Велопрогулка»">
+          <span class="svc__photo svc__photo--item"><img src="../img/rent/set-bike.webp" alt="两辆自行车、头盔和车锁" loading="lazy"></span>
+          <div class="svc__body">
+            <h2 class="svc__title">“骑行”套装</h2>
+            <p class="svc__text">2 辆自行车、2 个头盔和 2 把车锁</p>
+          </div>
+          <p class="svc__price"><span class="money" data-kgs="1600">1,600 KGS</span><span class="price-per">/ 天</span></p>
+          <div class="cart-ctl" data-cart></div>
+        </article>
+      </div>
+
+      <!-- свой ползунок прокрутки списка (как в макете); тянется мышью, клик по дорожке — прыжок -->
+      <div class="rx-bar" data-rx-bar aria-hidden="true"><span class="rx-bar__thumb" data-rx-thumb></span></div>
+
+      <!-- ваше бронирование: данные из «корзины» аренды (js/rent-store.js) -->
+      <aside class="rx-book" data-booking aria-label="您的预订" data-reveal style="--rd:.2s">
+        <h2 class="rx-book__title">您的预订</h2>
+
+        <span class="rx-book__cap" style="left:34px;">取车</span>
+        <p class="rx-book__date" style="left:34px;" data-b-from><b>—</b>未选择日期</p>
+        <span class="rx-book__vline"></span>
+        <span class="rx-book__cap" style="left:180px;">还车</span>
+        <p class="rx-book__date" style="left:184px;" data-b-to><b>—</b>未选择日期</p>
+
+        <div class="rx-book__stats">
+          <p><b data-b-guests>2</b><span data-b-guests-word>位客人</span></p>
+          <p><b data-b-nights>—</b><span data-b-nights-word>晚</span></p>
+        </div>
+
+        <span class="rx-book__line" style="top:193px;"></span>
+        <p class="rx-book__car"><span data-b-car>未选择房车</span><span class="rx-book__sum" data-b-car-sum></span></p>
+        <span class="rx-book__line" style="top:268px;"></span>
+
+        <h3 class="rx-book__h">增值服务</h3>
+        <ul class="rx-book__rows" data-b-rows></ul>
+        <div class="rx-book__bar is-hidden" data-b-bar aria-hidden="true"><span class="rx-book__thumb" data-b-thumb></span></div>
+
+        <p class="rx-book__total"><span>总计</span><span data-b-total>0 $</span></p>
+        <a class="rx-book__btn" href="rent-booking" data-b-go>预订</a>
+        <p class="rx-book__hint" data-b-hint hidden></p>
+      </aside>
+      <!-- подвал: одинаковый на всех страницах (стили — css/style.css, «Подвал»); footer--dark — на темном фоне -->
+      <footer class="footer footer--light">
+        <a class="footer__logo" href="./" aria-label="Tian Way — 首页"><img src="../img/logo-footer-light.webp" alt="Tian Way"></a>
+        <a class="footer__phone" href="tel:+996500192445">+996 500 192 445</a>
+        <a class="footer__mail" href="mailto:autokemperkg@gmail.com">autokemperkg@gmail.com</a>
+        <div class="footer__social">
+          <a href="https://u.wechat.com/kBaXJpzdZQdmO2MQqfMR3UI?s=2" target="_blank" rel="noopener" data-wechat aria-label="微信联系"><img src="../img/social-wechat.svg" alt=""></a>
+          <a href="https://www.instagram.com/tian_way/" target="_blank" rel="noopener" aria-label="在 Instagram 上关注我们"><img src="../img/social-instagram.webp" alt=""></a>
+          <a href="https://wa.me/79272082971" target="_blank" rel="noopener" aria-label="通过 WhatsApp 联系我们"><img src="../img/social-whatsapp.webp" alt=""></a>
+          <a href="https://t.me/tianway" target="_blank" rel="noopener" aria-label="通过 Telegram 联系我们"><img src="../img/social-telegram.webp" alt=""></a>
+        </div>
+        <div class="footer__links">
+          <a href="privacy">隐私政策</a>
+          <span class="footer__slot" aria-hidden="true">&nbsp;</span>
+          <span>© 2026 Tian Way。保留所有权利</span>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="../data/i18n/zh-scripts.js?v=8719b38e"></script>
+  <script src="../js/main.js?v=c7d518b1"></script>
+<script src="../data/rent-prices.js?v=9e9afd7c"></script>
+<script src="../js/rent-store.js?v=207a671c"></script>
+<script src="../js/rent-extras.js?v=418c31ed"></script>
+<!-- WeChat: окно с QR-кодом (ставит tools/build_i18n.py на языках с "wechat": true; данные — data/site.json; js/wechat.js, css/wechat.css) -->
+<div class="wechat" data-wechat-box hidden>
+  <div class="wechat__card" role="dialog" aria-modal="true" aria-labelledby="wechat-title">
+    <button class="wechat__close" type="button" data-wechat-close aria-label="关闭"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+    <p class="wechat__title" id="wechat-title">微信联系</p>
+    <p class="wechat__text wechat__text--desk">请用微信扫一扫，添加我们为好友</p>
+    <p class="wechat__text wechat__text--phone">长按二维码保存到手机，再用微信“扫一扫”从相册选取</p>
+    <img class="wechat__qr" src="../img/wechat/wechat-qr.png?v=d33ff83b" width="648" height="648" alt="Tian Way 微信二维码">
+    <p class="wechat__id"><span>WeChat ID</span> <b data-wechat-id>dnqest</b></p>
+    <div class="wechat__btns">
+      <button class="wechat__btn" type="button" data-wechat-copy="dnqest" data-done="已复制">复制微信号</button>
+      <a class="wechat__btn wechat__btn--line" href="../img/wechat/wechat-qr.png?v=d33ff83b" download="tianway-wechat.png">保存二维码</a>
+    </div>
+    <a class="wechat__open" href="https://u.wechat.com/kBaXJpzdZQdmO2MQqfMR3UI?s=2" target="_blank" rel="noopener">在微信中打开</a>
+  </div>
+</div>
+<script src="../js/wechat.js?v=7c209b3c"></script>
+</body>
+</html>

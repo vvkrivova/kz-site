@@ -49,7 +49,7 @@
       "locale": "zh-CN",
       "og_locale": "zh_CN",
       "currency": "CNY",
-      "enabled": false,
+      "enabled": true,
       "cjk": true,
       "wechat": true,
       "name_ru": "китайский",

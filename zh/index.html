@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><!-- maximum-scale: iPhone не приближает страницу при нажатии на поле ввода (у нас поля мельче 16px); пальцами увеличивать можно -->
+  <title>吉尔吉斯斯坦房车旅行与房车租赁 | Tian Way</title>
+  <meta name="description" content="Tian Way 提供吉尔吉斯斯坦房车与露营车租赁、伊塞克湖成熟路线及私人定制旅行。选择适合您的出行方式。">
+  <meta name="theme-color" content="#353f2b">
+
+  <!-- иконки во вкладке браузера и на телефоне -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/meta/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../img/meta/icon-192.png">
+  <link rel="apple-touch-icon" href="../img/meta/apple-touch-icon.png">
+
+  <!-- превью ссылки в мессенджерах и соцсетях.
+       ВАЖНО: когда появится домен, заменить адреса на полные, например https://tianway.kg/img/meta/og-image.jpg -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Tian Way">
+  <meta property="og:title" content="吉尔吉斯斯坦房车旅行与房车租赁 | Tian Way">
+  <meta property="og:description" content="Tian Way 提供吉尔吉斯斯坦房车与露营车租赁、伊塞克湖成熟路线及私人定制旅行。选择适合您的出行方式。">
+  <meta property="og:image" content="https://tianway.kg/img/meta/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/fonts.css?v=77e4ec4c">
+  <!-- масштаб считаем ДО отрисовки страницы, чтобы при обновлении она не «прыгала» -->
+  <script>
+    // телефоны (уже 768px) — мобильный макет шириной 402px (css/m-common.css), остальные — 1440px
+    (function () { var w = document.documentElement.clientWidth; document.documentElement.style.setProperty('--page-scale', (w / (w < 768 ? 402 : 1440)).toFixed(5)); })();
+    // появление первого экрана: прячем его до загрузки картинок (запускает js/home.js; через 4 с — в любом случае)
+    // возврат кнопкой «Назад»/«Вперед»: страницу показываем сразу как была — без вступления и появления блоков
+    var twNav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var twBack = !!twNav && twNav.type === 'back_forward';
+    if (twBack) document.documentElement.classList.add('nav-back');
+    if (!twBack && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      // анимации 2 и 8: блоки ниже первого экрана скрыты, пока не дойдут до экрана (показывает js/home.js)
+      document.documentElement.classList.add('reveal-on');
+      document.documentElement.classList.add('hero-wait');
+      setTimeout(function () {
+        var h = document.documentElement;
+        if (h.classList.contains('hero-wait')) { h.classList.remove('hero-wait'); h.classList.add('hero-play'); }
+      }, 4000);
+    }
+  </script>
+  <link rel="stylesheet" href="../css/style.css?v=27efdd79">
+  <link rel="stylesheet" href="../css/home.css?v=7bdf011e">
+  <!-- мобильная версия (телефоны): те же элементы, координаты из мобильного макета Figma (Frame 151, ширина 402px) -->
+  <link rel="stylesheet" href="../css/m-common.css?v=009e3089" media="(max-width: 767px)">
+  <link rel="stylesheet" href="../css/m-home.css?v=bf4d6002" media="(max-width: 767px)">
+  <meta property="og:url" content="https://tianway.kg/zh/">
+  <meta name="twitter:title" content="吉尔吉斯斯坦房车旅行与房车租赁 | Tian Way">
+  <meta name="twitter:description" content="Tian Way 提供吉尔吉斯斯坦房车与露营车租赁、伊塞克湖成熟路线及私人定制旅行。选择适合您的出行方式。">
+  <meta name="twitter:image" content="https://tianway.kg/img/meta/og-image.jpg">
+  <link rel="stylesheet" href="../css/wechat.css?v=f97da5d5">
+  <link rel="stylesheet" href="../css/lang-zh.css?v=d54443bb">
+  <!-- языки: альтернативные версии и автовыбор (собирает tools/build.py) -->
+  <link rel="canonical" href="https://tianway.kg/zh/">
+  <link rel="alternate" hreflang="ru" href="https://tianway.kg/">
+  <link rel="alternate" hreflang="en" href="https://tianway.kg/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://tianway.kg/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://tianway.kg/">
+  <script src="../js/lang-detect.js?v=a92bf844"></script>
+  <!-- /языки -->
+  <!-- TW SEO JSON-LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://tianway.kg/zh/#webpage",
+      "url": "https://tianway.kg/zh/",
+      "name": "吉尔吉斯斯坦房车旅行与房车租赁 | Tian Way",
+      "description": "Tian Way 提供吉尔吉斯斯坦房车与露营车租赁、伊塞克湖成熟路线及私人定制旅行。选择适合您的出行方式。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://tianway.kg/#website"
+      },
+      "publisher": {
+        "@id": "https://tianway.kg/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://tianway.kg/#organization",
+      "name": "Tian Way",
+      "url": "https://tianway.kg/",
+      "logo": "https://tianway.kg/img/meta/icon-192.png",
+      "telephone": "+996500192445",
+      "email": "autokemperkg@gmail.com",
+      "sameAs": [
+        "https://www.instagram.com/tian_way/",
+        "https://t.me/tianway"
+      ],
+      "alternateName": [
+        "Тяньвей",
+        "Tianway"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tianway.kg/#website",
+      "url": "https://tianway.kg/",
+      "name": "Tian Way",
+      "publisher": {
+        "@id": "https://tianway.kg/#organization"
+      },
+      "inLanguage": [
+        "ru",
+        "en",
+        "zh-Hans"
+      ],
+      "alternateName": [
+        "Тяньвей",
+        "Tianway"
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- /TW SEO JSON-LD -->
+</head>
+<body>
+<main class="page">
+
+  <!-- ============ 1. ПЕРВЫЙ ЭКРАН ============ -->
+  <section class="section hero" id="top">
+    <div class="stage">
+      <img class="hero__bg" src="../img/hero-bg.webp" alt="">
+      <div class="hero__bg-shade"></div>
+      <img class="hero__lines" src="../img/lines-hero.webp" alt="">
+      <img class="hero__top-shade" src="../img/hero-top-shade.webp" alt="">
+
+      <header class="header header--wechat">
+        <a class="header__logo" href="#top"><img src="../img/logo.webp" alt="Tian Way"></a>
+        <a class="header__phone" href="tel:+996500192445">+996 500 192 445</a>
+        <a class="header__call m-only" href="tel:+996500192445" aria-label="致电：+996 500 192 445"><img src="../img/social-phone.svg" alt=""></a>
+        <a class="header__social header__social--wc" href="https://u.wechat.com/kBaXJpzdZQdmO2MQqfMR3UI?s=2" target="_blank" rel="noopener" data-wechat aria-label="微信联系"><img src="../img/social-wechat.svg" alt=""></a>
+        <a class="header__social header__social--ig" href="https://www.instagram.com/tian_way/" target="_blank" rel="noopener" aria-label="在 Instagram 上关注我们"><img src="../img/social-instagram.webp" alt=""></a>
+        <a class="header__social header__social--wa" href="https://wa.me/79272082971" target="_blank" rel="noopener" aria-label="通过 WhatsApp 联系我们"><img src="../img/social-whatsapp.webp" alt=""></a>
+        <a class="header__social header__social--tg" href="https://t.me/tianway" target="_blank" rel="noopener" aria-label="通过 Telegram 联系我们"><img src="../img/social-telegram.webp" alt=""></a>
+        <!-- язык -->
+        <div class="lang-wrap">
+          <div class="lang" data-lang>
+            <button class="lang__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="网站语言"><svg class="lang__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5z"/></svg><span class="lang__cur">中文</span><svg class="lang__ch" viewBox="0 0 10 6" fill="none" stroke="currentColor" aria-hidden="true"><path d="M.5.5 5 5 9.5.5"/></svg></button>
+            <ul class="lang__list">
+              <li><a href="../" hreflang="ru" data-lang-link lang="ru">Русский</a></li>
+              <li><a href="../en/" hreflang="en" data-lang-link lang="en">English</a></li>
+              <li><a href="./" hreflang="zh-Hans" data-lang-link lang="zh-Hans" aria-current="true">简体中文</a></li>
+            </ul>
+          </div>
+          <div class="lang cur" data-lang>
+            <button class="lang__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="价格货币"><span class="cur__sym"></span><span class="cur__code"></span><svg class="lang__ch" viewBox="0 0 10 6" fill="none" stroke="currentColor" aria-hidden="true"><path d="M.5.5 5 5 9.5.5"/></svg></button>
+            <ul class="lang__list">
+              <li><button type="button" data-cur-opt="RUB"><b>₽</b><span>卢布</span></button></li>
+              <li><button type="button" data-cur-opt="USD"><b>$</b><span>美元</span></button></li>
+              <li><button type="button" data-cur-opt="CNY"><b>¥</b><span>人民币</span></button></li>
+              <li><button type="button" data-cur-opt="KGS"><b>KGS</b><span>索姆</span></button></li>
+            </ul>
+          </div>
+        </div>
+        <!-- /язык -->
+      </header>
+
+      <h1 class="hero__title" data-cms="home:hero.title">房车畅游<br>吉尔吉斯斯坦</h1>
+      <p class="hero__subtitle" data-cms="home:hero.subtitle">献给追求自由旅行、<br>又不愿牺牲舒适的人</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--light" href="#formats">选择出行方式</a>
+        <a class="btn btn--orange" href="rent"><span class="d-only">查看房车</span><span class="m-only">租一辆房车</span></a>
+      </div>
+
+      <!-- коллаж -->
+      <img class="deco hero__photo-rv" src="../img/hero-photo-rv.webp" srcset="../img/m/hero-photo-rv.webp 650w, ../img/hero-photo-rv.webp 1024w" sizes="(max-width: 767px) 216px, 1024px" alt="夕阳下吉尔吉斯斯坦山间的房车">
+      <img class="deco hero__stamp-red" src="../img/stamp-red.webp" srcset="../img/m/stamp-red.webp 300w, ../img/stamp-red.webp 585w" sizes="(max-width: 767px) 100px, 585px" alt="">
+      <img class="deco hero__stamp-horses" src="../img/stamp-horses.webp" srcset="../img/m/stamp-horses.webp 300w, ../img/stamp-horses.webp 786w" sizes="(max-width: 767px) 100px, 786px" alt="">
+      <div class="deco hero__photo-bw"><img src="../img/photo-bw-horses.webp" srcset="../img/m/photo-bw-horses.webp 500w, ../img/photo-bw-horses.webp 1048w" sizes="(max-width: 767px) 166px, 1048px" alt="高山草原上的马群与毡房"></div>
+      <img class="deco hero__stamp-round" src="../img/stamp-round-logo.webp" alt="">
+    </div>
+  </section>
+
+  <!-- ============ 2. ВЫБЕРИ ФОРМАТ ============ -->
+  <section class="section formats" id="formats" data-center=".formats__panel">
+    <div class="stage">
+      <img class="formats__cloud-1" src="../img/cloud-1.webp" srcset="../img/m/cloud-1.webp 400w, ../img/cloud-1.webp 1318w" sizes="(max-width: 767px) 133px, 1318px" alt="">
+      <div class="formats__valley"><img loading="lazy" src="../img/mountain-valley.webp" alt=""></div>
+      <img class="formats__cloud-2" src="../img/cloud-2.webp" srcset="../img/m/cloud-2.webp 800w, ../img/cloud-2.webp 1703w" sizes="(max-width: 767px) 266px, 1703px" alt="">
+      <div class="formats__panel"></div>
+      <img class="formats__lines" src="../img/lines-format.webp" fetchpriority="high" alt="">
+
+      <h2 class="formats__title" data-cms="home:formats.title">选择您的出行方式</h2>
+
+      <article class="format-card format-card--rv">
+        <h3 class="format-card__title" data-cms="home:formats.rent_title">房车<br>租赁</h3>
+        <p class="format-card__text" data-cms="home:formats.rent_text">挑选房车和日期，<br>自己规划行程。</p>
+        <div class="format-card__img"><img src="../img/card-rv.webp" srcset="../img/m/card-rv.webp 400w, ../img/card-rv.webp 953w" sizes="(max-width: 767px) 133px, 953px" alt="湖边的房车"></div>
+      </article>
+      <a class="format-btn format-btn--rv" href="rent">房车租赁</a>
+
+      <article class="format-card format-card--tours">
+        <h3 class="format-card__title" data-cms="home:formats.tours_title">成熟<br>路线</h3>
+        <p class="format-card__text" data-cms="home:formats.tours_text">为您、您的家人<br>或团队规划行程。</p>
+        <div class="format-card__img"><img src="../img/card-tours.webp" srcset="../img/m/card-tours.webp 400w, ../img/card-tours.webp 953w" sizes="(max-width: 767px) 133px, 953px" alt="草原上骑马的猎鹰人"></div>
+      </article>
+      <a class="format-btn format-btn--tours" href="trips">挑选路线</a>
+
+      <article class="format-card format-card--fishing">
+        <h3 class="format-card__title" data-cms="home:formats.fishing_title">钓鱼<br>与狩猎</h3>
+        <p class="format-card__text" data-cms="home:formats.fishing_text">专为以钓鱼或狩猎<br>为主要目的<br>来吉尔吉斯斯坦的旅行者。</p>
+        <div class="format-card__img"><img src="../img/card-fishing.webp" srcset="../img/m/card-fishing.webp 550w, ../img/card-fishing.webp 1380w" sizes="(max-width: 767px) 183px, 1380px" alt="高山湖上的垂钓者"></div>
+      </article>
+      <a class="format-btn format-btn--fishing" href="fishing">查看项目</a>
+
+      <div class="formats__clouds-a"><img src="../img/clouds-set.webp" srcset="../img/m/clouds-set.webp 1400w, ../img/clouds-set.webp 2172w" sizes="(max-width: 767px) 466px, 2172px" alt=""></div>
+      <div class="formats__clouds-b"><img src="../img/clouds-set.webp" srcset="../img/m/clouds-set.webp 1400w, ../img/clouds-set.webp 2172w" sizes="(max-width: 767px) 466px, 2172px" alt=""></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. ПЕРВЫЙ РАЗ ЗА РУЛЕМ АВТОДОМА? ============ -->
+  <section class="section first">
+    <div class="stage">
+      <img class="m-only first__cloud" src="../img/cloud-2.webp" srcset="../img/m/cloud-2.webp 800w, ../img/cloud-2.webp 1703w" sizes="(max-width: 767px) 266px, 1703px" alt=""><!-- только на телефоне: облако за горой, как в макете -->
+      <div class="first__bg"><picture><source media="(max-width: 767px)" srcset="../img/m/first-bg.webp"><img src="../img/first-bg.webp" alt="峡谷中的盘山公路"></picture></div>
+      <img class="first__edge" src="../img/svg/torn-edge.svg" alt="">
+      <div class="first__shade"></div>
+      <h2 class="first__title" data-cms="home:first.title">第一次<br>开房车？</h2>
+      <img loading="lazy" class="m-only first__road" src="../img/m/first-road.webp" alt=""><!-- только на телефоне: извилистая дорога между шагами -->
+
+      <span class="first__spot first__spot--1"></span>
+      <span class="first__spot first__spot--2"></span>
+      <span class="first__spot first__spot--3"></span>
+      <span class="first__spot first__spot--4"></span>
+
+      <!-- 4 шага: координаты из макета, относительно группы -->
+      <div class="first-step first-step--right" data-sign="4" style="left:444px; top:738px; width:331px;">
+        <h3 class="first-step__title" data-cms="home:first.step1_title" style="left:0; width:295px;">演示<br>与讲解</h3>
+        <p class="first-step__text" data-cms="home:first.step1_text" style="left:48px; width:244px;">出发前，我们会耐心地<br>讲解操作和设备</p>
+        <span class="first-step__line" style="left:331px; top:46px;"></span>
+      </div>
+      <div class="first-step" data-sign="3" style="left:945px; top:644px; width:270px;">
+        <h3 class="first-step__title" data-cms="home:first.step2_title" style="left:40px; width:174px;">头几公里一起开</h3>
+        <p class="first-step__text" data-cms="home:first.step2_text" style="left:40px; width:230px;">先一起试驾一圈 —— 不赶时间，<br>也不走难走的路</p>
+        <span class="first-step__line" style="left:0; top:45px;"></span>
+      </div>
+      <div class="first-step first-step--right" data-sign="2" style="left:819px; top:411px; width:343px;">
+        <h3 class="first-step__title" data-cms="home:first.step3_title" style="left:0; width:295px;">在方便的地点<br>交车</h3>
+        <p class="first-step__text" data-cms="home:first.step3_text" style="left:33px; width:259px;">可送车上门或在约定地点交车</p>
+        <span class="first-step__line" style="left:343px; top:39px;"></span>
+      </div>
+      <div class="first-step" data-sign="1" style="left:835px; top:219px; width:297px;">
+        <h3 class="first-step__title" data-cms="home:first.step4_title" style="left:40px; width:174px;">全程<br>保持联系</h3>
+        <p class="first-step__text" data-cms="home:first.step4_text" style="left:40px; width:257px;">整个行程中，车辆和路线问题随时可以联系我们</p>
+        <span class="first-step__line" style="left:0; top:45px;"></span>
+      </div>
+
+      <!-- значки-указатели: data-sign связывает значок с его текстом (наведение на любой — качается значок) -->
+      <div class="first__stamp first__stamp--1" data-sign="1"><img src="../img/retro-stamps-blank.webp" alt=""></div>
+      <div class="first__stamp first__stamp--2" data-sign="2"><img src="../img/retro-stamps-blank.webp" alt=""></div>
+      <div class="first__stamp first__stamp--3" data-sign="3"><img src="../img/retro-stamps-blank.webp" alt=""></div>
+      <div class="first__stamp first__stamp--4" data-sign="4"><img src="../img/retro-stamps-blank.webp" alt=""></div>
+
+      <!-- элементы, заходящие на следующий блок -->
+      <div class="deco first__topo"><img src="../img/topo-lines.webp" alt=""></div>
+      <img class="deco first__stamp-red" src="../img/stamp-red.webp" srcset="../img/m/stamp-red.webp 300w, ../img/stamp-red.webp 585w" sizes="(max-width: 767px) 100px, 585px" alt="">
+      <div class="deco first__photo-bw"><img src="../img/photo-bw-horses.webp" srcset="../img/m/photo-bw-horses.webp 500w, ../img/photo-bw-horses.webp 1048w" sizes="(max-width: 767px) 166px, 1048px" alt=""></div>
+      <div class="deco first__route"><img src="../img/map/route-first.svg?v=3" alt=""></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. КУДА НА АВТОДОМЕ РЕАЛЬНО ПРОЕХАТЬ ============ -->
+  <section class="section routes" id="routes">
+    <div class="stage">
+      <img class="routes__topo" src="../img/topo-lines.webp" alt="">
+      <h2 class="routes__title" data-cms="home:routes.title">房车真正<br>能去哪儿</h2>
+      <p class="routes__text" data-cms="home:routes.text">我们不只是在地图上标出美丽的地方。每条路线都亲自跑过，并记录下对房车来说重要的信息：路况、实际行驶时间、营地、水源、加油站、手机信号和季节性限制</p>
+
+      <img class="routes__mountains" src="../img/map-mountains-bottom.webp" srcset="../img/m/map-mountains-bottom.webp 1250w, ../img/map-mountains-bottom.webp 2167w" sizes="(max-width: 767px) 416px, 2167px" alt="">
+      <img loading="lazy" class="m-only routes__edge" src="../img/svg/torn-edge.svg" alt=""><!-- только на телефоне: рваный край внизу блока -->
+
+      <!-- коллаж справа сверху -->
+            <div class="deco routes__photo-bw"><img loading="lazy" src="../img/map/photo-bw-eagle.webp" alt="天山上空的金雕"></div>
+      <img loading="lazy" class="deco routes__photo-sunset" src="../img/map/photo-sunset-rv.webp" alt="夕阳下山谷中的房车">
+      <img loading="lazy" class="deco routes__stamp-round" src="../img/map/stamp-round-logo.webp" alt="">
+      <img class="deco routes__stamp-horses" src="../img/map/stamp-horses.webp" alt="">
+      <img class="deco routes__stamp-red" src="../img/map/stamp-red.webp" alt="">
+      <img class="deco routes__route-top" src="../img/map/route-top.svg" alt="">
+      <img class="deco routes__dot routes__dot--1" src="../img/map/route-dot.svg" alt="">
+      <img class="deco routes__dot routes__dot--2" src="../img/map/route-dot.svg" alt="">
+      <img class="deco routes__dot routes__dot--3" src="../img/map/route-dot.svg" alt="">
+      <div class="deco routes__pin"><img src="../img/map/dashed-route.webp" alt=""></div>
+
+      <!-- карта -->
+      <img class="routes__map" src="../img/map/kg-map.webp?v=2" alt="标有路线点的吉尔吉斯斯坦地图">
+      <div class="routes__layer" data-routes-layer></div>
+      <img class="routes__underline" src="../img/map/underline.svg" alt="">
+
+      <!-- карточка направления -->
+      <article class="route-card" data-route-card aria-live="polite">
+        <div class="route-card__top">
+          <span class="route-card__label">成熟路线</span>
+          <div class="route-card__nav">
+            <button class="route-card__arrow route-card__arrow--prev" type="button" data-route-prev aria-label="上一条路线"><img src="../img/map/arrow-prev.svg" alt=""></button>
+            <button class="route-card__arrow" type="button" data-route-next aria-label="下一条路线"><img src="../img/map/arrow-next.svg" alt=""></button>
+            <span class="route-card__counter" data-route-counter>1/3</span>
+          </div>
+        </div>
+        <h3 class="route-card__title" data-route-title></h3>
+        <p class="route-card__desc" data-route-desc></p>
+        <dl class="route-card__rows">
+          <div class="route-row"><span class="route-row__icon route-row__icon--days"><img src="../img/icons-sprite.webp" alt=""></span><dt>天数</dt><dd data-route-days></dd></div>
+          <div class="route-row"><span class="route-row__icon route-row__icon--fun"><img src="../img/icons-sprite.webp" alt=""></span><dt>亮点</dt><dd data-route-fun></dd></div>
+          <div class="route-row"><span class="route-row__icon route-row__icon--food"><img src="../img/map/icon-food.webp" alt=""></span><dt>餐食</dt><dd data-route-food></dd></div>
+          <div class="route-row"><span class="route-row__icon route-row__icon--season"><img src="../img/icons-sprite.webp" alt=""></span><dt>季节</dt><dd data-route-season></dd></div>
+          <div class="route-row"><span class="route-row__icon route-row__icon--who"><img src="../img/icons-sprite.webp" alt=""></span><dt>适合人群</dt><dd data-route-who></dd></div>
+        </dl>
+        <a class="route-card__btn" href="#">查看行程</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 5. УЖЕ ЕЗДИЛИ С TIAN WAY ============ -->
+  <section class="section reviews" id="reviews">
+    <div class="stage">
+      <img class="reviews__brush" src="../img/brushstroke.webp" alt="">
+      <img class="reviews__topo" src="../img/topo-mountains.svg" alt="">
+      <h2 class="reviews__title" data-cms="home:reviews.title">游客故事</h2>
+      <img class="reviews__label" src="../img/label-real-experience.zh.webp" alt="">
+
+      <div class="review review--a" data-review-slot="0">
+        <!-- фото и марки: у каждого отзыва свой набор (data-pics), он переезжает вместе с отзывом — js/home.js -->
+        <img class="review__pic review__pic--lake" data-pics="fishers" src="../img/review-lake.webp" srcset="../img/m/review-lake.webp 550w, ../img/review-lake.webp 872w" sizes="(max-width: 767px) 183px, 872px" alt="树木环绕的高山湖畔">
+        <article class="review__card">
+          <img class="review__quote" src="../img/icon-quote.webp" alt="">
+          <h3 class="review__name" data-review-name></h3>
+          <div class="review__pin"><img src="../img/icon-pin.webp" alt=""></div>
+          <p class="review__trip" data-review-trip></p>
+          <div class="review__cal"><img src="../img/icons-sprite.webp" alt=""></div>
+          <span class="review__days" data-review-days></span>
+          <p class="review__text" data-review-text></p>
+          <button class="review__more" type="button" data-review-open>阅读完整评价</button>
+        </article>
+        <img class="review__pic review__pic--friends" data-pics="fishers" src="../img/review-friends.webp" srcset="../img/m/review-friends.webp 500w, ../img/review-friends.webp 863w" sizes="(max-width: 767px) 166px, 863px" alt="山中的四位朋友">
+        <img class="review__pic review__pic--round-f" data-pics="fishers" src="../img/stamp-round-logo.webp" alt="">
+        <img class="review__pic review__pic--horses" data-pics="fishers" src="../img/stamp-horses.webp" srcset="../img/m/stamp-horses.webp 300w, ../img/stamp-horses.webp 786w" sizes="(max-width: 767px) 100px, 786px" alt="">
+        <img class="review__pic review__pic--red" data-pics="kirill" src="../img/stamp-red.webp" srcset="../img/m/stamp-red.webp 300w, ../img/stamp-red.webp 585w" sizes="(max-width: 767px) 100px, 585px" alt="" hidden>
+        <img class="review__pic review__pic--fisher" data-pics="kirill" src="../img/review-fisher.webp" alt="湖边手捧大鱼的垂钓者" hidden>
+        <img class="review__pic review__pic--round-k" data-pics="kirill" src="../img/stamp-round-logo.webp" alt="" hidden>
+        <img class="review__pic review__pic--camels" data-pics="kirill" src="../img/review-camels.webp" alt="山脚草原上的骆驼" hidden>
+      </div>
+
+      <div class="review review--b" data-review-slot="1">
+        <!-- фото и марки: у каждого отзыва свой набор (data-pics), он переезжает вместе с отзывом — js/home.js -->
+        <img class="review__pic review__pic--lake" data-pics="fishers" src="../img/review-lake.webp" srcset="../img/m/review-lake.webp 550w, ../img/review-lake.webp 872w" sizes="(max-width: 767px) 183px, 872px" alt="树木环绕的高山湖畔" hidden>
+        <article class="review__card">
+          <img class="review__quote" src="../img/icon-quote.webp" alt="">
+          <h3 class="review__name" data-review-name></h3>
+          <div class="review__pin"><img src="../img/icon-pin.webp" alt=""></div>
+          <p class="review__trip" data-review-trip></p>
+          <div class="review__cal"><img src="../img/icons-sprite.webp" alt=""></div>
+          <span class="review__days" data-review-days></span>
+          <p class="review__text" data-review-text></p>
+          <button class="review__more" type="button" data-review-open>阅读完整评价</button>
+        </article>
+        <img class="review__pic review__pic--friends" data-pics="fishers" src="../img/review-friends.webp" srcset="../img/m/review-friends.webp 500w, ../img/review-friends.webp 863w" sizes="(max-width: 767px) 166px, 863px" alt="山中的四位朋友" hidden>
+        <img class="review__pic review__pic--round-f" data-pics="fishers" src="../img/stamp-round-logo.webp" alt="" hidden>
+        <img class="review__pic review__pic--horses" data-pics="fishers" src="../img/stamp-horses.webp" srcset="../img/m/stamp-horses.webp 300w, ../img/stamp-horses.webp 786w" sizes="(max-width: 767px) 100px, 786px" alt="" hidden>
+        <img class="review__pic review__pic--red" data-pics="kirill" src="../img/stamp-red.webp" srcset="../img/m/stamp-red.webp 300w, ../img/stamp-red.webp 585w" sizes="(max-width: 767px) 100px, 585px" alt="">
+        <img class="review__pic review__pic--fisher" data-pics="kirill" src="../img/review-fisher.webp" alt="湖边手捧大鱼的垂钓者">
+        <img class="review__pic review__pic--round-k" data-pics="kirill" src="../img/stamp-round-logo.webp" alt="">
+        <img class="review__pic review__pic--camels" data-pics="kirill" src="../img/review-camels.webp" alt="山脚草原上的骆驼">
+      </div>
+
+      <button class="reviews__arrow reviews__arrow--next" type="button" data-review-next aria-label="下一条评价"><img src="../img/svg/arrow-right-long.svg" alt=""></button>
+      <button class="reviews__arrow reviews__arrow--prev" type="button" data-review-prev aria-label="上一条评价"><img src="../img/svg/arrow-left-long.svg" alt=""></button>
+    </div>
+  </section>
+
+  <!-- ============ 6. ОСТАЛИСЬ ВОПРОСЫ? ============ -->
+  <section class="section faq" id="faq">
+    <div class="stage">
+      <img class="faq__topo" src="../img/topo-lines.webp" alt="">
+      <div class="faq__mountains"><img src="../img/topo-mountains.svg" alt=""></div>
+      <img loading="lazy" class="faq__compass" src="../img/compass.webp" alt="">
+      <img loading="lazy" class="faq__coords" src="../img/compass-coords.webp" alt="">
+
+      <h2 class="faq__title" data-cms="home:faq.title">还有疑问？</h2>
+      <p class="faq__sub">预订前最常见的问题，简要解答</p>
+      <span class="faq__note">我们在您身边</span>
+
+      <div class="faq-item" data-i="1" style="top:192px;">
+        <span class="faq-item__num" style="left:3px;">01</span>
+        <h3 class="faq-item__q" data-cms="home:faq.q1" style="top:-3px;">从没开过<br>房车，<br>我能行吗？</h3>
+        <span class="faq-item__line" style="left:362px; top:0;"></span>
+        <p class="faq-item__a" data-cms="home:faq.a1" style="left:395px; top:0; width:340px;">交车前，我们会讲解操作和设备，并陪您一起开头几公里。房车比普通汽车大，关键是从容适应它的尺寸，而不是以前有没有开过房车。</p>
+      </div>
+      <span class="faq__divider" data-i="1" style="left:563.4px; top:356.5px; width:852px;"></span>
+      <div class="faq-item" data-i="2" style="top:403.2px;">
+        <span class="faq-item__num">02</span>
+        <h3 class="faq-item__q" data-cms="home:faq.q2" style="top:-3px;">车辆坏了怎么办？</h3>
+        <span class="faq-item__line" style="left:365px; top:-5px;"></span>
+        <p class="faq-item__a" data-cms="home:faq.a2" style="left:395px; top:-5px; width:345px;">您不会独自面对问题。我们会提前约定出现故障时如何处理：什么情况下可以现场修理，什么情况下可以更换车辆</p>
+      </div>
+      <span class="faq__divider" data-i="2" style="left:563.4px; top:536.9px; width:852px;"></span>
+      <div class="faq-item" data-i="3" style="top:585.6px;">
+        <span class="faq-item__num">03</span>
+        <h3 class="faq-item__q" data-cms="home:faq.q3" style="top:-3px;">如果天气变坏或道路无法通行怎么办？</h3>
+        <span class="faq-item__line" style="left:365px; top:0;"></span>
+        <p class="faq-item__a" data-cms="home:faq.a3" style="left:396px; top:-3px; width:345px;">如果某段路况发生变化，我们会帮您调整路线，并在可行方案中选择安全的走法。<br><br>因此，我们的路线都标注了季节性以及受天气影响的路段。</p>
+      </div>
+      <span class="faq__divider" data-i="3" style="left:568.8px; top:759.7px; width:846px;"></span>
+
+      <a class="faq__more" href="faq">查看更多问题 <svg class="btn-icon btn-icon--faq" width="20" height="6" viewBox="0 0 20 6" aria-hidden="true"><path d="M0.5 2.38672C0.223858 2.38672 0 2.61058 0 2.88672C0 3.16286 0.223858 3.38672 0.5 3.38672L0.5 2.88672L0.5 2.38672ZM0.5 2.88672L0.5 3.38672L15 3.38672V2.88672V2.38672L0.5 2.38672L0.5 2.88672ZM19.5 2.88672L14.5 -3.26633e-05V5.77347L19.5 2.88672Z" fill="currentColor"/></svg></a>
+      <span class="faq__more-line"></span>
+      <p class="faq__ask" data-cms="home:faq.ask">没找到答案？<br>写信给我们，我们来帮您</p>
+      <a class="faq__ask-btn" href="faq#ask" aria-label="提出您的问题"><img src="../img/svg/faq-circle-arrow.svg" alt=""></a>
+
+      <img class="faq__route" src="../img/map/dashed-route.webp" alt="">
+      <img class="faq__photo" src="../img/hero-photo-rv.webp" srcset="../img/m/hero-photo-rv.webp 650w, ../img/hero-photo-rv.webp 1024w" sizes="(max-width: 767px) 216px, 1024px" alt="">
+      <img class="faq__stamp-horses" src="../img/stamp-horses.webp" srcset="../img/m/stamp-horses.webp 300w, ../img/stamp-horses.webp 786w" sizes="(max-width: 767px) 100px, 786px" alt="">
+      <img class="faq__stamp-round" src="../img/stamp-round-logo.webp" alt="">
+    </div>
+  </section>
+
+  <!-- ============ 7. СОБЕРЕМ ПОЕЗДКУ ПОД ВАС ============ -->
+  <section class="section trip" id="trip">
+    <div class="stage">
+      <img class="trip__bg" src="../img/form-bg.webp" alt="">
+      <div class="m-only trip__fade"></div><!-- только на телефоне: затемнение под подвалом -->
+      <img loading="lazy" class="m-only trip__route" src="../img/map/dashed-route.webp" alt=""><!-- только на телефоне: пунктир под заголовком -->
+      <div class="trip__topo"><img src="../img/topo-lines.webp" alt=""></div>
+      <img class="trip__photo" src="../img/hero-photo-rv.webp" srcset="../img/m/hero-photo-rv.webp 650w, ../img/hero-photo-rv.webp 1024w" sizes="(max-width: 767px) 216px, 1024px" alt="">
+      <img class="trip__stamp-red" src="../img/stamp-red.webp" srcset="../img/m/stamp-red.webp 300w, ../img/stamp-red.webp 585w" sizes="(max-width: 767px) 100px, 585px" alt="">
+      <div class="trip__panel"></div>
+
+      <h2 class="trip__title" data-cms="home:trip.title">我们为您规划行程</h2>
+      <p class="trip__sub" data-cms="home:trip.sub">您不需要知道确切的日期、路线或行程。<br>大致告诉我们您的想法，我们会推荐合适的方案。</p>
+
+      <form class="trip-form" data-trip-form novalidate>
+        <!-- Шаг 1 -->
+        <div class="trip-step" data-step="1">
+          <h3 class="trip-step__title" style="left:420px; top:303px;">您想要什么样的假期？</h3>
+          <p class="trip-step__hint" style="left:420px; top:352px;">选个方向，其余的我们一起商量。</p>
+
+          <label class="trip-option" style="left:365px; top:413px;">
+            <input type="radio" name="kind" value="Аренда автодома">
+            <b>房车租赁</b>
+            <span>我想自己选车<br>并规划行程</span>
+          </label>
+          <label class="trip-option" style="left:723px; top:412px;">
+            <input type="radio" name="kind" value="Готовое путешествие">
+            <b>成熟路线旅行</b>
+            <span>希望你们帮我或我们的团队<br>规划并组织一次旅行</span>
+          </label>
+          <label class="trip-option" style="left:365px; top:613px;">
+            <input type="radio" name="kind" value="Рыбалка и охота">
+            <b>钓鱼与狩猎</b>
+            <span>我对专项项目感兴趣</span>
+          </label>
+          <label class="trip-option" style="left:723px; top:613px;">
+            <input type="radio" name="kind" value="Пока не знаю">
+            <b>还没想好</b>
+            <span>我说说想要什么样的假期，由你们推荐方案</span>
+          </label>
+
+          <button class="trip-btn trip-btn--next" type="button" data-trip-next disabled style="left:579.62px; top:814px; width:232.38px;">继续 <svg class="btn-icon btn-icon--arrow" width="35" height="12" viewBox="0 0 35 12" aria-hidden="true"><path d="M1 4.77344C0.447715 4.77344 0 5.22115 0 5.77344C0 6.32572 0.447715 6.77344 1 6.77344V5.77344V4.77344ZM1 5.77344V6.77344H25.1964V5.77344V4.77344H1V5.77344ZM34.1964 5.77344L24.1964 -6.53267e-05V11.5469L34.1964 5.77344Z" fill="currentColor"/></svg></button>
+        </div>
+
+        <!-- Шаг 2 -->
+        <div class="trip-step" data-step="2" hidden>
+          <h3 class="trip-step__title" style="left:409px; top:304px;">简单介绍一下您的行程</h3>
+          <p class="trip-step__hint" style="left:464px; top:352px;">还不确定具体日期也没关系。</p>
+
+          <div class="trip-box" style="left:402px; top:398px; width:389px; height:134px;">
+            <b class="trip-box__title">您计划什么时候出发？</b>
+            <button class="trip-chip" type="button" data-dates-toggle style="left:25px; top:64px; width:164px;"><span data-dates-label>选择日期</span></button>
+            <button class="trip-chip" type="button" data-dates-unknown style="left:200px; top:64px; width:157px;">还没确定</button>
+          </div>
+
+          <div class="trip-box" style="left:800px; top:398px; width:213px; height:134px;">
+            <b class="trip-box__title">几位出行？</b>
+            <button class="trip-counter__btn trip-counter__btn--minus" type="button" data-count-minus aria-label="减少"></button>
+            <output class="trip-counter__value" data-count>1</output>
+            <button class="trip-counter__btn trip-counter__btn--plus" type="button" data-count-plus aria-label="增加"></button>
+          </div>
+
+          <div class="trip-box" style="left:401px; top:548px; width:611px; height:149px; border-radius:20px;">
+            <b class="trip-box__title" style="top:22.6px;">联系方式</b>
+            <label class="trip-input" style="left:21px; top:69px; width:193px;"><input type="text" name="name" placeholder="名字" autocomplete="name"></label>
+            <label class="trip-input" style="left:227px; top:69px; width:247px;"><input type="text" name="phone" placeholder="电话或 Telegram" autocomplete="tel"></label>
+            <p class="trip-field-error" data-contact-error role="alert" hidden></p>
+          </div>
+
+          <label class="trip-consent" style="left:422px; top:715px;">
+            <input type="checkbox" name="consent">
+            <span class="trip-consent__box"></span>
+            <span class="trip-consent__text">我同意处理我的个人数据<span class="consent-doc" hidden>，依据<a href="#">《个人数据处理同意书》</a></span>，并已阅读<a href="privacy">《隐私政策》</a>。</span>
+          </label>
+          <p class="trip-error" data-trip-error role="alert" hidden></p>
+
+          <button class="trip-btn trip-btn--back" type="button" data-trip-back style="left:510px; top:813px; width:181px;"><svg class="btn-icon btn-icon--arrow" width="35" height="12" viewBox="0 0 35 12" aria-hidden="true"><path d="M33.1965 4.77344C33.7488 4.77344 34.1965 5.22115 34.1965 5.77344C34.1965 6.32572 33.7488 6.77344 33.1965 6.77344V5.77344V4.77344ZM33.1965 5.77344V6.77344H9.0001V5.77344V4.77344H33.1965V5.77344ZM0.000102997 5.77344L10.0001 -6.53267e-05V11.5469L0.000102997 5.77344Z" fill="currentColor"/></svg> 返回</button>
+          <button class="trip-btn trip-btn--send" type="submit" style="left:723px; top:813px; width:155px;">提交</button>
+
+          <!-- календарь -->
+          <div class="calendar" data-calendar hidden>
+            <button class="calendar__nav calendar__nav--prev" type="button" data-cal-prev aria-label="上个月"><svg class="btn-icon btn-icon--chevron" width="7" height="11" viewBox="0 0 7 11" fill="none" aria-hidden="true"><path d="M5.63025 1.05127L1.31434 4.50401C0.963631 4.78458 0.963632 5.318 1.31435 5.59857L5.63025 9.05127" stroke="currentColor" stroke-width="2.10257" stroke-linecap="round"/></svg></button>
+            <button class="calendar__nav calendar__nav--next" type="button" data-cal-next aria-label="下个月"><svg class="btn-icon btn-icon--chevron" width="7" height="11" viewBox="0 0 7 11" fill="none" aria-hidden="true"><path d="M1.05127 1.05127L5.36718 4.50401C5.71789 4.78458 5.71789 5.318 5.36717 5.59857L1.05127 9.05127" stroke="currentColor" stroke-width="2.10257" stroke-linecap="round"/></svg></button>
+            <div class="calendar__month" data-cal-month="0"></div>
+            <div class="calendar__month calendar__month--right" data-cal-month="1"></div>
+            <p class="calendar__summary" data-cal-summary>请选择取车和还车日期</p>
+            <button class="calendar__apply" type="button" data-cal-apply>确定</button>
+          </div>
+        </div>
+
+        <!-- Шаг 3 -->
+        <div class="trip-step" data-step="3" hidden>
+          <img class="trip-done__check" src="../img/check-circle.webp" alt="">
+          <img class="trip-done__rays-l" src="../img/rays-left.webp" alt="">
+          <img class="trip-done__rays-r" src="../img/rays-right.webp" alt="">
+          <h3 class="trip-done__title">谢谢，申请已发送</h3>
+          <p class="trip-done__text">我们已收到您的申请，工作人员将与您联系，商定日期、路线和出行方式。</p>
+          <div class="trip-done__next">
+            <img src="../img/folded-map.webp" alt="">
+            <b>下一步</b>
+            <span>我们会写信给您，帮您安排合适的行程。</span>
+          </div>
+        </div>
+
+        <div class="trip-progress" aria-hidden="true">
+          <span data-progress="1"></span><span data-progress="2"></span><span data-progress="3"></span>
+        </div>
+      </form>
+
+      <img class="trip__stamp-horses" src="../img/stamp-horses.webp" srcset="../img/m/stamp-horses.webp 300w, ../img/stamp-horses.webp 786w" sizes="(max-width: 767px) 100px, 786px" alt="">
+      <div class="trip__photo-bw"><img src="../img/photo-bw-horses.webp" srcset="../img/m/photo-bw-horses.webp 500w, ../img/photo-bw-horses.webp 1048w" sizes="(max-width: 767px) 166px, 1048px" alt=""></div>
+      <!-- подвал: одинаковый на всех страницах (стили — css/style.css, «Подвал»); footer--dark — на темном фоне -->
+      <footer class="footer footer--dark">
+        <a class="footer__logo" href="./" aria-label="Tian Way — 首页"><img src="../img/logo-footer-dark.webp" alt="Tian Way"></a>
+        <a class="footer__phone" href="tel:+996500192445">+996 500 192 445</a>
+        <a class="footer__mail" href="mailto:autokemperkg@gmail.com">autokemperkg@gmail.com</a>
+        <div class="footer__social">
+          <a href="https://u.wechat.com/kBaXJpzdZQdmO2MQqfMR3UI?s=2" target="_blank" rel="noopener" data-wechat aria-label="微信联系"><img src="../img/social-wechat.svg" alt=""></a>
+          <a href="https://www.instagram.com/tian_way/" target="_blank" rel="noopener" aria-label="在 Instagram 上关注我们"><img src="../img/social-instagram.webp" alt=""></a>
+          <a href="https://wa.me/79272082971" target="_blank" rel="noopener" aria-label="通过 WhatsApp 联系我们"><img src="../img/social-whatsapp.webp" alt=""></a>
+          <a href="https://t.me/tianway" target="_blank" rel="noopener" aria-label="通过 Telegram 联系我们"><img src="../img/social-telegram.webp" alt=""></a>
+        </div>
+        <div class="footer__links">
+          <a href="privacy">隐私政策</a>
+          <span class="footer__slot" aria-hidden="true">&nbsp;</span>
+          <span>© 2026 Tian Way。保留所有权利</span>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- элементы коллажа, лежащие поверх стыков блоков (координаты страницы) -->
+  <div class="page-overlay" aria-hidden="true">
+    <div class="ov-lines-a"><img src="../img/lines-hero.webp" alt=""></div>
+    <div class="ov-tape"><img loading="lazy" src="../img/torn-tape-rendered.webp" alt=""></div>
+    <div class="ov-photo-bw"><img src="../img/photo-bw-horses.webp" srcset="../img/m/photo-bw-horses.webp 500w, ../img/photo-bw-horses.webp 1048w" sizes="(max-width: 767px) 166px, 1048px" alt=""></div>
+    <div class="ov-lines-b"><img src="../img/lines-hero.webp" alt=""></div>
+    <div class="ov-clouds"><img src="../img/clouds-set.webp" srcset="../img/m/clouds-set.webp 1400w, ../img/clouds-set.webp 2172w" sizes="(max-width: 767px) 466px, 2172px" alt=""></div>
+    <!-- только на телефоне: лента под первым экраном (готовые картинки из Figma) -->
+    <div class="m-only ov-m-tape"><img loading="lazy" src="../img/m/tape-1.webp" alt=""><img loading="lazy" src="../img/m/tape-2.webp" alt=""></div>
+    <!-- только на телефоне: круглая марка первого экрана — поверх ленты, как в мобильном макете -->
+    <div class="m-only ov-m-stamp-round"><img src="../img/stamp-round-logo.webp" alt=""></div>
+  </div>
+
+</main>
+
+<script src="../data/i18n/zh-scripts.js?v=8719b38e"></script>
+  <script src="../js/main.js?v=c7d518b1"></script>
+<script src="../data/routes.zh.js?v=00205bc1"></script>
+<script src="../data/reviews.zh.js?v=5535d3fc"></script>
+<script src="../js/home.js?v=95d6df74"></script>
+<!-- WeChat: окно с QR-кодом (ставит tools/build_i18n.py на языках с "wechat": true; данные — data/site.json; js/wechat.js, css/wechat.css) -->
+<div class="wechat" data-wechat-box hidden>
+  <div class="wechat__card" role="dialog" aria-modal="true" aria-labelledby="wechat-title">
+    <button class="wechat__close" type="button" data-wechat-close aria-label="关闭"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+    <p class="wechat__title" id="wechat-title">微信联系</p>
+    <p class="wechat__text wechat__text--desk">请用微信扫一扫，添加我们为好友</p>
+    <p class="wechat__text wechat__text--phone">长按二维码保存到手机，再用微信“扫一扫”从相册选取</p>
+    <img class="wechat__qr" src="../img/wechat/wechat-qr.png?v=d33ff83b" width="648" height="648" alt="Tian Way 微信二维码">
+    <p class="wechat__id"><span>WeChat ID</span> <b data-wechat-id>dnqest</b></p>
+    <div class="wechat__btns">
+      <button class="wechat__btn" type="button" data-wechat-copy="dnqest" data-done="已复制">复制微信号</button>
+      <a class="wechat__btn wechat__btn--line" href="../img/wechat/wechat-qr.png?v=d33ff83b" download="tianway-wechat.png">保存二维码</a>
+    </div>
+    <a class="wechat__open" href="https://u.wechat.com/kBaXJpzdZQdmO2MQqfMR3UI?s=2" target="_blank" rel="noopener">在微信中打开</a>
+  </div>
+</div>
+<script src="../js/wechat.js?v=7c209b3c"></script>
+</body>
+</html>
