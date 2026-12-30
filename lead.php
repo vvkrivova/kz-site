@@ -155,7 +155,8 @@ $phone = '';
 $messenger = '';
 if ($contact !== '') {
     $hasLetters = (bool) preg_match('/\p{L}/u', $contact);
-    if (strpos($contact, '@') === false && preg_match('/(\+?\d[\d\s().-]{6,18}\d)/', $contact, $pm)) {
+    // цифры сразу после латинской буквы, «_» или «-» — часть ника (WeChat ID «tian20261230»), а не номер
+    if (strpos($contact, '@') === false && preg_match('/((?:\+|(?<![A-Za-z0-9_-]))\d[\d\s().-]{6,18}\d)/', $contact, $pm)) {
         $digits = preg_replace('/\D+/', '', $pm[1]);
         if (strlen($digits) >= 7 && strlen($digits) <= 15) {
             $phone = trim($pm[1]);
@@ -232,7 +233,9 @@ try {
         $lines[] = 'Телефон: ' . $phone;
     }
     if ($messenger !== '') {
-        $lines[] = 'Связь (мессенджер): ' . $messenger;
+        // в китайских формах просим «телефон или WeChat» — подсказываем менеджеру, где искать
+        $isWechat = $lang === 'zh' && !preg_match('/@|t\.me|telegram|whatsapp/i', $messenger);
+        $lines[] = ($isWechat ? 'Связь (WeChat): ' : 'Связь (мессенджер): ') . $messenger;
     }
     if ($email !== '') {
         $lines[] = 'E-mail: ' . $email;

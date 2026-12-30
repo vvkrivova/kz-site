@@ -464,6 +464,11 @@
 .trip-step[hidden] { display: none; }
 .trip-step__title { font: 700 40px/.94 var(--font-body); color: var(--beige); white-space: nowrap; }
 .trip-step__hint { font: 400 20px/normal var(--font-body); color: rgba(241, 231, 217, .48); white-space: nowrap; }
+/* переводы: координаты заголовков шагов рассчитаны на длинный русский текст, короткий перевод уезжал влево —
+   на компьютере ставим по центру зеленой панели (.trip__panel: left 282, width 849) */
+@media (min-width: 768px) {
+  html:not([lang="ru"]) :is(.trip-step__title, .trip-step__hint) { left: 282px !important; width: 849px; text-align: center; }
+}
 
 /* карточки выбора (шаг 1) */
 .trip-option {
